@@ -876,60 +876,102 @@ Debug_Script_2_7:
 
 Debug_Script_3::
 # 554 "data/scripts/general_scripts.pory"
-	createmon 0, 0, SPECIES_PONYTA_GALAR, 5, shinyMode = SHINY_MODE_NEVER
+	message Debug_Script_3_Text_0
 # 555 "data/scripts/general_scripts.pory"
-	createmon 0, 1, SPECIES_PONYTA_GALAR, 5, shinyMode = SHINY_MODE_ALWAYS
+	waitmessage
 # 556 "data/scripts/general_scripts.pory"
-	createmon 0, 2, SPECIES_PONYTA, 5, shinyMode = SHINY_MODE_NEVER
+	dynmultichoice 23, 8, TRUE, 5, 0, 0, Debug_Script_3_Text_1, Debug_Script_3_Text_2, Debug_Script_3_Text_3, Debug_Script_3_Text_4, Debug_Script_3_Text_5
 # 557 "data/scripts/general_scripts.pory"
-	createmon 0, 3, SPECIES_PONYTA, 5, shinyMode = SHINY_MODE_ALWAYS
+	switch VAR_RESULT
+# 558 "data/scripts/general_scripts.pory"
+	case 0, Debug_Script_3_3
+# 559 "data/scripts/general_scripts.pory"
+	case 1, Debug_Script_3_4
+# 560 "data/scripts/general_scripts.pory"
+	case 2, Debug_Script_3_5
+# 561 "data/scripts/general_scripts.pory"
+	case 3, Debug_Script_3_6
+# 562 "data/scripts/general_scripts.pory"
+	case 4, Debug_Script_3_7
+Debug_Script_3_1:
+# 564 "data/scripts/general_scripts.pory"
+	release
 	return
+
+Debug_Script_3_3:
+# 558 "data/scripts/general_scripts.pory"
+	callnative SetSpeed0
+	goto Debug_Script_3_1
+
+Debug_Script_3_4:
+# 559 "data/scripts/general_scripts.pory"
+	callnative SetSpeed1
+	goto Debug_Script_3_1
+
+Debug_Script_3_5:
+# 560 "data/scripts/general_scripts.pory"
+	callnative SetSpeed2
+	goto Debug_Script_3_1
+
+Debug_Script_3_6:
+# 561 "data/scripts/general_scripts.pory"
+	callnative SetSpeed3
+	goto Debug_Script_3_1
+
+Debug_Script_3_7:
+# 562 "data/scripts/general_scripts.pory"
+	callnative SetSpeed4
+	goto Debug_Script_3_1
 
 
 Debug_Script_4::
-# 561 "data/scripts/general_scripts.pory"
-	trainerbattle_no_intro TRAINER_R21_HIKER, Debug_Script_4_Text_0
+# 568 "data/scripts/general_scripts.pory"
+	removeobject 7
+# 569 "data/scripts/general_scripts.pory"
+	setvar VAR_0x8003, 64
+# 570 "data/scripts/general_scripts.pory"
+	setvar VAR_0x8004, 7
 	return
 
 
 Debug_Script_5::
-# 565 "data/scripts/general_scripts.pory"
+# 574 "data/scripts/general_scripts.pory"
 	trainerbattle_two_trainers TRAINER_R21_RANGER_M, Debug_Script_5_Text_0, TRAINER_R21_HIKER, Debug_Script_5_Text_1
-# 566 "data/scripts/general_scripts.pory"
-	trainerbattle_no_intro TRAINER_R21_RANGER_M, Debug_Script_4_Text_0
+# 575 "data/scripts/general_scripts.pory"
+	trainerbattle_no_intro TRAINER_R21_RANGER_M, Debug_Script_5_Text_2
 	return
 
 
 Debug_Script_6::
-# 574 "data/scripts/general_scripts.pory"
-	applymovement LOCALID_PLAYER, Debug_Script_6_Movement_0
-# 575 "data/scripts/general_scripts.pory"
-	delay 200
-# 576 "data/scripts/general_scripts.pory"
-	callnative StopMovementScript
-# 578 "data/scripts/general_scripts.pory"
-	waitmovement 0
-# 579 "data/scripts/general_scripts.pory"
-	getplayerxy VAR_0x8001, VAR_0x8002
-# 580 "data/scripts/general_scripts.pory"
-	buffernumberstring STR_VAR_1, VAR_0x8001
-# 581 "data/scripts/general_scripts.pory"
-	buffernumberstring STR_VAR_2, VAR_0x8002
-# 582 "data/scripts/general_scripts.pory"
-	msgbox Debug_Script_6_Text_0, MSGBOX_AUTOCLOSE
-# 583 "data/scripts/general_scripts.pory"
-	special SpawnCameraObject
-# 584 "data/scripts/general_scripts.pory"
-	getobjectxy LOCALID_CAMERA
-# 585 "data/scripts/general_scripts.pory"
-	buffernumberstring STR_VAR_1, VAR_0x8001
-# 586 "data/scripts/general_scripts.pory"
-	buffernumberstring STR_VAR_2, VAR_0x8002
 # 587 "data/scripts/general_scripts.pory"
-	msgbox Debug_Script_6_Text_0, MSGBOX_AUTOCLOSE
+	applymovement LOCALID_PLAYER, Debug_Script_6_Movement_0
 # 588 "data/scripts/general_scripts.pory"
-	addvar VAR_0x8001, 2
+	delay 200
 # 589 "data/scripts/general_scripts.pory"
+	callnative StopMovementScript
+# 591 "data/scripts/general_scripts.pory"
+	waitmovement 0
+# 592 "data/scripts/general_scripts.pory"
+	getplayerxy VAR_0x8001, VAR_0x8002
+# 593 "data/scripts/general_scripts.pory"
+	buffernumberstring STR_VAR_1, VAR_0x8001
+# 594 "data/scripts/general_scripts.pory"
+	buffernumberstring STR_VAR_2, VAR_0x8002
+# 595 "data/scripts/general_scripts.pory"
+	msgbox Debug_Script_6_Text_0, MSGBOX_AUTOCLOSE
+# 596 "data/scripts/general_scripts.pory"
+	special SpawnCameraObject
+# 597 "data/scripts/general_scripts.pory"
+	getobjectxy LOCALID_CAMERA
+# 598 "data/scripts/general_scripts.pory"
+	buffernumberstring STR_VAR_1, VAR_0x8001
+# 599 "data/scripts/general_scripts.pory"
+	buffernumberstring STR_VAR_2, VAR_0x8002
+# 600 "data/scripts/general_scripts.pory"
+	msgbox Debug_Script_6_Text_0, MSGBOX_AUTOCLOSE
+# 601 "data/scripts/general_scripts.pory"
+	addvar VAR_0x8001, 2
+# 602 "data/scripts/general_scripts.pory"
 	teleportcamera VAR_0x8001, VAR_0x8002
 	return
 
@@ -939,38 +981,38 @@ Debug_Script_7::
 
 
 Debug_Script_8::
-# 596 "data/scripts/general_scripts.pory"
+# 609 "data/scripts/general_scripts.pory"
 	special EnterCode
-# 597 "data/scripts/general_scripts.pory"
+# 610 "data/scripts/general_scripts.pory"
 	waitstate
-# 598 "data/scripts/general_scripts.pory"
+# 611 "data/scripts/general_scripts.pory"
 	special GetCodeFeedback
-# 599 "data/scripts/general_scripts.pory"
+# 612 "data/scripts/general_scripts.pory"
 	release
-# 600 "data/scripts/general_scripts.pory"
+# 613 "data/scripts/general_scripts.pory"
 	end
 	return
 
 
 Debug_Script_81::
-# 605 "data/scripts/general_scripts.pory"
+# 618 "data/scripts/general_scripts.pory"
 	special EnterCode
-# 606 "data/scripts/general_scripts.pory"
+# 619 "data/scripts/general_scripts.pory"
 	waitstate
-# 607 "data/scripts/general_scripts.pory"
+# 620 "data/scripts/general_scripts.pory"
 	special GetCodeFeedback
-# 608 "data/scripts/general_scripts.pory"
+# 621 "data/scripts/general_scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq Debug_Script_81_2
 Debug_Script_81_1:
-# 611 "data/scripts/general_scripts.pory"
+# 624 "data/scripts/general_scripts.pory"
 	release
-# 612 "data/scripts/general_scripts.pory"
+# 625 "data/scripts/general_scripts.pory"
 	end
 	return
 
 Debug_Script_81_2:
-# 609 "data/scripts/general_scripts.pory"
+# 622 "data/scripts/general_scripts.pory"
 	msgbox Debug_Script_81_Text_0
 	goto Debug_Script_81_1
 
@@ -980,1442 +1022,1616 @@ ResetAdamantTower::
 # 0 "data/scripts/general_scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq ResetAdamantTower_2
-# 640 "data/scripts/general_scripts.pory"
+# 653 "data/scripts/general_scripts.pory"
 	lock
-# 641 "data/scripts/general_scripts.pory"
+# 654 "data/scripts/general_scripts.pory"
 	faceplayer
 	msgbox ResetAdamantTower_YesNo, MSGBOX_YESNO
 # 0 "data/scripts/general_scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq ResetAdamantTower_5
-# 646 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_2F_MAN3
-# 647 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_2F_WOMAN5
-# 648 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_2F_PSYCHIC
-# 649 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_2F_MAN5
-# 650 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_3F_EXPERT_M
-# 651 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_3F_EXPERT_F
-# 652 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_3F_HEXMANIAC
-# 653 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_3F_PSYCHICF
-# 654 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_4F_BLACKBELT
-# 655 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_4F_HEXMANIAC
-# 656 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_4F_LASS
-# 657 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_4F_YOUNGSTER
-# 658 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_4F_BATTLEGIRL
 # 659 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_4F_BLACKBELT2
+	cleartrainerflag TRAINER_AT_2F_MAN3
 # 660 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_5F_COOLTRAINER_M
+	cleartrainerflag TRAINER_AT_2F_WOMAN5
 # 661 "data/scripts/general_scripts.pory"
-	cleartrainerflag TRAINER_AT_5F_COOLTRAINER_F
+	cleartrainerflag TRAINER_AT_2F_PSYCHIC
 # 662 "data/scripts/general_scripts.pory"
-	removeitem ITEM_MEGA_RING
+	cleartrainerflag TRAINER_AT_2F_MAN5
 # 663 "data/scripts/general_scripts.pory"
-	clearflag FLAG_OBTAINED_MEGA_RING
+	cleartrainerflag TRAINER_AT_3F_EXPERT_M
 # 664 "data/scripts/general_scripts.pory"
-	clearflag FLAG_REUNITE_WITH_RIVAL
+	cleartrainerflag TRAINER_AT_3F_EXPERT_F
 # 665 "data/scripts/general_scripts.pory"
-	setflag FLAG_DISABLE_SAVING
+	cleartrainerflag TRAINER_AT_3F_HEXMANIAC
 # 666 "data/scripts/general_scripts.pory"
+	cleartrainerflag TRAINER_AT_3F_PSYCHICF
+# 667 "data/scripts/general_scripts.pory"
+	cleartrainerflag TRAINER_AT_4F_BLACKBELT
+# 668 "data/scripts/general_scripts.pory"
+	cleartrainerflag TRAINER_AT_4F_HEXMANIAC
+# 669 "data/scripts/general_scripts.pory"
+	cleartrainerflag TRAINER_AT_4F_LASS
+# 670 "data/scripts/general_scripts.pory"
+	cleartrainerflag TRAINER_AT_4F_YOUNGSTER
+# 671 "data/scripts/general_scripts.pory"
+	cleartrainerflag TRAINER_AT_4F_BATTLEGIRL
+# 672 "data/scripts/general_scripts.pory"
+	cleartrainerflag TRAINER_AT_4F_BLACKBELT2
+# 673 "data/scripts/general_scripts.pory"
+	cleartrainerflag TRAINER_AT_5F_COOLTRAINER_M
+# 674 "data/scripts/general_scripts.pory"
+	cleartrainerflag TRAINER_AT_5F_COOLTRAINER_F
+# 675 "data/scripts/general_scripts.pory"
+	removeitem ITEM_MEGA_RING
+# 676 "data/scripts/general_scripts.pory"
+	clearflag FLAG_OBTAINED_MEGA_RING
+# 677 "data/scripts/general_scripts.pory"
+	clearflag FLAG_REUNITE_WITH_RIVAL
+# 678 "data/scripts/general_scripts.pory"
+	setflag FLAG_DISABLE_SAVING
+# 679 "data/scripts/general_scripts.pory"
 	setvar VAR_PEARLWOOD_TOWN_STATE, STORY_PEARLWOOD_DEX_OBTAINED
 	msgbox ResetAdamantTower_ResetTeam, MSGBOX_YESNO
 # 0 "data/scripts/general_scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq ResetAdamantTower_8
-# 671 "data/scripts/general_scripts.pory"
+# 684 "data/scripts/general_scripts.pory"
 	setpartylevel 38
-# 672 "data/scripts/general_scripts.pory"
+# 685 "data/scripts/general_scripts.pory"
 	msgbox PartyHasBeenReset, MSGBOX_NPC
 	end
 
 ResetAdamantTower_2:
-# 637 "data/scripts/general_scripts.pory"
+# 650 "data/scripts/general_scripts.pory"
 	msgbox ThisIsForTesting, MSGBOX_NPC
 	end
 
 ResetAdamantTower_5:
-# 643 "data/scripts/general_scripts.pory"
+# 656 "data/scripts/general_scripts.pory"
 	release
 	end
 
 ResetAdamantTower_8:
-# 668 "data/scripts/general_scripts.pory"
+# 681 "data/scripts/general_scripts.pory"
 	release
 	end
 
 
 EndOfBetaBlock::
-# 703 "data/scripts/general_scripts.pory"
+# 716 "data/scripts/general_scripts.pory"
 	goto_if_unset FLAG_BETA_BLOCK, EndOfBetaBlock_2
 EndOfBetaBlock_1:
-# 708 "data/scripts/general_scripts.pory"
+# 721 "data/scripts/general_scripts.pory"
 	release
 	end
 
 EndOfBetaBlock_2:
-# 704 "data/scripts/general_scripts.pory"
+# 717 "data/scripts/general_scripts.pory"
 	msgbox EndOfBeta, MSGBOX_AUTOCLOSE
-# 705 "data/scripts/general_scripts.pory"
+# 718 "data/scripts/general_scripts.pory"
 	applymovement 0xFF, Walk1Up
-# 706 "data/scripts/general_scripts.pory"
+# 719 "data/scripts/general_scripts.pory"
 	waitmovement 0
 	goto EndOfBetaBlock_1
 
 
 BarrenWastes_Block1::
-# 719 "data/scripts/general_scripts.pory"
+# 732 "data/scripts/general_scripts.pory"
 	msgbox EndOfBeta2, MSGBOX_SIGN
-# 720 "data/scripts/general_scripts.pory"
+# 733 "data/scripts/general_scripts.pory"
 	applymovement 0xFF, Walk1Right
-# 721 "data/scripts/general_scripts.pory"
+# 734 "data/scripts/general_scripts.pory"
 	waitmovement 0
-# 722 "data/scripts/general_scripts.pory"
+# 735 "data/scripts/general_scripts.pory"
 	release
 	end
 
 
 BarrenWastes_Block2::
-# 726 "data/scripts/general_scripts.pory"
+# 739 "data/scripts/general_scripts.pory"
 	msgbox EndOfBeta2, MSGBOX_SIGN
-# 727 "data/scripts/general_scripts.pory"
+# 740 "data/scripts/general_scripts.pory"
 	applymovement 0xFF, Walk1Down
-# 728 "data/scripts/general_scripts.pory"
+# 741 "data/scripts/general_scripts.pory"
 	waitmovement 0
-# 729 "data/scripts/general_scripts.pory"
+# 742 "data/scripts/general_scripts.pory"
 	release
 	end
 
 
 SkipToShoreslate::
-# 739 "data/scripts/general_scripts.pory"
-	call ClearRoute1
-# 740 "data/scripts/general_scripts.pory"
-	call ClearRoute2
-# 741 "data/scripts/general_scripts.pory"
-	call ClearWindyWoods
-# 742 "data/scripts/general_scripts.pory"
-	call ClearCoralgrove
-# 743 "data/scripts/general_scripts.pory"
-	call ClearAzuretide
-# 744 "data/scripts/general_scripts.pory"
-	call ClearRoute4
-# 745 "data/scripts/general_scripts.pory"
-	call ClearRanch
-# 746 "data/scripts/general_scripts.pory"
-	call ClearAldeleaf
-# 747 "data/scripts/general_scripts.pory"
-	call ClearRoute28
-# 748 "data/scripts/general_scripts.pory"
-	call ClearWindplume
-# 749 "data/scripts/general_scripts.pory"
-	call ClearRoute5
-# 750 "data/scripts/general_scripts.pory"
-	call ClearFlowerFields
-# 751 "data/scripts/general_scripts.pory"
-	call ClearSkyloch
 # 752 "data/scripts/general_scripts.pory"
-	call ClearRoute6
+	call ClearRoute1
 # 753 "data/scripts/general_scripts.pory"
-	call ClearRoute8
+	call ClearRoute2
 # 754 "data/scripts/general_scripts.pory"
+	call ClearWindyWoods
+# 755 "data/scripts/general_scripts.pory"
+	call ClearCoralgrove
+# 756 "data/scripts/general_scripts.pory"
+	call ClearAzuretide
+# 757 "data/scripts/general_scripts.pory"
+	call ClearRoute4
+# 758 "data/scripts/general_scripts.pory"
+	call ClearRanch
+# 759 "data/scripts/general_scripts.pory"
+	call ClearAldeleaf
+# 760 "data/scripts/general_scripts.pory"
+	call ClearRoute28
+# 761 "data/scripts/general_scripts.pory"
+	call ClearWindplume
+# 762 "data/scripts/general_scripts.pory"
+	call ClearRoute5
+# 763 "data/scripts/general_scripts.pory"
+	call ClearFlowerFields
+# 764 "data/scripts/general_scripts.pory"
+	call ClearSkyloch
+# 765 "data/scripts/general_scripts.pory"
+	call ClearRoute6
+# 766 "data/scripts/general_scripts.pory"
+	call ClearRoute8
+# 767 "data/scripts/general_scripts.pory"
 	call ClearShoreslate
 	return
 
 
 ClearRoute1::
-# 758 "data/scripts/general_scripts.pory"
+# 771 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R1_COOLTRAINER
-# 759 "data/scripts/general_scripts.pory"
+# 772 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R1_YOUNGSTER
-# 760 "data/scripts/general_scripts.pory"
+# 773 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R1_FISHER
-# 761 "data/scripts/general_scripts.pory"
+# 774 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R1_BUG_CATCHER
-# 762 "data/scripts/general_scripts.pory"
+# 775 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R1_TUBER
-# 763 "data/scripts/general_scripts.pory"
+# 776 "data/scripts/general_scripts.pory"
 	addbp 10
-# 764 "data/scripts/general_scripts.pory"
+# 777 "data/scripts/general_scripts.pory"
 	additem ITEM_EXP_SHARE
-# 765 "data/scripts/general_scripts.pory"
+# 778 "data/scripts/general_scripts.pory"
 	setflag FLAG_INTRO_TO_BP
-# 766 "data/scripts/general_scripts.pory"
+# 779 "data/scripts/general_scripts.pory"
 	msgbox ClearRoute1_Text_0
 	return
 
 
 ClearRoute2::
-# 769 "data/scripts/general_scripts.pory"
-	setflag FLAG_HIDDEN_ITEM_ROUTE2_PEARL1
-# 770 "data/scripts/general_scripts.pory"
-	additem ITEM_PEARL
-# 771 "data/scripts/general_scripts.pory"
-	setflag FLAG_HIDDEN_ITEM_ROUTE2_BIGPEARL
-# 772 "data/scripts/general_scripts.pory"
-	additem ITEM_BIG_PEARL
-# 773 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R2_FISHER
-# 774 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R2_LASS
-# 775 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R2_BLACKBELT
-# 776 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R2_YOUNGSTER
-# 777 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R2_YOUNGSTER2
-# 778 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R2_SCHOOL_KID_F
-# 779 "data/scripts/general_scripts.pory"
-	setflag FLAG_ITEM_ROUTE2_X_ATTACK
-# 780 "data/scripts/general_scripts.pory"
-	additem ITEM_X_ATTACK
-# 781 "data/scripts/general_scripts.pory"
-	setberrytree BERRY_TREE_ROUTE_2_ORAN, BERRY_ID_ORAN, BERRY_STAGE_NO_BERRY
 # 782 "data/scripts/general_scripts.pory"
-	setberrytree BERRY_TREE_ROUTE_2_PECHA, BERRY_ID_PECHA, BERRY_STAGE_NO_BERRY
+	setflag FLAG_HIDDEN_ITEM_ROUTE2_PEARL1
 # 783 "data/scripts/general_scripts.pory"
-	setberrytree BERRY_TREE_ROUTE_2_CHERI, BERRY_ID_CHERI, BERRY_STAGE_NO_BERRY
+	additem ITEM_PEARL
 # 784 "data/scripts/general_scripts.pory"
-	additem ITEM_ORAN_BERRY, 2
+	setflag FLAG_HIDDEN_ITEM_ROUTE2_BIGPEARL
 # 785 "data/scripts/general_scripts.pory"
-	additem ITEM_CHERI_BERRY, 2
+	additem ITEM_BIG_PEARL
 # 786 "data/scripts/general_scripts.pory"
-	additem ITEM_PECHA_BERRY, 2
+	defeattrainer TRAINER_R2_FISHER
 # 787 "data/scripts/general_scripts.pory"
-	setflag FLAG_HIDDEN_ITEM_ROUTE2_GREAT_BALL
+	defeattrainer TRAINER_R2_LASS
 # 788 "data/scripts/general_scripts.pory"
-	additem ITEM_GREAT_BALL
+	defeattrainer TRAINER_R2_BLACKBELT
 # 789 "data/scripts/general_scripts.pory"
-	setflag FLAG_ITEM_ROUTE2_REVIVE
+	defeattrainer TRAINER_R2_YOUNGSTER
 # 790 "data/scripts/general_scripts.pory"
-	additem ITEM_REVIVE
+	defeattrainer TRAINER_R2_YOUNGSTER2
 # 791 "data/scripts/general_scripts.pory"
-	trystrangeseed
+	defeattrainer TRAINER_R2_SCHOOL_KID_F
 # 792 "data/scripts/general_scripts.pory"
+	setflag FLAG_ITEM_ROUTE2_X_ATTACK
+# 793 "data/scripts/general_scripts.pory"
+	additem ITEM_X_ATTACK
+# 794 "data/scripts/general_scripts.pory"
+	setberrytree BERRY_TREE_ROUTE_2_ORAN, BERRY_ID_ORAN, BERRY_STAGE_NO_BERRY
+# 795 "data/scripts/general_scripts.pory"
+	setberrytree BERRY_TREE_ROUTE_2_PECHA, BERRY_ID_PECHA, BERRY_STAGE_NO_BERRY
+# 796 "data/scripts/general_scripts.pory"
+	setberrytree BERRY_TREE_ROUTE_2_CHERI, BERRY_ID_CHERI, BERRY_STAGE_NO_BERRY
+# 797 "data/scripts/general_scripts.pory"
+	additem ITEM_ORAN_BERRY, 2
+# 798 "data/scripts/general_scripts.pory"
+	additem ITEM_CHERI_BERRY, 2
+# 799 "data/scripts/general_scripts.pory"
+	additem ITEM_PECHA_BERRY, 2
+# 800 "data/scripts/general_scripts.pory"
+	setflag FLAG_HIDDEN_ITEM_ROUTE2_GREAT_BALL
+# 801 "data/scripts/general_scripts.pory"
+	additem ITEM_GREAT_BALL
+# 802 "data/scripts/general_scripts.pory"
+	setflag FLAG_ITEM_ROUTE2_REVIVE
+# 803 "data/scripts/general_scripts.pory"
+	additem ITEM_REVIVE
+# 804 "data/scripts/general_scripts.pory"
+	trystrangeseed
+# 805 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute2_2
 ClearRoute2_1:
-# 795 "data/scripts/general_scripts.pory"
+# 808 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 796 "data/scripts/general_scripts.pory"
+# 809 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute2_5
 ClearRoute2_4:
-# 799 "data/scripts/general_scripts.pory"
+# 812 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 800 "data/scripts/general_scripts.pory"
+# 813 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute2_8
 ClearRoute2_7:
 	return
 
 ClearRoute2_2:
-# 793 "data/scripts/general_scripts.pory"
+# 806 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute2_1
 
 ClearRoute2_5:
-# 797 "data/scripts/general_scripts.pory"
+# 810 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute2_4
 
 ClearRoute2_8:
-# 801 "data/scripts/general_scripts.pory"
+# 814 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute2_7
 
 
 ClearWindyWoods::
-# 806 "data/scripts/general_scripts.pory"
-	setflag FLAG_ITEM_WW_PARLYZ
-# 807 "data/scripts/general_scripts.pory"
-	additem ITEM_PARLYZ_HEAL
-# 808 "data/scripts/general_scripts.pory"
-	setvar VAR_WINDYWOODS_STATE, STORY_WINDY_WOODS_EVENT_COMPLETED
-# 809 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WW_BUGCATCHER
-# 810 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WW_LADY
-# 811 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WW_BUGCATCHER_2
-# 812 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WW_CAMPER
-# 813 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WW_LASS
-# 814 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WW_YOUNGSTER
-# 815 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WW_NURSE
-# 816 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WW_ACE_TRAINER
-# 817 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WW_ROCKET
-# 818 "data/scripts/general_scripts.pory"
-	setflag FLAG_WW_COOLTRAINERREWARD
 # 819 "data/scripts/general_scripts.pory"
-	switch VAR_STARTER_MON
+	setflag FLAG_ITEM_WW_PARLYZ
 # 820 "data/scripts/general_scripts.pory"
-	case SPECIES_ROWLET, ClearWindyWoods_3
+	additem ITEM_PARLYZ_HEAL
+# 821 "data/scripts/general_scripts.pory"
+	setvar VAR_WINDYWOODS_STATE, STORY_WINDY_WOODS_EVENT_COMPLETED
 # 822 "data/scripts/general_scripts.pory"
-	case SPECIES_TORCHIC, ClearWindyWoods_4
+	defeattrainer TRAINER_WW_BUGCATCHER
+# 823 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_WW_LADY
 # 824 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_WW_BUGCATCHER_2
+# 825 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_WW_CAMPER
+# 826 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_WW_LASS
+# 827 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_WW_YOUNGSTER
+# 828 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_WW_NURSE
+# 829 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_WW_ACE_TRAINER
+# 830 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_WW_ROCKET
+# 831 "data/scripts/general_scripts.pory"
+	setflag FLAG_WW_COOLTRAINERREWARD
+# 832 "data/scripts/general_scripts.pory"
+	switch VAR_STARTER_MON
+# 833 "data/scripts/general_scripts.pory"
+	case SPECIES_ROWLET, ClearWindyWoods_3
+# 835 "data/scripts/general_scripts.pory"
+	case SPECIES_TORCHIC, ClearWindyWoods_4
+# 837 "data/scripts/general_scripts.pory"
 	case SPECIES_PIPLUP, ClearWindyWoods_5
 ClearWindyWoods_1:
-# 827 "data/scripts/general_scripts.pory"
+# 840 "data/scripts/general_scripts.pory"
 	setflag FLAG_LANDMARK_WINDY_WOODS
-# 828 "data/scripts/general_scripts.pory"
+# 841 "data/scripts/general_scripts.pory"
 	setflag FLAG_GLADE_PUZZLE
-# 829 "data/scripts/general_scripts.pory"
+# 842 "data/scripts/general_scripts.pory"
 	setflag FLAG_LANDMARK_LOST_GLADE
-# 830 "data/scripts/general_scripts.pory"
+# 843 "data/scripts/general_scripts.pory"
 	addbp 10
 	return
 
 ClearWindyWoods_3:
-# 821 "data/scripts/general_scripts.pory"
+# 834 "data/scripts/general_scripts.pory"
 	additem ITEM_MIRACLE_SEED
 	goto ClearWindyWoods_1
 
 ClearWindyWoods_4:
-# 823 "data/scripts/general_scripts.pory"
+# 836 "data/scripts/general_scripts.pory"
 	additem ITEM_CHARCOAL
 	goto ClearWindyWoods_1
 
 ClearWindyWoods_5:
-# 825 "data/scripts/general_scripts.pory"
+# 838 "data/scripts/general_scripts.pory"
 	additem ITEM_MYSTIC_WATER
 	goto ClearWindyWoods_1
 
 
 ClearCoralgrove::
-# 834 "data/scripts/general_scripts.pory"
-	setvar VAR_MAIN_STORY_BITS, STORY_RIVAL_DEFEATED_OR_BAILED_ON
-# 835 "data/scripts/general_scripts.pory"
-	setflag FLAG_VISITED_CORALGROVE_CITY
-# 836 "data/scripts/general_scripts.pory"
-	setflag FLAG_0x267_CG_HIDEGHOST
-# 837 "data/scripts/general_scripts.pory"
-	setflag FLAG_CORALGROVE_CUTSCENE
-# 838 "data/scripts/general_scripts.pory"
-	clearflag FLAG_OBTAINED_PIDGEOTITE
-# 839 "data/scripts/general_scripts.pory"
-	setflag FLAG_HIDDEN_ITEM_CORALGROVE_RARECANDY
-# 840 "data/scripts/general_scripts.pory"
-	additem ITEM_RARE_CANDY
-# 841 "data/scripts/general_scripts.pory"
-	setflag FLAG_CORAL_GREATBALL
-# 842 "data/scripts/general_scripts.pory"
-	additem ITEM_GREAT_BALL
-# 843 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_SCHOOLHALL_1
-# 844 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_SCHOOLHALL_2
-# 845 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_SCHOOLHALL_3
-# 846 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_SCHOOLHALL_4
 # 847 "data/scripts/general_scripts.pory"
-	additem ITEM_TM_FALSE_SWIPE
+	setvar VAR_MAIN_STORY_BITS, STORY_RIVAL_DEFEATED_OR_BAILED_ON
 # 848 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_CORALGYM_1
+	setflag FLAG_VISITED_CORALGROVE_CITY
 # 849 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_CORALGYM_2
+	setflag FLAG_0x267_CG_HIDEGHOST
 # 850 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_CORALGYM_3
+	setflag FLAG_CORALGROVE_CUTSCENE
 # 851 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_CORALGYM_4
+	clearflag FLAG_OBTAINED_PIDGEOTITE
 # 852 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_CORALGYM_5
+	setflag FLAG_HIDDEN_ITEM_CORALGROVE_RARECANDY
 # 853 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_CORALGYM_6
+	additem ITEM_RARE_CANDY
 # 854 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_LEADER_AARON
+	setflag FLAG_CORAL_GREATBALL
 # 855 "data/scripts/general_scripts.pory"
-	setflag FLAG_BADGE01_GET
+	additem ITEM_GREAT_BALL
 # 856 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_SCHOOLHALL_1
+# 857 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_SCHOOLHALL_2
+# 858 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_SCHOOLHALL_3
+# 859 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_SCHOOLHALL_4
+# 860 "data/scripts/general_scripts.pory"
+	additem ITEM_TM_FALSE_SWIPE
+# 861 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_CORALGYM_1
+# 862 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_CORALGYM_2
+# 863 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_CORALGYM_3
+# 864 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_CORALGYM_4
+# 865 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_CORALGYM_5
+# 866 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_CORALGYM_6
+# 867 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_LEADER_AARON
+# 868 "data/scripts/general_scripts.pory"
+	setflag FLAG_BADGE01_GET
+# 869 "data/scripts/general_scripts.pory"
 	additem ITEM_TM_U_TURN
 	checkplayergender
 # 0 "data/scripts/general_scripts.pory"
 	compare VAR_RESULT, MALE
 	goto_if_eq ClearCoralgrove_2
-# 861 "data/scripts/general_scripts.pory"
+# 874 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_BRENDAN_CORALGROVE_ELEVATOR
 ClearCoralgrove_1:
-# 863 "data/scripts/general_scripts.pory"
+# 876 "data/scripts/general_scripts.pory"
 	msgbox ClearCoralgrove_Text_0, MSGBOX_YESNO
-# 864 "data/scripts/general_scripts.pory"
+# 877 "data/scripts/general_scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq ClearCoralgrove_6
-# 868 "data/scripts/general_scripts.pory"
+# 881 "data/scripts/general_scripts.pory"
 	setflag FLAG_RIVAL_HARBOR_ANGRY
 ClearCoralgrove_5:
-# 870 "data/scripts/general_scripts.pory"
+# 883 "data/scripts/general_scripts.pory"
 	setflag FLAG_DEFEATED_RIVAL_HARBOR
-# 871 "data/scripts/general_scripts.pory"
+# 884 "data/scripts/general_scripts.pory"
 	additem ITEM_TM_REST
-# 872 "data/scripts/general_scripts.pory"
+# 885 "data/scripts/general_scripts.pory"
 	additem ITEM_OLD_ROD
-# 873 "data/scripts/general_scripts.pory"
+# 886 "data/scripts/general_scripts.pory"
 	setflag FLAG_HARBOR_GREATBALL
-# 874 "data/scripts/general_scripts.pory"
+# 887 "data/scripts/general_scripts.pory"
 	additem ITEM_GREAT_BALL
-# 875 "data/scripts/general_scripts.pory"
+# 888 "data/scripts/general_scripts.pory"
 	setflag FLAG_HARBOR_PEARL
-# 876 "data/scripts/general_scripts.pory"
+# 889 "data/scripts/general_scripts.pory"
 	additem ITEM_PEARL
 	return
 
 ClearCoralgrove_2:
-# 858 "data/scripts/general_scripts.pory"
+# 871 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_MAY_CORALGROVE_ELEVATOR
 	goto ClearCoralgrove_1
 
 ClearCoralgrove_6:
-# 865 "data/scripts/general_scripts.pory"
+# 878 "data/scripts/general_scripts.pory"
 	additem ITEM_ITEMFINDER
 	goto ClearCoralgrove_5
 
 
 ClearAzuretide::
-# 880 "data/scripts/general_scripts.pory"
+# 893 "data/scripts/general_scripts.pory"
 	setflag FLAG_VISITED_AZURETIDE
-# 881 "data/scripts/general_scripts.pory"
+# 894 "data/scripts/general_scripts.pory"
 	additem ITEM_HONEY, 3
-# 882 "data/scripts/general_scripts.pory"
+# 895 "data/scripts/general_scripts.pory"
 	setflag FLAG_AZURETIDE_HONEY
-# 883 "data/scripts/general_scripts.pory"
+# 896 "data/scripts/general_scripts.pory"
 	additem ITEM_TOWN_MAP
-# 884 "data/scripts/general_scripts.pory"
+# 897 "data/scripts/general_scripts.pory"
 	setflag FLAG_COASTTOWN_PEARL
-# 885 "data/scripts/general_scripts.pory"
+# 898 "data/scripts/general_scripts.pory"
 	setflag FLAG_COASTTOWN_REDSHARD
-# 886 "data/scripts/general_scripts.pory"
+# 899 "data/scripts/general_scripts.pory"
 	setflag FLAG_COASTTOWN_HEATROCK
-# 887 "data/scripts/general_scripts.pory"
+# 900 "data/scripts/general_scripts.pory"
 	additem ITEM_PEARL
-# 888 "data/scripts/general_scripts.pory"
+# 901 "data/scripts/general_scripts.pory"
 	additem ITEM_RED_SHARD
-# 889 "data/scripts/general_scripts.pory"
+# 902 "data/scripts/general_scripts.pory"
 	additem ITEM_HEAT_ROCK
 	return
 
 
 ClearRoute4::
-# 893 "data/scripts/general_scripts.pory"
+# 906 "data/scripts/general_scripts.pory"
 	setberrytree BERRY_TREE_ROUTE_104_ORAN_1, BERRY_ID_ORAN, BERRY_STAGE_NO_BERRY
-# 894 "data/scripts/general_scripts.pory"
+# 907 "data/scripts/general_scripts.pory"
 	setberrytree BERRY_TREE_ROUTE_103_LEPPA, BERRY_ID_PECHA, BERRY_STAGE_NO_BERRY
-# 895 "data/scripts/general_scripts.pory"
+# 908 "data/scripts/general_scripts.pory"
 	setberrytree BERRY_TREE_ROUTE_103_CHERI_2, BERRY_ID_CHERI, BERRY_STAGE_NO_BERRY
-# 896 "data/scripts/general_scripts.pory"
+# 909 "data/scripts/general_scripts.pory"
 	additem ITEM_ORAN_BERRY, 2
-# 897 "data/scripts/general_scripts.pory"
+# 910 "data/scripts/general_scripts.pory"
 	additem ITEM_LEPPA_BERRY, 2
-# 898 "data/scripts/general_scripts.pory"
+# 911 "data/scripts/general_scripts.pory"
 	additem ITEM_CHERI_BERRY, 2
-# 899 "data/scripts/general_scripts.pory"
+# 912 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 900 "data/scripts/general_scripts.pory"
+# 913 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute4_2
 ClearRoute4_1:
-# 901 "data/scripts/general_scripts.pory"
+# 914 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 902 "data/scripts/general_scripts.pory"
+# 915 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute4_5
 ClearRoute4_4:
-# 903 "data/scripts/general_scripts.pory"
+# 916 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 904 "data/scripts/general_scripts.pory"
+# 917 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute4_8
 ClearRoute4_7:
-# 905 "data/scripts/general_scripts.pory"
-	setflag FLAG_HIDDEN_ITEM_ROUTE3_POKEBALL
-# 906 "data/scripts/general_scripts.pory"
-	additem ITEM_POKE_BALL
-# 907 "data/scripts/general_scripts.pory"
-	setflag FLAG_ITEM_ROUTE3_ANTIDOTE
-# 908 "data/scripts/general_scripts.pory"
-	additem ITEM_ANTIDOTE
-# 909 "data/scripts/general_scripts.pory"
-	setflag FLAG_ITEM_ROUTE3_GIGADRAIN
-# 910 "data/scripts/general_scripts.pory"
-	additem ITEM_TM_GRASS_KNOT
-# 911 "data/scripts/general_scripts.pory"
-	setflag FLAG_HIDDEN_ITEM_ROUTE3_REVIVE
-# 912 "data/scripts/general_scripts.pory"
-	additem ITEM_REVIVE
-# 913 "data/scripts/general_scripts.pory"
-	setflag FLAG_HIDDEN_ITEM_ROUTE3_ETHER
-# 914 "data/scripts/general_scripts.pory"
-	additem ITEM_ETHER
-# 915 "data/scripts/general_scripts.pory"
-	setflag FLAG_HIDDEN_ITEM_ROUTE3_SUPERREPEL
-# 916 "data/scripts/general_scripts.pory"
-	additem ITEM_SUPER_REPEL
-# 917 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_HIKER
 # 918 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_POKEMANIAC
+	setflag FLAG_HIDDEN_ITEM_ROUTE3_POKEBALL
 # 919 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_BUGCATCHER
+	additem ITEM_POKE_BALL
 # 920 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_TWINS
+	setflag FLAG_ITEM_ROUTE3_ANTIDOTE
 # 921 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_TRIATHLETE
+	additem ITEM_ANTIDOTE
 # 922 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_CAMPER
+	setflag FLAG_ITEM_ROUTE3_GIGADRAIN
 # 923 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_COOL_F
+	additem ITEM_TM_GRASS_KNOT
 # 924 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_COOL_M
+	setflag FLAG_HIDDEN_ITEM_ROUTE3_REVIVE
 # 925 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_BIRDKEEPER
+	additem ITEM_REVIVE
 # 926 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_YOUNGSTER
+	setflag FLAG_HIDDEN_ITEM_ROUTE3_ETHER
 # 927 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_BIRDKEEPER2
+	additem ITEM_ETHER
 # 928 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_LASS
+	setflag FLAG_HIDDEN_ITEM_ROUTE3_SUPERREPEL
 # 929 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R4_YOUNGSTER2
+	additem ITEM_SUPER_REPEL
 # 930 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_HIKER
+# 931 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_POKEMANIAC
+# 932 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_BUGCATCHER
+# 933 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_TWINS
+# 934 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_TRIATHLETE
+# 935 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_CAMPER
+# 936 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_COOL_F
+# 937 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_COOL_M
+# 938 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_BIRDKEEPER
+# 939 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_YOUNGSTER
+# 940 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_BIRDKEEPER2
+# 941 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_LASS
+# 942 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R4_YOUNGSTER2
+# 943 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R4_TRIATHLETE2
 	return
 
 ClearRoute4_2:
-# 900 "data/scripts/general_scripts.pory"
+# 913 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute4_1
 
 ClearRoute4_5:
-# 902 "data/scripts/general_scripts.pory"
+# 915 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute4_4
 
 ClearRoute4_8:
-# 904 "data/scripts/general_scripts.pory"
+# 917 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute4_7
 
 
 ClearRanch::
-# 934 "data/scripts/general_scripts.pory"
+# 947 "data/scripts/general_scripts.pory"
 	setflag FLAG_RANCH_EVENT_NPC
-# 935 "data/scripts/general_scripts.pory"
+# 948 "data/scripts/general_scripts.pory"
 	setflag FLAG_LANDMARK_POKE_RANCH
-# 936 "data/scripts/general_scripts.pory"
+# 949 "data/scripts/general_scripts.pory"
 	setflag FLAG_RANCH_HELPED
-# 937 "data/scripts/general_scripts.pory"
+# 950 "data/scripts/general_scripts.pory"
 	clearflag FLAG_HIDE_RANCH_OWNER
-# 938 "data/scripts/general_scripts.pory"
+# 951 "data/scripts/general_scripts.pory"
 	setflag FLAG_HIDE_VOLKNER_2
-# 939 "data/scripts/general_scripts.pory"
+# 952 "data/scripts/general_scripts.pory"
 	additem ITEM_HM01
-# 940 "data/scripts/general_scripts.pory"
+# 953 "data/scripts/general_scripts.pory"
 	setflag FLAG_HIDE_VOLKNER_1
-# 941 "data/scripts/general_scripts.pory"
+# 954 "data/scripts/general_scripts.pory"
 	setflag FLAG_RECEIVED_HM_CUT
-# 942 "data/scripts/general_scripts.pory"
+# 955 "data/scripts/general_scripts.pory"
 	setflag FLAG_VOLKNER_HELPED
-# 943 "data/scripts/general_scripts.pory"
+# 956 "data/scripts/general_scripts.pory"
 	setflag FLAG_JASMINE_HELPED
-# 944 "data/scripts/general_scripts.pory"
+# 957 "data/scripts/general_scripts.pory"
 	setvar VAR_POKERANCH, 1
-# 945 "data/scripts/general_scripts.pory"
+# 958 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_RANCH_ROCKET
-# 946 "data/scripts/general_scripts.pory"
+# 959 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_RANCH_ROCKET2
 	return
 
 
 ClearAldeleaf::
-# 950 "data/scripts/general_scripts.pory"
-	setflag FLAG_VISITED_WIP_CITY1
-# 951 "data/scripts/general_scripts.pory"
-	setflag FLAG_HIDE_AMPHAROS
-# 952 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDELEAF_MANIAC
-# 953 "data/scripts/general_scripts.pory"
-	setflag FLAG_SHELL_BELL_RECEIVED
-# 954 "data/scripts/general_scripts.pory"
-	additem ITEM_SHELL_BELL
-# 955 "data/scripts/general_scripts.pory"
-	additem ITEM_QUICK_BALL, 1
-# 956 "data/scripts/general_scripts.pory"
-	setflag FLAG_ALDELEAF_QUICK_BALL
-# 957 "data/scripts/general_scripts.pory"
-	setflag FLAG_KEY_RETURNED
-# 958 "data/scripts/general_scripts.pory"
-	additem ITEM_BLACK_FLUTE, 1
-# 959 "data/scripts/general_scripts.pory"
-	setflag FLAG_WHITEFLUTE_RECEIVED
-# 960 "data/scripts/general_scripts.pory"
-	additem ITEM_LAVA_COOKIE
-# 961 "data/scripts/general_scripts.pory"
-	setflag FLAG_RECEIVED_LAVA_COOKIE
-# 962 "data/scripts/general_scripts.pory"
-	setflag FLAG_TOUCHPOKEBALL
 # 963 "data/scripts/general_scripts.pory"
-	setflag FLAG_ALDELEAF_SWITCH1
+	setflag FLAG_VISITED_WIP_CITY1
 # 964 "data/scripts/general_scripts.pory"
-	setflag FLAG_ALDELEAF_SWITCH2
+	setflag FLAG_HIDE_AMPHAROS
 # 965 "data/scripts/general_scripts.pory"
-	setflag FLAG_ALDELEAF_SWITCH3
+	defeattrainer TRAINER_ALDELEAF_MANIAC
 # 966 "data/scripts/general_scripts.pory"
-	setflag FLAG_ALDELEAF_SWITCH_ALL
+	setflag FLAG_SHELL_BELL_RECEIVED
 # 967 "data/scripts/general_scripts.pory"
-	setflag FLAG_ALDELEAF_MUSHROOM2
+	additem ITEM_SHELL_BELL
 # 968 "data/scripts/general_scripts.pory"
-	additem ITEM_TINY_MUSHROOM
+	additem ITEM_QUICK_BALL, 1
 # 969 "data/scripts/general_scripts.pory"
-	setflag FLAG_ALDELEAF_LOST_KEY
+	setflag FLAG_ALDELEAF_QUICK_BALL
 # 970 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_1
+	setflag FLAG_KEY_RETURNED
 # 971 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_2
+	additem ITEM_BLACK_FLUTE, 1
 # 972 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_3
+	setflag FLAG_WHITEFLUTE_RECEIVED
 # 973 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_4
+	additem ITEM_LAVA_COOKIE
 # 974 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_5
+	setflag FLAG_RECEIVED_LAVA_COOKIE
 # 975 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_6
+	setflag FLAG_TOUCHPOKEBALL
 # 976 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_7
+	setflag FLAG_ALDELEAF_SWITCH1
 # 977 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_8
+	setflag FLAG_ALDELEAF_SWITCH2
 # 978 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_9
+	setflag FLAG_ALDELEAF_SWITCH3
 # 979 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_10
+	setflag FLAG_ALDELEAF_SWITCH_ALL
 # 980 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_11
+	setflag FLAG_ALDELEAF_MUSHROOM2
 # 981 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_12
+	additem ITEM_TINY_MUSHROOM
 # 982 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_13
+	setflag FLAG_ALDELEAF_LOST_KEY
 # 983 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_14
+	defeattrainer TRAINER_ALDEGYM_1
 # 984 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_15
+	defeattrainer TRAINER_ALDEGYM_2
 # 985 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_ALDEGYM_16
+	defeattrainer TRAINER_ALDEGYM_3
 # 986 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_LEADER_VOLKNER
+	defeattrainer TRAINER_ALDEGYM_4
 # 987 "data/scripts/general_scripts.pory"
-	setflag FLAG_DEFEATED_DEWFORD_GYM
+	defeattrainer TRAINER_ALDEGYM_5
 # 988 "data/scripts/general_scripts.pory"
-	setflag FLAG_BADGE02_GET
+	defeattrainer TRAINER_ALDEGYM_6
 # 989 "data/scripts/general_scripts.pory"
-	additem ITEM_TM_CHARGE_BEAM
+	defeattrainer TRAINER_ALDEGYM_7
 # 990 "data/scripts/general_scripts.pory"
-	setflag FLAG_ANGEREDGUYINALDELEAF
+	defeattrainer TRAINER_ALDEGYM_8
 # 991 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_ALDEGYM_9
+# 992 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_ALDEGYM_10
+# 993 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_ALDEGYM_11
+# 994 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_ALDEGYM_12
+# 995 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_ALDEGYM_13
+# 996 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_ALDEGYM_14
+# 997 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_ALDEGYM_15
+# 998 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_ALDEGYM_16
+# 999 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_LEADER_VOLKNER
+# 1000 "data/scripts/general_scripts.pory"
+	setflag FLAG_DEFEATED_DEWFORD_GYM
+# 1001 "data/scripts/general_scripts.pory"
+	setflag FLAG_BADGE02_GET
+# 1002 "data/scripts/general_scripts.pory"
+	additem ITEM_TM_CHARGE_BEAM
+# 1003 "data/scripts/general_scripts.pory"
+	setflag FLAG_ANGEREDGUYINALDELEAF
+# 1004 "data/scripts/general_scripts.pory"
 	msgbox ClearAldeleaf_Text_0
 	return
 
 
 ClearRoute28::
-# 994 "data/scripts/general_scripts.pory"
+# 1007 "data/scripts/general_scripts.pory"
 	setflag FLAG_ROUTE28_DESPAWN_BROTHER
-# 995 "data/scripts/general_scripts.pory"
+# 1008 "data/scripts/general_scripts.pory"
 	msgbox ClearRoute28_Text_0, MSGBOX_YESNO
-# 996 "data/scripts/general_scripts.pory"
+# 1009 "data/scripts/general_scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq ClearRoute28_2
 ClearRoute28_1:
-# 999 "data/scripts/general_scripts.pory"
+# 1012 "data/scripts/general_scripts.pory"
 	additem ITEM_TM_SECRET_POWER
-# 1000 "data/scripts/general_scripts.pory"
+# 1013 "data/scripts/general_scripts.pory"
 	additem ITEM_FULL_HEAL
-# 1001 "data/scripts/general_scripts.pory"
+# 1014 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R30_BUGCATCHER
-# 1002 "data/scripts/general_scripts.pory"
+# 1015 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R30_HIKER
-# 1003 "data/scripts/general_scripts.pory"
+# 1016 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R30_NINJABOY
-# 1004 "data/scripts/general_scripts.pory"
+# 1017 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R30_PSYCHIC
-# 1005 "data/scripts/general_scripts.pory"
+# 1018 "data/scripts/general_scripts.pory"
 	setflag FLAG_ROUTE28_TM
-# 1006 "data/scripts/general_scripts.pory"
+# 1019 "data/scripts/general_scripts.pory"
 	setflag FLAG_ROUTE28_ITEMBALL
-# 1007 "data/scripts/general_scripts.pory"
+# 1020 "data/scripts/general_scripts.pory"
 	setflag FLAG_ROUTE28_HIDDENBALL
-# 1008 "data/scripts/general_scripts.pory"
+# 1021 "data/scripts/general_scripts.pory"
 	additem ITEM_GREAT_BALL
 	return
 
 ClearRoute28_2:
-# 997 "data/scripts/general_scripts.pory"
+# 1010 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_BROTHER_4_ROUTE28
 	goto ClearRoute28_1
 
 
 ClearWindplume::
-# 1011 "data/scripts/general_scripts.pory"
-	setflag FLAG_LANDMARK_WINDPLUME_VALLEY
-# 1012 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_BIRDKEEPER
-# 1013 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_TRIATH
-# 1014 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_BATTLEGIRL
-# 1015 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_CAMPER
-# 1016 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_BIRDKEEPER2
-# 1017 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_MANIAC
-# 1018 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_BIRDKEEPER3
-# 1019 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_NINJABOY
-# 1020 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_LASS
-# 1021 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_TRIATH2
-# 1022 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_BIRDKEEPER4
-# 1023 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_BATTLEGIRL2
 # 1024 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_BIRDKEEPER5
+	setflag FLAG_LANDMARK_WINDPLUME_VALLEY
 # 1025 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_WPV_TR14_SKYLA
+	defeattrainer TRAINER_WPV_BIRDKEEPER
 # 1026 "data/scripts/general_scripts.pory"
-	additem ITEM_FLIGHT_FLUTE
+	defeattrainer TRAINER_WPV_TRIATH
 # 1027 "data/scripts/general_scripts.pory"
-	setflag FLAG_RECEIVED_FLIGHT_FLUTE
+	defeattrainer TRAINER_WPV_BATTLEGIRL
 # 1028 "data/scripts/general_scripts.pory"
-	additem ITEM_PRETTY_FEATHER, 6
+	defeattrainer TRAINER_WPV_CAMPER
 # 1029 "data/scripts/general_scripts.pory"
-	additem ITEM_HYPER_POTION
+	defeattrainer TRAINER_WPV_BIRDKEEPER2
 # 1030 "data/scripts/general_scripts.pory"
-	additem ITEM_IRON_BALL
+	defeattrainer TRAINER_WPV_MANIAC
 # 1031 "data/scripts/general_scripts.pory"
-	additem ITEM_ELIXIR
+	defeattrainer TRAINER_WPV_BIRDKEEPER3
 # 1032 "data/scripts/general_scripts.pory"
-	setflag FLAG_WPV_HYPER_POTION
+	defeattrainer TRAINER_WPV_NINJABOY
 # 1033 "data/scripts/general_scripts.pory"
-	setflag FLAG_WPV_FEATHER3
+	defeattrainer TRAINER_WPV_LASS
 # 1034 "data/scripts/general_scripts.pory"
-	setflag FLAG_WPV_FEATHER1
+	defeattrainer TRAINER_WPV_TRIATH2
 # 1035 "data/scripts/general_scripts.pory"
-	setflag FLAG_WPV_FEATHER2
+	defeattrainer TRAINER_WPV_BIRDKEEPER4
 # 1036 "data/scripts/general_scripts.pory"
-	setflag FLAG_WPV_FEATHER4
+	defeattrainer TRAINER_WPV_BATTLEGIRL2
 # 1037 "data/scripts/general_scripts.pory"
-	setflag FLAG_WPV_IRON_BALL
+	defeattrainer TRAINER_WPV_BIRDKEEPER5
 # 1038 "data/scripts/general_scripts.pory"
-	setflag FLAG_WPV_ELIXIR
+	defeattrainer TRAINER_WPV_TR14_SKYLA
 # 1039 "data/scripts/general_scripts.pory"
-	setflag FLAG_WPV_FEATHER5
+	additem ITEM_FLIGHT_FLUTE
 # 1040 "data/scripts/general_scripts.pory"
+	setflag FLAG_RECEIVED_FLIGHT_FLUTE
+# 1041 "data/scripts/general_scripts.pory"
+	additem ITEM_PRETTY_FEATHER, 6
+# 1042 "data/scripts/general_scripts.pory"
+	additem ITEM_HYPER_POTION
+# 1043 "data/scripts/general_scripts.pory"
+	additem ITEM_IRON_BALL
+# 1044 "data/scripts/general_scripts.pory"
+	additem ITEM_ELIXIR
+# 1045 "data/scripts/general_scripts.pory"
+	setflag FLAG_WPV_HYPER_POTION
+# 1046 "data/scripts/general_scripts.pory"
+	setflag FLAG_WPV_FEATHER3
+# 1047 "data/scripts/general_scripts.pory"
+	setflag FLAG_WPV_FEATHER1
+# 1048 "data/scripts/general_scripts.pory"
+	setflag FLAG_WPV_FEATHER2
+# 1049 "data/scripts/general_scripts.pory"
+	setflag FLAG_WPV_FEATHER4
+# 1050 "data/scripts/general_scripts.pory"
+	setflag FLAG_WPV_IRON_BALL
+# 1051 "data/scripts/general_scripts.pory"
+	setflag FLAG_WPV_ELIXIR
+# 1052 "data/scripts/general_scripts.pory"
+	setflag FLAG_WPV_FEATHER5
+# 1053 "data/scripts/general_scripts.pory"
 	setflag FLAG_WPV_FEATHER6
 	return
 
 
 ClearRoute5::
-# 1044 "data/scripts/general_scripts.pory"
+# 1057 "data/scripts/general_scripts.pory"
 	setberrytree 31, BERRY_ID_ORAN, BERRY_STAGE_NO_BERRY
-# 1045 "data/scripts/general_scripts.pory"
+# 1058 "data/scripts/general_scripts.pory"
 	setberrytree 21, BERRY_ID_PECHA, BERRY_STAGE_NO_BERRY
-# 1046 "data/scripts/general_scripts.pory"
+# 1059 "data/scripts/general_scripts.pory"
 	setberrytree 13, BERRY_ID_CHERI, BERRY_STAGE_NO_BERRY
-# 1047 "data/scripts/general_scripts.pory"
+# 1060 "data/scripts/general_scripts.pory"
 	additem ITEM_PECHA_BERRY, 2
-# 1048 "data/scripts/general_scripts.pory"
+# 1061 "data/scripts/general_scripts.pory"
 	additem ITEM_RAWST_BERRY, 2
-# 1049 "data/scripts/general_scripts.pory"
+# 1062 "data/scripts/general_scripts.pory"
 	additem ITEM_SITRUS_BERRY, 2
-# 1050 "data/scripts/general_scripts.pory"
+# 1063 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1051 "data/scripts/general_scripts.pory"
+# 1064 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute5_2
 ClearRoute5_1:
-# 1054 "data/scripts/general_scripts.pory"
+# 1067 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1055 "data/scripts/general_scripts.pory"
+# 1068 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute5_5
 ClearRoute5_4:
-# 1058 "data/scripts/general_scripts.pory"
+# 1071 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1059 "data/scripts/general_scripts.pory"
+# 1072 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute5_8
 ClearRoute5_7:
-# 1062 "data/scripts/general_scripts.pory"
+# 1075 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1063 "data/scripts/general_scripts.pory"
+# 1076 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 80
 	goto_if_ge ClearRoute5_11
 ClearRoute5_10:
-# 1064 "data/scripts/general_scripts.pory"
+# 1077 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1065 "data/scripts/general_scripts.pory"
+# 1078 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 80
 	goto_if_ge ClearRoute5_14
 ClearRoute5_13:
-# 1066 "data/scripts/general_scripts.pory"
+# 1079 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1067 "data/scripts/general_scripts.pory"
+# 1080 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 80
 	goto_if_ge ClearRoute5_17
 ClearRoute5_16:
-# 1068 "data/scripts/general_scripts.pory"
+# 1081 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1069 "data/scripts/general_scripts.pory"
+# 1082 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 80
 	goto_if_ge ClearRoute5_20
 ClearRoute5_19:
-# 1070 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE5_HIDDENITEM1
-# 1071 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE5_HIDDENITEM2
-# 1072 "data/scripts/general_scripts.pory"
-	additem ITEM_TINY_MUSHROOM, 2
-# 1073 "data/scripts/general_scripts.pory"
-	additem ITEM_SUPER_REPEL
-# 1074 "data/scripts/general_scripts.pory"
-	additem ITEM_GREAT_BALL
-# 1075 "data/scripts/general_scripts.pory"
-	additem ITEM_TM_ROCK_TOMB
-# 1076 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE5_ITEM1
-# 1077 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE5_ITEM2
-# 1078 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE5_ITEM3
-# 1079 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE5_HIDDENITEM5
-# 1080 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE5_HIDDENITEM4
-# 1081 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE5_HIDDENITEM3
-# 1082 "data/scripts/general_scripts.pory"
-	additem ITEM_MAX_ETHER
 # 1083 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_ACETRAINER
+	setflag FLAG_ROUTE5_HIDDENITEM1
 # 1084 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_FISHER
+	setflag FLAG_ROUTE5_HIDDENITEM2
 # 1085 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_BEAUTY
+	additem ITEM_TINY_MUSHROOM, 2
 # 1086 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_YOUNGCOUPLE
+	additem ITEM_SUPER_REPEL
 # 1087 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_LASS1
+	additem ITEM_GREAT_BALL
 # 1088 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_POKEFAN_F
+	additem ITEM_TM_ROCK_TOMB
 # 1089 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_LASS2
+	setflag FLAG_ROUTE5_ITEM1
 # 1090 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_GENTLEMAN
+	setflag FLAG_ROUTE5_ITEM2
 # 1091 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_YOUNGSTER
+	setflag FLAG_ROUTE5_ITEM3
 # 1092 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_TRIATHLETE
+	setflag FLAG_ROUTE5_HIDDENITEM5
 # 1093 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_RICHBOY
+	setflag FLAG_ROUTE5_HIDDENITEM4
 # 1094 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_KINDLER
+	setflag FLAG_ROUTE5_HIDDENITEM3
 # 1095 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_BUGCATCHER
+	additem ITEM_MAX_ETHER
 # 1096 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_NINJABOY
+	defeattrainer TRAINER_R5_ACETRAINER
 # 1097 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R5_HIKER
+	defeattrainer TRAINER_R5_FISHER
 # 1098 "data/scripts/general_scripts.pory"
-	additem ITEM_EVIOLITE
+	defeattrainer TRAINER_R5_BEAUTY
 # 1099 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_YOUNGCOUPLE
+# 1100 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_LASS1
+# 1101 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_POKEFAN_F
+# 1102 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_LASS2
+# 1103 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_GENTLEMAN
+# 1104 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_YOUNGSTER
+# 1105 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_TRIATHLETE
+# 1106 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_RICHBOY
+# 1107 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_KINDLER
+# 1108 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_BUGCATCHER
+# 1109 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_NINJABOY
+# 1110 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_R5_HIKER
+# 1111 "data/scripts/general_scripts.pory"
+	additem ITEM_EVIOLITE
+# 1112 "data/scripts/general_scripts.pory"
 	addbp 20
 	return
 
 ClearRoute5_2:
-# 1052 "data/scripts/general_scripts.pory"
+# 1065 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute5_1
 
 ClearRoute5_5:
-# 1056 "data/scripts/general_scripts.pory"
+# 1069 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute5_4
 
 ClearRoute5_8:
-# 1060 "data/scripts/general_scripts.pory"
+# 1073 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute5_7
 
 ClearRoute5_11:
-# 1063 "data/scripts/general_scripts.pory"
+# 1076 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute5_10
 
 ClearRoute5_14:
-# 1065 "data/scripts/general_scripts.pory"
+# 1078 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute5_13
 
 ClearRoute5_17:
-# 1067 "data/scripts/general_scripts.pory"
+# 1080 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute5_16
 
 ClearRoute5_20:
-# 1069 "data/scripts/general_scripts.pory"
+# 1082 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute5_19
 
 
 ClearFlowerFields::
-# 1103 "data/scripts/general_scripts.pory"
+# 1116 "data/scripts/general_scripts.pory"
 	setvar VAR_MINA_INTRO_QUEST, STORY_MINA_INTRODUCED
-# 1104 "data/scripts/general_scripts.pory"
+# 1117 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLOWERFIELDS_ITEM_1
-# 1105 "data/scripts/general_scripts.pory"
+# 1118 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLOWERFIELDS_ITEM_2
-# 1106 "data/scripts/general_scripts.pory"
+# 1119 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLOWERFIELDS_ITEM_3
-# 1107 "data/scripts/general_scripts.pory"
+# 1120 "data/scripts/general_scripts.pory"
 	additem ITEM_ORAN_BERRY
-# 1108 "data/scripts/general_scripts.pory"
+# 1121 "data/scripts/general_scripts.pory"
 	additem ITEM_HONEY
-# 1109 "data/scripts/general_scripts.pory"
+# 1122 "data/scripts/general_scripts.pory"
 	additem ITEM_HONEY
-# 1110 "data/scripts/general_scripts.pory"
+# 1123 "data/scripts/general_scripts.pory"
 	setflag FLAG_LANDMARK_FLOWER_FIELDS
-# 1111 "data/scripts/general_scripts.pory"
+# 1124 "data/scripts/general_scripts.pory"
 	additem ITEM_RARE_CANDY
 	return
 
 
 ClearSkyloch::
-# 1115 "data/scripts/general_scripts.pory"
+# 1128 "data/scripts/general_scripts.pory"
 	setflag FLAG_VISITED_WIP_TOWN2
-# 1116 "data/scripts/general_scripts.pory"
+# 1129 "data/scripts/general_scripts.pory"
 	additem ITEM_OCCA_BERRY, 1
-# 1117 "data/scripts/general_scripts.pory"
+# 1130 "data/scripts/general_scripts.pory"
 	setflag FLAG_SKYLOCH_CASTELIACONE
-# 1118 "data/scripts/general_scripts.pory"
+# 1131 "data/scripts/general_scripts.pory"
 	additem ITEM_BERRY_JUICE, 1
-# 1119 "data/scripts/general_scripts.pory"
+# 1132 "data/scripts/general_scripts.pory"
 	setflag FLAG_SKYLOCH_JUICE
 	return
 
 
 ClearRoute6::
-# 1123 "data/scripts/general_scripts.pory"
+# 1136 "data/scripts/general_scripts.pory"
 	setflag FLAG_DEVON_RESCUED
-# 1124 "data/scripts/general_scripts.pory"
+# 1137 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R6_RANGER_M
-# 1125 "data/scripts/general_scripts.pory"
+# 1138 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R6_CAMPER_F
-# 1126 "data/scripts/general_scripts.pory"
+# 1139 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R6_HIKER
-# 1127 "data/scripts/general_scripts.pory"
+# 1140 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R6_CAMPER_M2
-# 1128 "data/scripts/general_scripts.pory"
+# 1141 "data/scripts/general_scripts.pory"
 	defeattrainer TRAINER_R6_KINDLER
 	return
 
 
 ClearRoute8::
-# 1132 "data/scripts/general_scripts.pory"
-	additem ITEM_GREAT_BALL
-# 1133 "data/scripts/general_scripts.pory"
-	additem ITEM_TM_ROCK_POLISH
-# 1134 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_PARASOLLADY
-# 1135 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_SRJR
-# 1136 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_AROMALADY
-# 1137 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_YOUNGSTER
-# 1138 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_PSYCHIC_F
-# 1139 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_ENTHUSIAST
-# 1140 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_TRIATHLETE_M
-# 1141 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_GENTLEMAN
-# 1142 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_HIKER
-# 1143 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_OLDCOUPLE
-# 1144 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_R8_BIRDKEEPER
 # 1145 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE8_ITEM1
+	additem ITEM_GREAT_BALL
 # 1146 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE8_ITEM2
+	additem ITEM_TM_ROCK_POLISH
 # 1147 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE8_ITEM3
+	defeattrainer TRAINER_R8_PARASOLLADY
 # 1148 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE8_ITEM5
+	defeattrainer TRAINER_R8_SRJR
 # 1149 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE8_ITEM6
+	defeattrainer TRAINER_R8_AROMALADY
 # 1150 "data/scripts/general_scripts.pory"
-	additem ITEM_REVIVE
+	defeattrainer TRAINER_R8_YOUNGSTER
 # 1151 "data/scripts/general_scripts.pory"
-	additem ITEM_ORAN_BERRY
+	defeattrainer TRAINER_R8_PSYCHIC_F
 # 1152 "data/scripts/general_scripts.pory"
-	additem ITEM_FULL_HEAL
+	defeattrainer TRAINER_R8_ENTHUSIAST
 # 1153 "data/scripts/general_scripts.pory"
-	setflag FLAG_LANDMARK_FLOWER_SHOP
+	defeattrainer TRAINER_R8_TRIATHLETE_M
 # 1154 "data/scripts/general_scripts.pory"
-	setflag FLAG_MET_PRETTY_PETAL_SHOP_OWNER
+	defeattrainer TRAINER_R8_GENTLEMAN
 # 1155 "data/scripts/general_scripts.pory"
-	additem ITEM_WAILMER_PAIL
+	defeattrainer TRAINER_R8_HIKER
 # 1156 "data/scripts/general_scripts.pory"
-	setflag FLAG_RECEIVED_WAILMER_PAIL
+	defeattrainer TRAINER_R8_OLDCOUPLE
 # 1157 "data/scripts/general_scripts.pory"
-	setberrytree 15, BERRY_ID_ORAN, BERRY_STAGE_NO_BERRY
+	defeattrainer TRAINER_R8_BIRDKEEPER
 # 1158 "data/scripts/general_scripts.pory"
-	setberrytree 22, BERRY_ID_PECHA, BERRY_STAGE_NO_BERRY
+	setflag FLAG_ROUTE8_ITEM1
 # 1159 "data/scripts/general_scripts.pory"
-	setberrytree 24, BERRY_ID_CHERI, BERRY_STAGE_NO_BERRY
+	setflag FLAG_ROUTE8_ITEM2
 # 1160 "data/scripts/general_scripts.pory"
-	setberrytree 33, BERRY_ID_CHERI, BERRY_STAGE_NO_BERRY
+	setflag FLAG_ROUTE8_ITEM3
 # 1161 "data/scripts/general_scripts.pory"
-	additem ITEM_POMEG_BERRY, 2
+	setflag FLAG_ROUTE8_ITEM5
 # 1162 "data/scripts/general_scripts.pory"
-	additem ITEM_RAWST_BERRY, 2
+	setflag FLAG_ROUTE8_ITEM6
 # 1163 "data/scripts/general_scripts.pory"
-	additem ITEM_PECHA_BERRY, 2
+	additem ITEM_REVIVE
 # 1164 "data/scripts/general_scripts.pory"
-	additem ITEM_SITRUS_BERRY, 2
+	additem ITEM_ORAN_BERRY
 # 1165 "data/scripts/general_scripts.pory"
-	trystrangeseed
+	additem ITEM_FULL_HEAL
 # 1166 "data/scripts/general_scripts.pory"
+	setflag FLAG_LANDMARK_FLOWER_SHOP
+# 1167 "data/scripts/general_scripts.pory"
+	setflag FLAG_MET_PRETTY_PETAL_SHOP_OWNER
+# 1168 "data/scripts/general_scripts.pory"
+	additem ITEM_WAILMER_PAIL
+# 1169 "data/scripts/general_scripts.pory"
+	setflag FLAG_RECEIVED_WAILMER_PAIL
+# 1170 "data/scripts/general_scripts.pory"
+	setberrytree 15, BERRY_ID_ORAN, BERRY_STAGE_NO_BERRY
+# 1171 "data/scripts/general_scripts.pory"
+	setberrytree 22, BERRY_ID_PECHA, BERRY_STAGE_NO_BERRY
+# 1172 "data/scripts/general_scripts.pory"
+	setberrytree 24, BERRY_ID_CHERI, BERRY_STAGE_NO_BERRY
+# 1173 "data/scripts/general_scripts.pory"
+	setberrytree 33, BERRY_ID_CHERI, BERRY_STAGE_NO_BERRY
+# 1174 "data/scripts/general_scripts.pory"
+	additem ITEM_POMEG_BERRY, 2
+# 1175 "data/scripts/general_scripts.pory"
+	additem ITEM_RAWST_BERRY, 2
+# 1176 "data/scripts/general_scripts.pory"
+	additem ITEM_PECHA_BERRY, 2
+# 1177 "data/scripts/general_scripts.pory"
+	additem ITEM_SITRUS_BERRY, 2
+# 1178 "data/scripts/general_scripts.pory"
+	trystrangeseed
+# 1179 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute8_2
 ClearRoute8_1:
-# 1169 "data/scripts/general_scripts.pory"
+# 1182 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1170 "data/scripts/general_scripts.pory"
+# 1183 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute8_5
 ClearRoute8_4:
-# 1173 "data/scripts/general_scripts.pory"
+# 1186 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1174 "data/scripts/general_scripts.pory"
+# 1187 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 60
 	goto_if_ge ClearRoute8_8
 ClearRoute8_7:
-# 1177 "data/scripts/general_scripts.pory"
-	trystrangeseed
-# 1178 "data/scripts/general_scripts.pory"
-	compare VAR_0x8004, 60
-	goto_if_ge ClearRoute8_11
-ClearRoute8_10:
-# 1181 "data/scripts/general_scripts.pory"
-	trystrangeseed
-# 1182 "data/scripts/general_scripts.pory"
-	compare VAR_0x8004, 80
-	goto_if_ge ClearRoute8_14
-ClearRoute8_13:
-# 1185 "data/scripts/general_scripts.pory"
-	trystrangeseed
-# 1186 "data/scripts/general_scripts.pory"
-	compare VAR_0x8004, 80
-	goto_if_ge ClearRoute8_17
-ClearRoute8_16:
 # 1190 "data/scripts/general_scripts.pory"
 	trystrangeseed
 # 1191 "data/scripts/general_scripts.pory"
+	compare VAR_0x8004, 60
+	goto_if_ge ClearRoute8_11
+ClearRoute8_10:
+# 1194 "data/scripts/general_scripts.pory"
+	trystrangeseed
+# 1195 "data/scripts/general_scripts.pory"
+	compare VAR_0x8004, 80
+	goto_if_ge ClearRoute8_14
+ClearRoute8_13:
+# 1198 "data/scripts/general_scripts.pory"
+	trystrangeseed
+# 1199 "data/scripts/general_scripts.pory"
+	compare VAR_0x8004, 80
+	goto_if_ge ClearRoute8_17
+ClearRoute8_16:
+# 1203 "data/scripts/general_scripts.pory"
+	trystrangeseed
+# 1204 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 80
 	goto_if_ge ClearRoute8_20
 ClearRoute8_19:
-# 1195 "data/scripts/general_scripts.pory"
+# 1208 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1196 "data/scripts/general_scripts.pory"
+# 1209 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 80
 	goto_if_ge ClearRoute8_23
 ClearRoute8_22:
-# 1200 "data/scripts/general_scripts.pory"
+# 1213 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1201 "data/scripts/general_scripts.pory"
+# 1214 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 80
 	goto_if_ge ClearRoute8_26
 ClearRoute8_25:
-# 1205 "data/scripts/general_scripts.pory"
+# 1218 "data/scripts/general_scripts.pory"
 	trystrangeseed
-# 1206 "data/scripts/general_scripts.pory"
+# 1219 "data/scripts/general_scripts.pory"
 	compare VAR_0x8004, 80
 	goto_if_ge ClearRoute8_29
 ClearRoute8_28:
 	return
 
 ClearRoute8_2:
-# 1167 "data/scripts/general_scripts.pory"
+# 1180 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute8_1
 
 ClearRoute8_5:
-# 1171 "data/scripts/general_scripts.pory"
+# 1184 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute8_4
 
 ClearRoute8_8:
-# 1175 "data/scripts/general_scripts.pory"
+# 1188 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute8_7
 
 ClearRoute8_11:
-# 1179 "data/scripts/general_scripts.pory"
+# 1192 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute8_10
 
 ClearRoute8_14:
-# 1183 "data/scripts/general_scripts.pory"
+# 1196 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute8_13
 
 ClearRoute8_17:
-# 1187 "data/scripts/general_scripts.pory"
+# 1200 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute8_16
 
 ClearRoute8_20:
-# 1192 "data/scripts/general_scripts.pory"
+# 1205 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute8_19
 
 ClearRoute8_23:
-# 1197 "data/scripts/general_scripts.pory"
+# 1210 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute8_22
 
 ClearRoute8_26:
-# 1202 "data/scripts/general_scripts.pory"
+# 1215 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute8_25
 
 ClearRoute8_29:
-# 1207 "data/scripts/general_scripts.pory"
+# 1220 "data/scripts/general_scripts.pory"
 	additem ITEM_STRANGE_SEED
 	goto ClearRoute8_28
 
 
 ClearShoreslate::
-# 1212 "data/scripts/general_scripts.pory"
-	additem ITEM_SUPER_POTION
-# 1213 "data/scripts/general_scripts.pory"
-	setflag FLAG_RECEIVED_SHORESLATE_POTION
-# 1214 "data/scripts/general_scripts.pory"
-	setrespawn HEAL_LOCATION_SHORESLATE_CITY
-# 1215 "data/scripts/general_scripts.pory"
-	setflag FLAG_VISITED_SHORESLATE
-# 1216 "data/scripts/general_scripts.pory"
-	setflag FLAG_ROUTE28_DESPAWN_BROTHER
-# 1217 "data/scripts/general_scripts.pory"
-	additem ITEM_AIR_BALLOON
-# 1218 "data/scripts/general_scripts.pory"
-	setflag FLAG_GIVEN_CASTELIATOGIRL
-# 1219 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_SHORESLATE_ROCKET
-# 1220 "data/scripts/general_scripts.pory"
-	giveitem ITEM_GO_GOGGLES
-# 1221 "data/scripts/general_scripts.pory"
-	setvar VAR_DESERT_BYPASS, 1
-# 1222 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC1F_ROCKET_1
-# 1223 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC1F_ROCKET_2
-# 1224 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC_BASEROCKET_1
 # 1225 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC_BASEROCKET_2
-# 1226 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC_BASEROCKET_3
-# 1227 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC_BASEROCKET_4
-# 1228 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC2F_ROCKET_1
-# 1229 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC2F_ROCKET_2
-# 1230 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC2F_ROCKET_3
-# 1231 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC2F_ROCKET_4
-# 1232 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC2F_ROCKET_5
-# 1233 "data/scripts/general_scripts.pory"
-	defeattrainer TRAINER_DC3F_ROCKET_1
-# 1234 "data/scripts/general_scripts.pory"
 	additem ITEM_SUPER_POTION
+# 1226 "data/scripts/general_scripts.pory"
+	setflag FLAG_RECEIVED_SHORESLATE_POTION
+# 1227 "data/scripts/general_scripts.pory"
+	setrespawn HEAL_LOCATION_SHORESLATE_CITY
+# 1228 "data/scripts/general_scripts.pory"
+	setflag FLAG_VISITED_SHORESLATE
+# 1229 "data/scripts/general_scripts.pory"
+	setflag FLAG_ROUTE28_DESPAWN_BROTHER
+# 1230 "data/scripts/general_scripts.pory"
+	additem ITEM_AIR_BALLOON
+# 1231 "data/scripts/general_scripts.pory"
+	setflag FLAG_GIVEN_CASTELIATOGIRL
+# 1232 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_SHORESLATE_ROCKET
+# 1233 "data/scripts/general_scripts.pory"
+	giveitem ITEM_GO_GOGGLES
+# 1234 "data/scripts/general_scripts.pory"
+	setvar VAR_DESERT_BYPASS, 1
 # 1235 "data/scripts/general_scripts.pory"
-	setflag FLAG_BASEMENT_SUPERPOTION
+	defeattrainer TRAINER_DC1F_ROCKET_1
 # 1236 "data/scripts/general_scripts.pory"
-	additem ITEM_QUICK_BALL
+	defeattrainer TRAINER_DC1F_ROCKET_2
 # 1237 "data/scripts/general_scripts.pory"
-	setflag FLAG_DEVONCORP_BASEMENT_BALL
+	defeattrainer TRAINER_DC_BASEROCKET_1
 # 1238 "data/scripts/general_scripts.pory"
-	setflag FLAG_DEVON_UNDER_ATTACK
+	defeattrainer TRAINER_DC_BASEROCKET_2
 # 1239 "data/scripts/general_scripts.pory"
-	setflag FLAG_HELPED_DEVON_CORP
+	defeattrainer TRAINER_DC_BASEROCKET_3
 # 1240 "data/scripts/general_scripts.pory"
-	clearflag FLAG_HIDE_SHORESLATE_BOAT
+	defeattrainer TRAINER_DC_BASEROCKET_4
 # 1241 "data/scripts/general_scripts.pory"
-	additem ITEM_HM05
+	defeattrainer TRAINER_DC2F_ROCKET_1
 # 1242 "data/scripts/general_scripts.pory"
-	setflag FLAG_RECEIVED_BIKE
+	defeattrainer TRAINER_DC2F_ROCKET_2
 # 1243 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_DC2F_ROCKET_3
+# 1244 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_DC2F_ROCKET_4
+# 1245 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_DC2F_ROCKET_5
+# 1246 "data/scripts/general_scripts.pory"
+	defeattrainer TRAINER_DC3F_ROCKET_1
+# 1247 "data/scripts/general_scripts.pory"
+	additem ITEM_SUPER_POTION
+# 1248 "data/scripts/general_scripts.pory"
+	setflag FLAG_BASEMENT_SUPERPOTION
+# 1249 "data/scripts/general_scripts.pory"
+	additem ITEM_QUICK_BALL
+# 1250 "data/scripts/general_scripts.pory"
+	setflag FLAG_DEVONCORP_BASEMENT_BALL
+# 1251 "data/scripts/general_scripts.pory"
+	setflag FLAG_DEVON_UNDER_ATTACK
+# 1252 "data/scripts/general_scripts.pory"
+	setflag FLAG_HELPED_DEVON_CORP
+# 1253 "data/scripts/general_scripts.pory"
+	clearflag FLAG_HIDE_SHORESLATE_BOAT
+# 1254 "data/scripts/general_scripts.pory"
+	additem ITEM_HM05
+# 1255 "data/scripts/general_scripts.pory"
+	setflag FLAG_RECEIVED_BIKE
+# 1256 "data/scripts/general_scripts.pory"
 	additem ITEM_ACRO_BIKE
 	return
 
 
 Pearlwood_Debug::
-# 1248 "data/scripts/general_scripts.pory"
-	goto_if_set FLAG_BADGE01_GET, Pearlwood_Debug_2
-# 1254 "data/scripts/general_scripts.pory"
-	goto_if_unset FLAG_SYS_POKEDEX_GET, Pearlwood_Debug_5
-# 1259 "data/scripts/general_scripts.pory"
-	msgbox Pearlwood_Debug_Text_2
-# 1260 "data/scripts/general_scripts.pory"
-	call SkipToShoreslate
 # 1261 "data/scripts/general_scripts.pory"
+	goto_if_set FLAG_BADGE01_GET, Pearlwood_Debug_2
+# 1267 "data/scripts/general_scripts.pory"
+	goto_if_unset FLAG_SYS_POKEDEX_GET, Pearlwood_Debug_5
+# 1272 "data/scripts/general_scripts.pory"
+	msgbox Pearlwood_Debug_Text_2
+# 1273 "data/scripts/general_scripts.pory"
+	call SkipToShoreslate
+# 1274 "data/scripts/general_scripts.pory"
 	msgbox Pearlwood_Debug_Text_3, MSGBOX_YESNO
-# 1262 "data/scripts/general_scripts.pory"
+# 1275 "data/scripts/general_scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq Pearlwood_Debug_8
-# 1268 "data/scripts/general_scripts.pory"
+# 1281 "data/scripts/general_scripts.pory"
 	msgbox Pearlwood_Debug_Text_4
-# 1269 "data/scripts/general_scripts.pory"
+# 1282 "data/scripts/general_scripts.pory"
 	removeobject 7
 Pearlwood_Debug_7:
-# 1271 "data/scripts/general_scripts.pory"
+# 1284 "data/scripts/general_scripts.pory"
 	release
 	end
 
 Pearlwood_Debug_2:
-# 1249 "data/scripts/general_scripts.pory"
+# 1262 "data/scripts/general_scripts.pory"
 	msgbox Pearlwood_Debug_Text_0
-# 1250 "data/scripts/general_scripts.pory"
+# 1263 "data/scripts/general_scripts.pory"
 	removeobject 7
-# 1251 "data/scripts/general_scripts.pory"
+# 1264 "data/scripts/general_scripts.pory"
 	release
 	end
 
 Pearlwood_Debug_5:
-# 1255 "data/scripts/general_scripts.pory"
+# 1268 "data/scripts/general_scripts.pory"
 	msgbox Pearlwood_Debug_Text_1
-# 1256 "data/scripts/general_scripts.pory"
+# 1269 "data/scripts/general_scripts.pory"
 	release
 	end
 
 Pearlwood_Debug_8:
-# 1263 "data/scripts/general_scripts.pory"
+# 1276 "data/scripts/general_scripts.pory"
 	setflag FLAG_OPENED_MAP_FROM_SIGN
-# 1264 "data/scripts/general_scripts.pory"
+# 1277 "data/scripts/general_scripts.pory"
 	fadescreen FADE_TO_BLACK
-# 1265 "data/scripts/general_scripts.pory"
+# 1278 "data/scripts/general_scripts.pory"
 	callnative OpenFlyMapFromSign
 	goto Pearlwood_Debug_7
 
 
 UnlockFlightpoint_1::
-# 1276 "data/scripts/general_scripts.pory"
+# 1289 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLIGHTPOINT1
-# 1277 "data/scripts/general_scripts.pory"
+# 1290 "data/scripts/general_scripts.pory"
 	release
 	return
 
 
 UnlockFlightpoint_2::
-# 1281 "data/scripts/general_scripts.pory"
+# 1294 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLIGHTPOINT2
-# 1282 "data/scripts/general_scripts.pory"
+# 1295 "data/scripts/general_scripts.pory"
 	release
 	return
 
 
 UnlockFlightpoint_3::
-# 1286 "data/scripts/general_scripts.pory"
+# 1299 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLIGHTPOINT3
-# 1287 "data/scripts/general_scripts.pory"
+# 1300 "data/scripts/general_scripts.pory"
 	release
 	return
 
 
 UnlockFlightpoint_4::
-# 1291 "data/scripts/general_scripts.pory"
+# 1304 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLIGHTPOINT4
-# 1292 "data/scripts/general_scripts.pory"
+# 1305 "data/scripts/general_scripts.pory"
 	release
 	return
 
 
 UnlockFlightpoint_5::
-# 1296 "data/scripts/general_scripts.pory"
+# 1309 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLIGHTPOINT5
-# 1297 "data/scripts/general_scripts.pory"
+# 1310 "data/scripts/general_scripts.pory"
 	release
 	return
 
 
 UnlockFlightpoint_6::
-# 1301 "data/scripts/general_scripts.pory"
+# 1314 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLIGHTPOINT6
-# 1302 "data/scripts/general_scripts.pory"
+# 1315 "data/scripts/general_scripts.pory"
 	release
 	return
 
 
 UnlockFlightpoint_7::
-# 1306 "data/scripts/general_scripts.pory"
+# 1319 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLIGHTPOINT7
-# 1307 "data/scripts/general_scripts.pory"
+# 1320 "data/scripts/general_scripts.pory"
 	release
 	return
 
 
 UnlockFlightpoint_8::
-# 1311 "data/scripts/general_scripts.pory"
+# 1324 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLIGHTPOINT8
-# 1312 "data/scripts/general_scripts.pory"
+# 1325 "data/scripts/general_scripts.pory"
 	release
 	return
 
 
 UnlockFlightpoint_9::
-# 1316 "data/scripts/general_scripts.pory"
+# 1329 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLIGHTPOINT9
-# 1317 "data/scripts/general_scripts.pory"
+# 1330 "data/scripts/general_scripts.pory"
 	release
 	return
 
 
 UnlockFlightpoint_10::
-# 1321 "data/scripts/general_scripts.pory"
+# 1334 "data/scripts/general_scripts.pory"
 	setflag FLAG_FLIGHTPOINT10
-# 1322 "data/scripts/general_scripts.pory"
+# 1335 "data/scripts/general_scripts.pory"
 	release
 	return
 
 
 DriftblimExpress::
-# 1326 "data/scripts/general_scripts.pory"
+# 1339 "data/scripts/general_scripts.pory"
 	faceplayer
-# 1327 "data/scripts/general_scripts.pory"
+# 1340 "data/scripts/general_scripts.pory"
 	callnative SetLastVisitedDrifblimBalloon
-# 1328 "data/scripts/general_scripts.pory"
+# 1341 "data/scripts/general_scripts.pory"
 	goto_if_unset FLAG_INTRO_TO_DRIFBLIM_EXPRESS, DriftblimExpress_2
-# 1333 "data/scripts/general_scripts.pory"
+# 1346 "data/scripts/general_scripts.pory"
 	msgbox DriftblimExpress_Text_0, MSGBOX_YESNO
 DriftblimExpress_1:
-# 1335 "data/scripts/general_scripts.pory"
+# 1348 "data/scripts/general_scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq DriftblimExpress_6
-# 1340 "data/scripts/general_scripts.pory"
+# 1353 "data/scripts/general_scripts.pory"
 	setflag FLAG_OPENED_MAP_FROM_SIGN
-# 1341 "data/scripts/general_scripts.pory"
+# 1354 "data/scripts/general_scripts.pory"
 	msgbox DriftblimExpress_Text_2
-# 1342 "data/scripts/general_scripts.pory"
+# 1355 "data/scripts/general_scripts.pory"
 	fadescreen FADE_TO_BLACK
-# 1343 "data/scripts/general_scripts.pory"
+# 1356 "data/scripts/general_scripts.pory"
 	callnative OpenFlyMapFromSign
-# 1344 "data/scripts/general_scripts.pory"
+# 1357 "data/scripts/general_scripts.pory"
 	waitstate
-# 1345 "data/scripts/general_scripts.pory"
+# 1358 "data/scripts/general_scripts.pory"
 	callnative ClearDrifblimBalloonFlag
-# 1346 "data/scripts/general_scripts.pory"
+# 1359 "data/scripts/general_scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq DriftblimExpress_9
-# 1351 "data/scripts/general_scripts.pory"
+# 1364 "data/scripts/general_scripts.pory"
 	msgbox DriftblimExpress_Text_3, MSGBOX_AUTOCLOSE
-# 1352 "data/scripts/general_scripts.pory"
+# 1365 "data/scripts/general_scripts.pory"
 	delay 8
-# 1353 "data/scripts/general_scripts.pory"
+# 1366 "data/scripts/general_scripts.pory"
 	switch VAR_FACING
-# 1354 "data/scripts/general_scripts.pory"
+# 1367 "data/scripts/general_scripts.pory"
 	case DIR_NORTH, DriftblimExpress_13
-# 1356 "data/scripts/general_scripts.pory"
+# 1369 "data/scripts/general_scripts.pory"
 	case DIR_WEST, DriftblimExpress_14
-# 1358 "data/scripts/general_scripts.pory"
+# 1371 "data/scripts/general_scripts.pory"
 	case DIR_EAST, DriftblimExpress_15
-# 1360 "data/scripts/general_scripts.pory"
+# 1373 "data/scripts/general_scripts.pory"
 	case DIR_SOUTH, DriftblimExpress_16
 DriftblimExpress_11:
-# 1363 "data/scripts/general_scripts.pory"
+# 1376 "data/scripts/general_scripts.pory"
 	waitmovement 0
-# 1364 "data/scripts/general_scripts.pory"
+# 1377 "data/scripts/general_scripts.pory"
 	delay 8
-# 1365 "data/scripts/general_scripts.pory"
+# 1378 "data/scripts/general_scripts.pory"
 	compare VAR_0x8002, DIR_EAST
 	goto_if_eq DriftblimExpress_18
-# 1369 "data/scripts/general_scripts.pory"
+# 1382 "data/scripts/general_scripts.pory"
 	warpsilent MAP_HIGH_IN_THE_SKY, 1
 DriftblimExpress_17:
-# 1371 "data/scripts/general_scripts.pory"
+# 1384 "data/scripts/general_scripts.pory"
 	waitstate
 	return
 
 DriftblimExpress_2:
-# 1329 "data/scripts/general_scripts.pory"
+# 1342 "data/scripts/general_scripts.pory"
 	setflag FLAG_INTRO_TO_DRIFBLIM_EXPRESS
-# 1330 "data/scripts/general_scripts.pory"
+# 1343 "data/scripts/general_scripts.pory"
 	msgbox DriftblimExpress_Text, MSGBOX_YESNO
 	goto DriftblimExpress_1
 
 DriftblimExpress_6:
-# 1336 "data/scripts/general_scripts.pory"
+# 1349 "data/scripts/general_scripts.pory"
 	msgbox DriftblimExpress_Text_1
-# 1337 "data/scripts/general_scripts.pory"
+# 1350 "data/scripts/general_scripts.pory"
 	release
 	end
 
 DriftblimExpress_9:
-# 1347 "data/scripts/general_scripts.pory"
+# 1360 "data/scripts/general_scripts.pory"
 	msgbox DriftblimExpress_Text_1
-# 1348 "data/scripts/general_scripts.pory"
+# 1361 "data/scripts/general_scripts.pory"
 	release
 	end
 
 DriftblimExpress_13:
-# 1355 "data/scripts/general_scripts.pory"
+# 1368 "data/scripts/general_scripts.pory"
 	applymovement LOCALID_PLAYER, DriftblimExpress_Movement_0
 	goto DriftblimExpress_11
 
 DriftblimExpress_14:
-# 1357 "data/scripts/general_scripts.pory"
+# 1370 "data/scripts/general_scripts.pory"
 	applymovement LOCALID_PLAYER, DriftblimExpress_Movement_1
 	goto DriftblimExpress_11
 
 DriftblimExpress_15:
-# 1359 "data/scripts/general_scripts.pory"
+# 1372 "data/scripts/general_scripts.pory"
 	applymovement LOCALID_PLAYER, DriftblimExpress_Movement_2
 	goto DriftblimExpress_11
 
 DriftblimExpress_16:
-# 1361 "data/scripts/general_scripts.pory"
+# 1374 "data/scripts/general_scripts.pory"
 	applymovement LOCALID_PLAYER, DriftblimExpress_Movement_3
 	goto DriftblimExpress_11
 
 DriftblimExpress_18:
-# 1366 "data/scripts/general_scripts.pory"
+# 1379 "data/scripts/general_scripts.pory"
 	warpsilent MAP_HIGH_IN_THE_SKY, 0
 	goto DriftblimExpress_17
+
+
+# 1397 "data/scripts/general_scripts.pory"
+WalkNorth:
+# 1397 "data/scripts/general_scripts.pory"
+	walk_up
+	step_end
+
+# 1398 "data/scripts/general_scripts.pory"
+WalkSouth:
+# 1398 "data/scripts/general_scripts.pory"
+	walk_down
+	step_end
+
+# 1399 "data/scripts/general_scripts.pory"
+WalkEast:
+# 1399 "data/scripts/general_scripts.pory"
+	walk_right
+	step_end
+
+# 1400 "data/scripts/general_scripts.pory"
+WalkWest:
+# 1400 "data/scripts/general_scripts.pory"
+	walk_left
+	step_end
+
+# 1401 "data/scripts/general_scripts.pory"
+WalkNorthEast:
+# 1401 "data/scripts/general_scripts.pory"
+	walk_diag_northeast
+	step_end
+
+# 1402 "data/scripts/general_scripts.pory"
+WalkNorthWest:
+# 1402 "data/scripts/general_scripts.pory"
+	walk_diag_northwest
+	step_end
+
+# 1403 "data/scripts/general_scripts.pory"
+WalkSouthEast:
+# 1403 "data/scripts/general_scripts.pory"
+	walk_diag_southeast
+	step_end
+
+# 1404 "data/scripts/general_scripts.pory"
+WalkSouthWest:
+# 1404 "data/scripts/general_scripts.pory"
+	walk_diag_southwest
+	step_end
+
+# 1405 "data/scripts/general_scripts.pory"
+EndWalkMovement:
+# 1405 "data/scripts/general_scripts.pory"
+	step_end
+
+MovePlayerToXY::
+# 1408 "data/scripts/general_scripts.pory"
+	lockall
+# 1409 "data/scripts/general_scripts.pory"
+	getplayerxy VAR_0x8001, VAR_0x8002
+# 1410 "data/scripts/general_scripts.pory"
+	copyvar VAR_0x8005, VAR_0x8001
+# 1411 "data/scripts/general_scripts.pory"
+	copyvar VAR_0x8006, VAR_0x8002
+# 1412 "data/scripts/general_scripts.pory"
+	call MovePlayerToDest
+# 1413 "data/scripts/general_scripts.pory"
+	delay 60
+# 1414 "data/scripts/general_scripts.pory"
+	getplayerxy VAR_0x8001, VAR_0x8002
+# 1415 "data/scripts/general_scripts.pory"
+	copyvar VAR_0x8003, VAR_0x8005
+# 1416 "data/scripts/general_scripts.pory"
+	copyvar VAR_0x8004, VAR_0x8006
+# 1417 "data/scripts/general_scripts.pory"
+	call MovePlayerToDest
+# 1418 "data/scripts/general_scripts.pory"
+	release
+	end
+
+
+MovePlayerToDest::
+MovePlayerToDest_2:
+# 1423 "data/scripts/general_scripts.pory"
+	compare VAR_0x8001, VAR_0x8003
+	goto_if_ne MovePlayerToDest_3
+# 1423 "data/scripts/general_scripts.pory"
+	compare VAR_0x8002, VAR_0x8004
+	goto_if_ne MovePlayerToDest_3
+# 1464 "data/scripts/general_scripts.pory"
+	applymovement LOCALID_PLAYER, EndWalkMovement
+# 1465 "data/scripts/general_scripts.pory"
+	waitmovement 0
+	return
+
+MovePlayerToDest_3:
+# 1424 "data/scripts/general_scripts.pory"
+	compare VAR_0x8001, VAR_0x8003
+	goto_if_lt MovePlayerToDest_8
+# 1438 "data/scripts/general_scripts.pory"
+	compare VAR_0x8001, VAR_0x8003
+	goto_if_gt MovePlayerToDest_9
+# 1453 "data/scripts/general_scripts.pory"
+	compare VAR_0x8002, VAR_0x8004
+	goto_if_lt MovePlayerToDest_23
+# 1458 "data/scripts/general_scripts.pory"
+	subvar VAR_0x8002, 1
+# 1459 "data/scripts/general_scripts.pory"
+	applymovement LOCALID_PLAYER, WalkNorth
+MovePlayerToDest_7:
+# 1462 "data/scripts/general_scripts.pory"
+	delay 16
+	goto MovePlayerToDest_2
+
+MovePlayerToDest_8:
+# 1425 "data/scripts/general_scripts.pory"
+	addvar VAR_0x8001, 1
+# 1426 "data/scripts/general_scripts.pory"
+	compare VAR_0x8002, VAR_0x8004
+	goto_if_lt MovePlayerToDest_13
+# 1430 "data/scripts/general_scripts.pory"
+	compare VAR_0x8002, VAR_0x8004
+	goto_if_gt MovePlayerToDest_14
+# 1435 "data/scripts/general_scripts.pory"
+	applymovement LOCALID_PLAYER, WalkEast
+	goto MovePlayerToDest_7
+
+MovePlayerToDest_9:
+# 1439 "data/scripts/general_scripts.pory"
+	subvar VAR_0x8001, 1
+# 1440 "data/scripts/general_scripts.pory"
+	compare VAR_0x8002, VAR_0x8004
+	goto_if_lt MovePlayerToDest_18
+# 1444 "data/scripts/general_scripts.pory"
+	compare VAR_0x8002, VAR_0x8004
+	goto_if_gt MovePlayerToDest_19
+# 1449 "data/scripts/general_scripts.pory"
+	applymovement LOCALID_PLAYER, WalkWest
+	goto MovePlayerToDest_7
+
+MovePlayerToDest_13:
+# 1427 "data/scripts/general_scripts.pory"
+	addvar VAR_0x8002, 1
+# 1428 "data/scripts/general_scripts.pory"
+	applymovement LOCALID_PLAYER, WalkSouthEast
+	goto MovePlayerToDest_7
+
+MovePlayerToDest_14:
+# 1431 "data/scripts/general_scripts.pory"
+	subvar VAR_0x8002, 1
+# 1432 "data/scripts/general_scripts.pory"
+	applymovement LOCALID_PLAYER, WalkNorthEast
+	goto MovePlayerToDest_7
+
+MovePlayerToDest_18:
+# 1441 "data/scripts/general_scripts.pory"
+	addvar VAR_0x8002, 1
+# 1442 "data/scripts/general_scripts.pory"
+	applymovement LOCALID_PLAYER, WalkSouthWest
+	goto MovePlayerToDest_7
+
+MovePlayerToDest_19:
+# 1445 "data/scripts/general_scripts.pory"
+	subvar VAR_0x8002, 1
+# 1446 "data/scripts/general_scripts.pory"
+	applymovement LOCALID_PLAYER, WalkNorthWest
+	goto MovePlayerToDest_7
+
+MovePlayerToDest_23:
+# 1454 "data/scripts/general_scripts.pory"
+	addvar VAR_0x8002, 1
+# 1455 "data/scripts/general_scripts.pory"
+	applymovement LOCALID_PLAYER, WalkSouth
+	goto MovePlayerToDest_7
 
 
 # 5 "data/scripts/general_scripts.pory"
@@ -2432,109 +2648,109 @@ RopeBridgeScript_Movement_0:
 	unlock_facing_direction
 	step_end
 
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 Debug_Script_6_Movement_0:
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
-# 574 "data/scripts/general_scripts.pory"
+# 587 "data/scripts/general_scripts.pory"
 	walk_down
 	step_end
 
-# 1355 "data/scripts/general_scripts.pory"
+# 1368 "data/scripts/general_scripts.pory"
 DriftblimExpress_Movement_0:
-# 1355 "data/scripts/general_scripts.pory"
+# 1368 "data/scripts/general_scripts.pory"
 	walk_right
-# 1355 "data/scripts/general_scripts.pory"
+# 1368 "data/scripts/general_scripts.pory"
 	walk_up
 	step_end
 
-# 1357 "data/scripts/general_scripts.pory"
+# 1370 "data/scripts/general_scripts.pory"
 DriftblimExpress_Movement_1:
-# 1357 "data/scripts/general_scripts.pory"
+# 1370 "data/scripts/general_scripts.pory"
 	walk_in_place_fast_up
 	step_end
 
-# 1359 "data/scripts/general_scripts.pory"
+# 1372 "data/scripts/general_scripts.pory"
 DriftblimExpress_Movement_2:
-# 1359 "data/scripts/general_scripts.pory"
+# 1372 "data/scripts/general_scripts.pory"
 	walk_down
-# 1359 "data/scripts/general_scripts.pory"
+# 1372 "data/scripts/general_scripts.pory"
 	walk_right
-# 1359 "data/scripts/general_scripts.pory"
+# 1372 "data/scripts/general_scripts.pory"
 	walk_right
-# 1359 "data/scripts/general_scripts.pory"
+# 1372 "data/scripts/general_scripts.pory"
 	walk_up
 	step_end
 
-# 1361 "data/scripts/general_scripts.pory"
+# 1374 "data/scripts/general_scripts.pory"
 DriftblimExpress_Movement_3:
-# 1361 "data/scripts/general_scripts.pory"
+# 1374 "data/scripts/general_scripts.pory"
 	walk_left
-# 1361 "data/scripts/general_scripts.pory"
+# 1374 "data/scripts/general_scripts.pory"
 	walk_down
-# 1361 "data/scripts/general_scripts.pory"
+# 1374 "data/scripts/general_scripts.pory"
 	walk_down
-# 1361 "data/scripts/general_scripts.pory"
+# 1374 "data/scripts/general_scripts.pory"
 	walk_right
-# 1361 "data/scripts/general_scripts.pory"
+# 1374 "data/scripts/general_scripts.pory"
 	walk_right
-# 1361 "data/scripts/general_scripts.pory"
+# 1374 "data/scripts/general_scripts.pory"
 	walk_up
 	step_end
 
@@ -2634,76 +2850,100 @@ Debug_Script_2_Text_3:
 # 546 "data/scripts/general_scripts.pory"
 	.string "Setting time to permanent night.$"
 
-Debug_Script_4_Text_0:
-# 561 "data/scripts/general_scripts.pory"
-	.string "c$"
+Debug_Script_3_Text_0:
+# 554 "data/scripts/general_scripts.pory"
+	.string "Set Battle Speed-up$"
+
+Debug_Script_3_Text_1:
+# 556 "data/scripts/general_scripts.pory"
+	.string "Speed 1$"
+
+Debug_Script_3_Text_2:
+# 556 "data/scripts/general_scripts.pory"
+	.string "Speed 2$"
+
+Debug_Script_3_Text_3:
+# 556 "data/scripts/general_scripts.pory"
+	.string "Speed 3$"
+
+Debug_Script_3_Text_4:
+# 556 "data/scripts/general_scripts.pory"
+	.string "Speed 4$"
+
+Debug_Script_3_Text_5:
+# 556 "data/scripts/general_scripts.pory"
+	.string "Speed 5$"
 
 Debug_Script_5_Text_0:
-# 565 "data/scripts/general_scripts.pory"
+# 574 "data/scripts/general_scripts.pory"
 	.string "a$"
 
 Debug_Script_5_Text_1:
-# 565 "data/scripts/general_scripts.pory"
+# 574 "data/scripts/general_scripts.pory"
 	.string "b$"
 
+Debug_Script_5_Text_2:
+# 575 "data/scripts/general_scripts.pory"
+	.string "c$"
+
 Debug_Script_6_Text_0:
-# 582 "data/scripts/general_scripts.pory"
+# 595 "data/scripts/general_scripts.pory"
 	.string "{STR_VAR_1}, {STR_VAR_2}$"
 
 Debug_Script_81_Text_0:
-# 609 "data/scripts/general_scripts.pory"
+# 622 "data/scripts/general_scripts.pory"
 	.string "I'm sorry, but that's not a code\nI recognize.$"
 
 ClearRoute1_Text_0:
-# 766 "data/scripts/general_scripts.pory"
+# 779 "data/scripts/general_scripts.pory"
 	.string "Obtained Exp. Share.\nDon't forget to turn it on!$"
 
 ClearCoralgrove_Text_0:
-# 863 "data/scripts/general_scripts.pory"
+# 876 "data/scripts/general_scripts.pory"
 	.string "Was {RIVAL} defeated in\nCoralgrove Harbor?$"
 
 ClearAldeleaf_Text_0:
-# 991 "data/scripts/general_scripts.pory"
+# 1004 "data/scripts/general_scripts.pory"
 	.string "Aldeleaf City has been cleared, but\nthe events with Mimikyu and Sudowoodo\lare still intact.$"
 
 ClearRoute28_Text_0:
-# 995 "data/scripts/general_scripts.pory"
+# 1008 "data/scripts/general_scripts.pory"
 	.string "Has brother been defeated on the\nroute north of Aldeleaf City?$"
 
 Pearlwood_Debug_Text_0:
-# 1249 "data/scripts/general_scripts.pory"
+# 1262 "data/scripts/general_scripts.pory"
 	.string "Oops, I should no longer be here.\pBye!$"
 
 Pearlwood_Debug_Text_1:
-# 1255 "data/scripts/general_scripts.pory"
+# 1268 "data/scripts/general_scripts.pory"
 	.string "Come back after obtaining\nthe Pokédex.$"
 
 Pearlwood_Debug_Text_2:
-# 1259 "data/scripts/general_scripts.pory"
+# 1272 "data/scripts/general_scripts.pory"
 	.string "Hello, I am here to help you skip\na bunch of stuff you've already done.$"
 
 Pearlwood_Debug_Text_3:
-# 1261 "data/scripts/general_scripts.pory"
+# 1274 "data/scripts/general_scripts.pory"
 	.string "All items, trainers, and story events\nup to Shoreslate have been completed.\pYou will have to catch your own\nPokémon though.\pWould you like me to fly you\nsomewhere?$"
 
 Pearlwood_Debug_Text_4:
-# 1268 "data/scripts/general_scripts.pory"
+# 1281 "data/scripts/general_scripts.pory"
 	.string "Okay then.\nBye!$"
 
 DriftblimExpress_Text_0:
-# 1333 "data/scripts/general_scripts.pory"
+# 1346 "data/scripts/general_scripts.pory"
 	.string "Welcome to Drifblim Express!\pWould you like to use the Drifblim\nBalloon?$"
 
 DriftblimExpress_Text_1:
-# 1336 "data/scripts/general_scripts.pory"
+# 1349 "data/scripts/general_scripts.pory"
 	.string "Let me know if there's\nsomewhere you'd like to fly!$"
 
 DriftblimExpress_Text_2:
-# 1341 "data/scripts/general_scripts.pory"
+# 1354 "data/scripts/general_scripts.pory"
 	.string "Please choose your destination.$"
 
 DriftblimExpress_Text_3:
-# 1351 "data/scripts/general_scripts.pory"
+# 1364 "data/scripts/general_scripts.pory"
 	.string "Alright, let's fly!$"
 
 FollowerSpottedAnItemNearby_Text::
@@ -2889,7 +3129,7 @@ SceneAltered::
 	.string "altered scene?$"
 
 LevelSetIntro::
-# 619 "data/scripts/general_scripts.pory"
+# 632 "data/scripts/general_scripts.pory"
 	.string "This option will set the level of your\n"
 	.string "entire team to the specified level.\p"
 	.string "This is meant for testing purposes so\n"
@@ -2902,23 +3142,23 @@ LevelSetIntro::
 	.string "EVs earned will remain unchanged.$"
 
 WhichLevelToSet::
-# 630 "data/scripts/general_scripts.pory"
+# 643 "data/scripts/general_scripts.pory"
 	.string "Which level would you like to set\n"
 	.string "your team?$"
 
 ThisIsForTesting::
-# 676 "data/scripts/general_scripts.pory"
+# 689 "data/scripts/general_scripts.pory"
 	.string "Hi. I'm here to help testing\n"
 	.string "the partner AI.$"
 
 ResetAdamantTower_YesNo::
-# 680 "data/scripts/general_scripts.pory"
+# 693 "data/scripts/general_scripts.pory"
 	.string "Hi. I'm here to help testing\n"
 	.string "the partner AI.\p"
 	.string "Would you like to reset the tower?$"
 
 ResetAdamantTower_ResetTeam::
-# 685 "data/scripts/general_scripts.pory"
+# 698 "data/scripts/general_scripts.pory"
 	.string "Tower progress has been reset.\p"
 	.string "This could break saves, so I've\n"
 	.string "disabled saving for the duration\l"
@@ -2932,23 +3172,23 @@ ResetAdamantTower_ResetTeam::
 	.string "to lvl 38?$"
 
 PartyHasBeenReset::
-# 698 "data/scripts/general_scripts.pory"
+# 711 "data/scripts/general_scripts.pory"
 	.string "Team has been set to lvl 38.$"
 
 EndOfBeta::
-# 712 "data/scripts/general_scripts.pory"
+# 725 "data/scripts/general_scripts.pory"
 	.string "This is currently the end of beta.\p"
 	.string "In the meanwhile, why don't you\n"
 	.string "try exploring some other areas?$"
 
 EndOfBeta2::
-# 732 "data/scripts/general_scripts.pory"
+# 745 "data/scripts/general_scripts.pory"
 	.string "This is currently the end of beta.\p"
 	.string "In the meanwhile, why don't you\n"
 	.string "try exploring some other areas?$"
 
 DriftblimExpress_Text::
-# 1374 "data/scripts/general_scripts.pory"
+# 1387 "data/scripts/general_scripts.pory"
 	.string "Heyo!\n"
 	.string "Welcome to Drifblim Express!\p"
 	.string "From here you can travel to any\n"

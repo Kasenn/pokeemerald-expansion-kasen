@@ -1691,3 +1691,28 @@ void ClearDrifblimBalloonFlag(void)
 {
     gRegionMapType = 0;
 }
+
+void SetSpeed0(void)
+{
+    gSaveBlock2Ptr->speedup = 0;
+}
+
+void SetSpeed1(void)
+{
+    gSaveBlock2Ptr->speedup = 1;
+}
+
+void SetSpeed2(void)
+{
+    gSaveBlock2Ptr->speedup = 2;
+}
+
+void SetSpeed3(void)
+{
+    gSaveBlock2Ptr->speedup = 3;
+}
+
+void SetSpeed4(void)
+{
+    gSaveBlock2Ptr->speedup = 4;
+}

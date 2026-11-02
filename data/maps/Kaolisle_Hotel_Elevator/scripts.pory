@@ -1,28 +1,35 @@
 mapscripts Kaolisle_Hotel_Elevator_MapScripts{}
 
+const VAR_CURRENT_FLOOR = VAR_0x8007
+
 script Hotel_Elevator_Attendant{
     lock
 	faceplayer
+	specialvar(VAR_CURRENT_FLOOR, GetHotelDefaultFloorChoice)
 	setvar(VAR_0x8004, 0)
-	call_if_unset(FLAG_TEMP_2, HotelElevatorSetFloor)
+	if(!flag(FLAG_TEMP_2)){
+		switch (var(VAR_CURRENT_FLOOR))
+		{
+			default:
+			case MAP_NUM(MAP_KAOLISLE_HOTEL_1F): setvar(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_1F)
+			case MAP_NUM(MAP_KAOLISLE_HOTEL_2F): setvar(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F)
+			case MAP_NUM(MAP_KAOLISLE_HOTEL_3F): setvar(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_3F)
+			case MAP_NUM(MAP_KAOLISLE_HOTEL_4F): setvar(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_4F)
+			case MAP_NUM(MAP_KAOLISLE_HOTEL_5F): setvar(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_5F)
+		}
+	}
 	copyvar(VAR_0x8005, VAR_DEPT_STORE_FLOOR)
 	special(ShowDeptStoreElevatorFloorSelect)
 	message(gText_WhichFloorWouldYouLikeHotel)
 	waitmessage
-	setvar(VAR_0x8004, 0)
-	specialvar(VAR_RESULT, GetHotelDefaultFloorChoice)
-	switch(var(VAR_RESULT)){
-	case 0:
-        multichoicedefault(0, 0, MULTI_FLOORS, 0, FALSE)
-	case 1:
-        multichoicedefault(0, 0, MULTI_FLOORS, 1, FALSE)
-    case 2:
-        multichoicedefault(0, 0, MULTI_FLOORS, 2, FALSE)
-    case 3:
-        multichoicedefault(0, 0, MULTI_FLOORS, 3, FALSE)
-    case 4:
-        multichoicedefault(0, 0, MULTI_FLOORS, 4, FALSE)
-    }
+	switch(var(VAR_CURRENT_FLOOR))
+	{
+		case MAP_NUM(MAP_KAOLISLE_HOTEL_5F): multichoicedefault(0, 0, MULTI_FLOORS, 0, FALSE)
+		case MAP_NUM(MAP_KAOLISLE_HOTEL_4F): multichoicedefault(0, 0, MULTI_FLOORS, 1, FALSE)
+		case MAP_NUM(MAP_KAOLISLE_HOTEL_3F): multichoicedefault(0, 0, MULTI_FLOORS, 2, FALSE)
+		case MAP_NUM(MAP_KAOLISLE_HOTEL_2F): multichoicedefault(0, 0, MULTI_FLOORS, 3, FALSE)
+		case MAP_NUM(MAP_KAOLISLE_HOTEL_1F): multichoicedefault(0, 0, MULTI_FLOORS, 4, FALSE)
+	}
     goto(Hotel_Elevator_ChooseFloor)
 	end
 }
@@ -35,77 +42,28 @@ text gText_WhichFloorWouldYouLikeHotel{
 script Hotel_Elevator_ChooseFloor{
     switch(var(VAR_RESULT)){
         case 0:
-            goto(Hotel_Elevator_5thFloor)
+			setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_5F)
+			setdynamicwarp(MAP_KAOLISLE_HOTEL_5F, 10, 5)
         case 1:
-            goto(Hotel_Elevator_4thFloor)
+			setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_4F)
+			setdynamicwarp(MAP_KAOLISLE_HOTEL_4F, 10, 5)
         case 2:
-            goto(Hotel_Elevator_3rdFloor)
+			setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_3F)
+			setdynamicwarp(MAP_KAOLISLE_HOTEL_3F, 10, 5)
         case 3:
-            goto(Hotel_Elevator_2ndFloor)
+			setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_2F)
+			setdynamicwarp(MAP_KAOLISLE_HOTEL_2F, 10, 5)
         case 4:
-            goto(Hotel_Elevator_1stFloor)
+			setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_1F)
+			setdynamicwarp(MAP_KAOLISLE_HOTEL_1F, 18, 2)
         case 5:
-            goto(Hotel_Elevator_ExitFloorSelect)
         case MULTI_B_PRESSED:
             goto(Hotel_Elevator_ExitFloorSelect)
     }
-    end
-}
-
-script Hotel_Elevator_1stFloor{
-    setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_1F)
-	setdynamicwarp(MAP_KAOLISLE_HOTEL_1F, 18, 2)
-	goto_if_eq(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_1F, Hotel_Elevator_ExitFloorSelect)
+	if(var(VAR_DEPT_STORE_FLOOR) == VAR_0x8006){
+		goto(Hotel_Elevator_ExitFloorSelect)
+	}
 	call(Hotel_Elevator_MoveElevator)
-	setvar(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_1F)
-	goto(Hotel_Elevator_ExitFloorSelect)
-	end
-}
-	
-script Hotel_Elevator_2ndFloor{
-    setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_2F)
-	setdynamicwarp(MAP_KAOLISLE_HOTEL_2F, 10, 5)
-	goto_if_eq(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F, Hotel_Elevator_ExitFloorSelect)
-	call(Hotel_Elevator_MoveElevator)
-	setvar(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F)
-	goto(Hotel_Elevator_ExitFloorSelect)
-	end
-}
-
-script Hotel_Elevator_3rdFloor{
-    setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_3F)
-	setdynamicwarp(MAP_KAOLISLE_HOTEL_3F, 10, 5)
-	goto_if_eq(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_3F, Hotel_Elevator_ExitFloorSelect)
-	call(Hotel_Elevator_MoveElevator)
-	setvar(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_3F)
-	goto(Hotel_Elevator_ExitFloorSelect)
-	end
-}
-
-script Hotel_Elevator_4thFloor{
-    setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_4F)
-	setdynamicwarp(MAP_KAOLISLE_HOTEL_4F, 10, 5)
-	goto_if_eq(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_4F, Hotel_Elevator_ExitFloorSelect)
-	call(Hotel_Elevator_MoveElevator)
-	setvar(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_4F)
-	goto(Hotel_Elevator_ExitFloorSelect)
-	end
-}
-
-script Hotel_Elevator_5thFloor{
-    setvar(VAR_0x8006, DEPT_STORE_FLOORNUM_5F)
-	setdynamicwarp(MAP_KAOLISLE_HOTEL_5F, 10, 5)
-	goto_if_eq(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_5F, Hotel_Elevator_ExitFloorSelect)
-	call(Hotel_Elevator_MoveElevator)
-	setvar(VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_5F)
-	goto(Hotel_Elevator_ExitFloorSelect)
-	end
-}
-
-script Hotel_Elevator_ExitFloorSelect{
-    special(CloseDeptStoreElevatorWindow)
-	release
-	end
 }
 
 script Hotel_Elevator_MoveElevator{
@@ -117,10 +75,9 @@ script Hotel_Elevator_MoveElevator{
 	waitse
 	special(MoveElevator)
 	setflag(FLAG_TEMP_2)
-	return
-}
-
-script HotelElevatorSetFloor{
-	special(SetHotelFloor)
-	return
+	copyvar(VAR_DEPT_STORE_FLOOR, VAR_0x8006)
+Hotel_Elevator_ExitFloorSelect:
+    special(CloseDeptStoreElevatorWindow)
+	release
+	end
 }

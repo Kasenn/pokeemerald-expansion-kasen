@@ -31,6 +31,10 @@
 #include "constants/items.h"
 #include "constants/trainers.h"
 
+#if !RELEASE
+#include "speedup.h"
+#endif
+
 #if TESTING
 #include "test/battle.h"
 #endif
@@ -498,6 +502,7 @@ static void SetAllyMove(u32 battler)
 
 static struct ChosenAction ChooseMoveOrAction(enum BattlerId battler)
 {
+    StopSpeedup();
     if (IsDoubleBattle())
     {
         SetAllyMove(battler);

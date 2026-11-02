@@ -26,7 +26,6 @@
   ],
   "object_events": [
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_KROKOROK",
       "x": 0,
       "y": 0,
@@ -40,7 +39,6 @@
       "flag": "FLAG_TEMP_1"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_BRENDAN_NORMAL",
       "x": 0,
       "y": 0,
@@ -54,7 +52,6 @@
       "flag": "FLAG_TEMP_3"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FAIRY_TALE_GIRL",
       "x": 0,
       "y": 21,
@@ -68,7 +65,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FAIRY_TALE_GIRL",
       "x": 1,
       "y": 19,
@@ -82,7 +78,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FAIRY_TALE_GIRL",
       "x": 0,
       "y": 19,
@@ -96,7 +91,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FAIRY_TALE_GIRL",
       "x": 1,
       "y": 20,
@@ -110,10 +104,9 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FAIRY_TALE_GIRL",
-      "x": 0,
-      "y": 18,
+      "x": -3,
+      "y": 13,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_ROTATE_COUNTERCLOCKWISE",
       "movement_range_x": 0,
@@ -124,7 +117,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FAIRY_TALE_GIRL",
       "x": 0,
       "y": 20,
@@ -138,7 +130,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_FAIRY_TALE_GIRL",
       "x": 1,
       "y": 21,
@@ -152,7 +143,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LATIOS)",
       "x": 1,
       "y": 25,
@@ -166,7 +156,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_PETREL",
       "x": 0,
       "y": 28,
@@ -180,7 +169,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_GIOVANNI",
       "x": 1,
       "y": 28,
@@ -194,7 +182,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_GATE",
       "x": 2,
       "y": 27,
@@ -208,7 +195,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_CRATE",
       "x": 3,
       "y": 27,
@@ -222,7 +208,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_VAR_0",
       "x": 18,
       "y": 30,
@@ -236,7 +221,6 @@
       "flag": "FLAG_TEMP_1"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_CABLE_CAR",
       "x": 10,
       "y": 27,
@@ -250,7 +234,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_CABLE_CAR",
       "x": 16,
       "y": 27,
@@ -264,7 +247,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_LASS",
       "x": 21,
       "y": 49,
@@ -278,7 +260,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPOTLIGHT",
       "x": 41,
       "y": 48,
@@ -292,7 +273,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(CHARMANDER)",
       "x": 73,
       "y": 2,
@@ -306,7 +286,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(CHARMELEON)",
       "x": 75,
       "y": 2,
@@ -320,7 +299,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(CHARIZARD)",
       "x": 77,
       "y": 2,
@@ -334,7 +312,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(CLEFABLE)",
       "x": 77,
       "y": 9,
@@ -348,7 +325,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAICHU)",
       "x": 73,
       "y": 9,
@@ -362,7 +338,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAICHU_ALOLA)",
       "x": 75,
       "y": 9,
@@ -376,7 +351,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(PONYTA)",
       "x": 71,
       "y": 16,
@@ -390,7 +364,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAPIDASH)",
       "x": 73,
       "y": 16,
@@ -404,7 +377,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(PONYTA_GALAR)",
       "x": 75,
       "y": 16,
@@ -418,7 +390,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(RAPIDASH_GALAR)",
       "x": 77,
       "y": 16,
@@ -432,7 +403,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(STARYU)",
       "x": 75,
       "y": 23,
@@ -446,7 +416,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(STARMIE)",
       "x": 77,
       "y": 23,
@@ -460,7 +429,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GASTLY)",
       "x": 52,
       "y": 2,
@@ -474,7 +442,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(HAUNTER)",
       "x": 54,
       "y": 2,
@@ -488,7 +455,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GENGAR)",
       "x": 56,
       "y": 2,
@@ -502,7 +468,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(ELECTABUZZ)",
       "x": 52,
       "y": 9,
@@ -516,7 +481,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(ELECTIVIRE)",
       "x": 54,
       "y": 9,
@@ -530,7 +494,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAGBY)",
       "x": 53,
       "y": 16,
@@ -544,7 +507,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAGMAR)",
       "x": 55,
       "y": 16,
@@ -558,7 +520,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAGMORTAR)",
       "x": 57,
       "y": 16,
@@ -572,7 +533,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(TYPHLOSION)",
       "x": 55,
       "y": 23,
@@ -586,7 +546,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(CYNDAQUIL)",
       "x": 51,
       "y": 23,
@@ -600,7 +559,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(QUILAVA)",
       "x": 53,
       "y": 23,
@@ -614,7 +572,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(TYPHLOSION_HISUI)",
       "x": 57,
       "y": 23,
@@ -628,7 +585,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(CHINCHOU)",
       "x": 35,
       "y": 2,
@@ -642,7 +598,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LANTURN)",
       "x": 37,
       "y": 2,
@@ -656,7 +611,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAREEP)",
       "x": 35,
       "y": 9,
@@ -670,7 +624,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(FLAAFFY)",
       "x": 37,
       "y": 9,
@@ -684,7 +637,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(AMPHAROS)",
       "x": 39,
       "y": 9,
@@ -698,7 +650,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(MAGCARGO)",
       "x": 39,
       "y": 16,
@@ -712,7 +663,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(UMBREON)",
       "x": 35,
       "y": 16,
@@ -726,7 +676,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SLUGMA)",
       "x": 37,
       "y": 16,
@@ -740,7 +689,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GIGALITH)",
       "x": 21,
       "y": 2,
@@ -754,7 +702,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(SABLEYE)",
       "x": 17,
       "y": 2,
@@ -768,7 +715,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(BOLDORE)",
       "x": 19,
       "y": 2,
@@ -782,7 +728,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(CHANDELURE)",
       "x": 21,
       "y": 9,
@@ -796,7 +741,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LAMPENT)",
       "x": 19,
       "y": 9,
@@ -810,7 +754,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LITWICK)",
       "x": 17,
       "y": 9,
@@ -824,7 +767,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(AMAURA)",
       "x": 17,
       "y": 16,
@@ -838,7 +780,6 @@
       "flag": "0"
     },
     {
-      "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(AURORUS)",
       "x": 19,
       "y": 16,

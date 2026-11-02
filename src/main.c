@@ -26,6 +26,10 @@
 #include "test_runner.h"
 #include "constants/rgb.h"
 
+#if !RELEASE
+#include "speedup.h"
+#endif
+
 static void VBlankIntr(void);
 static void HBlankIntr(void);
 static void VCountIntr(void);
@@ -166,9 +170,14 @@ void AgbMainLoop(void)
                 gLinkTransferringData = FALSE;
             }
         }
-        PlayTimeCounter_Update();
+        CheckSpeedupControls();
+
         MapMusicMain();
-        WaitForVBlank();
+        if (!SpeedupShouldSkip())
+        {
+            PlayTimeCounter_Update();
+            WaitForVBlank();
+        }
     }
 }
 

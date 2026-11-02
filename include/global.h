@@ -663,6 +663,9 @@ struct SaveBlock2
     /*0xAC*/ u32 encryptionKey;    
     /*0x64C*/ struct BattleFrontier frontier;
               struct NPCFollower NPCfollower;
+#if !RELEASE
+              u16 speedup;
+#endif
 }; // sizeof=0xF2C
 
 extern struct SaveBlock2 *gSaveBlock2Ptr;

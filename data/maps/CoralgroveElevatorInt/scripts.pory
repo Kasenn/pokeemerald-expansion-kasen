@@ -1,24 +1,27 @@
 mapscripts CoralgroveElevatorInt_MapScripts {
     MAP_SCRIPT_ON_FRAME_TABLE[
-        VAR_TEMP_0, 0 :CGC_ElevatorUp
+        VAR_TEMP_0, 0{
+            setvar(VAR_0x8005, 7) // starting floor
+            setvar(VAR_0x8006, 1) // ending floor
+            call(DoElevatorMovement)
+            warp(MAP_CORALGROVE_ELEVATOR2, 1, 9)
+            waitstate
+            release
+            end
+        }
     ]
 }
 
-script CGC_ElevatorUp{
-    applymovement(LOCALID_PLAYER, ElevatorUp_MoveUp)
+movement WalkUpAndSpinAround{
+    walk_up
+    walk_in_place_down
+}
+
+script DoElevatorMovement{
+    applymovement(LOCALID_PLAYER, WalkUpAndSpinAround)
     waitmovement(0)
-	setvar(VAR_0x8005, 7)
-    setvar(VAR_0x8006, 1)
     special(MoveElevator)
     waitse
     applymovement(LOCALID_PLAYER, Walk1Down)
     waitmovement(0)
-    warp(MAP_CORALGROVE_ELEVATOR2, 1, 9)
-    waitstate
-    release
-    end
-}
-movement ElevatorUp_MoveUp{
-    walk_up
-    walk_in_place_down
 }

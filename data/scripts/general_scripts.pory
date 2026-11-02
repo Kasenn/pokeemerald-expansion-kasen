@@ -551,14 +551,23 @@ script Debug_Script_2{              //
     return
 }
 script Debug_Script_3{
-    createmon(0, 0, SPECIES_PONYTA_GALAR, 5, shinyMode=SHINY_MODE_NEVER)
-    createmon(0, 1, SPECIES_PONYTA_GALAR, 5, shinyMode=SHINY_MODE_ALWAYS)
-    createmon(0, 2, SPECIES_PONYTA, 5, shinyMode=SHINY_MODE_NEVER)
-    createmon(0, 3, SPECIES_PONYTA, 5, shinyMode=SHINY_MODE_ALWAYS)
+    message("Set Battle Speed-up")
+    waitmessage
+    dynmultichoice(23, 8, TRUE, 5, 0, 0, "Speed 1", "Speed 2", "Speed 3", "Speed 4", "Speed 5")
+    switch(var(VAR_RESULT)){
+        case 0: callnative(SetSpeed0)
+        case 1: callnative(SetSpeed1)
+        case 2: callnative(SetSpeed2)
+        case 3: callnative(SetSpeed3)
+        case 4: callnative(SetSpeed4)
+    }
+    release
     return
 }
 script Debug_Script_4{
-    trainerbattle_no_intro(TRAINER_R21_HIKER, "c")
+    removeobject(7)
+    setvar(VAR_0x8003, 64)
+    setvar(VAR_0x8004, 7)
     return
 }
 script Debug_Script_5{
@@ -569,6 +578,10 @@ script Debug_Script_5{
 
 const VAR_X = VAR_0x8001
 const VAR_Y = VAR_0x8002
+const VAR_X_DEST = VAR_0x8003
+const VAR_Y_DEST = VAR_0x8004
+const VAR_RETURN_X = VAR_0x8005
+const VAR_RETURN_Y = VAR_0x8006
 
 script Debug_Script_6{
     applymovement(LOCALID_PLAYER, moves(walk_down * 30))
@@ -1379,4 +1392,75 @@ text DriftblimExpress_Text{
     "you have previously discovered!\p"
     "Would you like to use the Drifblim\n"
     "Balloon?"
+}
+
+movement WalkNorth{ walk_up }
+movement WalkSouth{ walk_down }
+movement WalkEast{ walk_right }
+movement WalkWest{ walk_left }
+movement WalkNorthEast{ walk_diag_northeast }
+movement WalkNorthWest{ walk_diag_northwest }
+movement WalkSouthEast{ walk_diag_southeast }
+movement WalkSouthWest{ walk_diag_southwest }
+movement EndWalkMovement{ step_end }
+
+script MovePlayerToXY{
+    lockall
+    getplayerxy(VAR_X, VAR_Y)
+    copyvar(VAR_RETURN_X, VAR_X)
+    copyvar(VAR_RETURN_Y, VAR_Y)
+    call(MovePlayerToDest)
+    delay(60)
+    getplayerxy(VAR_X, VAR_Y)
+    copyvar(VAR_X_DEST, VAR_RETURN_X)
+    copyvar(VAR_Y_DEST, VAR_RETURN_Y)
+    call(MovePlayerToDest)
+    release
+    end
+}
+
+script MovePlayerToDest{
+    while (var(VAR_X) != VAR_X_DEST || var(VAR_Y) != VAR_Y_DEST){
+        if (var(VAR_X) < VAR_X_DEST){ // going east
+            addvar(VAR_X, 1)
+            if (var(VAR_Y) < VAR_Y_DEST){ // southeast
+                addvar(VAR_Y, 1)
+                applymovement(LOCALID_PLAYER, WalkSouthEast)
+            }
+            elif (var(VAR_Y) > VAR_Y_DEST){ // northeast
+                subvar(VAR_Y, 1)
+                applymovement(LOCALID_PLAYER, WalkNorthEast)
+            }
+            else{ // east
+                applymovement(LOCALID_PLAYER, WalkEast)
+            }
+        }
+        elif (var(VAR_X) > VAR_X_DEST){ // going west
+            subvar(VAR_X, 1)
+            if (var(VAR_Y) < VAR_Y_DEST){ // southwest
+                addvar(VAR_Y, 1)
+                applymovement(LOCALID_PLAYER, WalkSouthWest)
+            }
+            elif (var(VAR_Y) > VAR_Y_DEST){ // northwest
+                subvar(VAR_Y, 1)
+                applymovement(LOCALID_PLAYER, WalkNorthWest)
+            }
+            else{ // west
+                applymovement(LOCALID_PLAYER, WalkWest)
+            }
+        }
+        else{ // going north/south
+            if (var(VAR_Y) < VAR_Y_DEST){ // south
+                addvar(VAR_Y, 1)
+                applymovement(LOCALID_PLAYER, WalkSouth)
+            }
+            else{ // north
+                subvar(VAR_Y, 1)
+                applymovement(LOCALID_PLAYER, WalkNorth)
+            }
+        }
+        delay(16)
+    }
+    applymovement(LOCALID_PLAYER, EndWalkMovement)
+    waitmovement(0)
 }

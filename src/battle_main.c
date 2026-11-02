@@ -81,6 +81,10 @@
 #include "constants/weather.h"
 #include "cable_club.h"
 
+#if !RELEASE
+#include "speedup.h"
+#endif
+
 extern const struct BgTemplate gBattleBgTemplates[];
 extern const struct WindowTemplate *const gBattleWindowTemplates[];
 
@@ -636,6 +640,7 @@ static void CB2_InitBattleInternal(void)
         gPartiesCount[trainer] = CalculatePartyCount(trainer);
 
     gBattleCommunication[MULTIUSE_STATE] = 0;
+    StartSpeedup();
 }
 
 #define BUFFER_PARTY_VS_SCREEN_STATUS(party, flags, i)                      \
@@ -4375,6 +4380,7 @@ static void HandleTurnActionSelectionState(void)
         }
 
         gBattleMainFunc = SetActionsAndBattlersTurnOrder;
+        StartSpeedup();
 
         if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
         {
@@ -5279,6 +5285,9 @@ static void HandleEndTurn_MonFled(void)
 
 static void HandleEndTurn_FinishBattle(void)
 {
+    StopSpeedup();
+    ResetChangedSpeedup();
+    
     if (gCurrentActionFuncId == B_ACTION_TRY_FINISH || gCurrentActionFuncId == B_ACTION_FINISHED)
     {
         if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK

@@ -17,6 +17,10 @@
 #include "battle_anim.h"
 #include "data.h"
 
+#if !RELEASE
+#include "speedup.h"
+#endif
+
 // this file's functions
 static void CB2_ReshowBattleScreenAfterMenu(void);
 static void CB2_ReshowBlankBattleScreenAfterMenu(void);
@@ -169,6 +173,7 @@ static void CB2_ReshowBattleScreenAfterMenu(void)
         gPaletteFade.bufferTransferDisabled = 0;
         SetMainCallback2(BattleMainCB2);
         FillAroundBattleWindows();
+        CheckSpeedupBeforeEnteringBattleScreen();
         break;
     }
 

@@ -14,6 +14,10 @@
 #include "window.h"
 #include "constants/battle_string_ids.h"
 
+#if !RELEASE
+#include "speedup.h"
+#endif
+
 void AllocateBattleGfxResources(void)
 {
     gBattleAnimBgTileBuffer = AllocZeroed(0x2000);
@@ -30,6 +34,7 @@ void CloseMainBattleScreen(void)
 {
     FreeBattleGfxResources();
     FreeAllWindowBuffers();
+    CheckSpeedupBeforeLeavingBattleScreen();
 }
 
 void AllocateBattleResources(void)
