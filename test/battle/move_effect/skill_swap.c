@@ -120,7 +120,7 @@ SINGLE_BATTLE_TEST("Skill Swap activates switch-in abilities")
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
         ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Porygon-Z's Attack rose!");
+        MESSAGE("The foe Porygon-Z's Attack rose!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, player);
         ABILITY_POPUP(player, ABILITY_DOWNLOAD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
@@ -130,7 +130,7 @@ SINGLE_BATTLE_TEST("Skill Swap activates switch-in abilities")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
         ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Porygon-Z's Attack rose!");
+        MESSAGE("The foe Porygon-Z's Attack rose!");
         ABILITY_POPUP(player, ABILITY_INTIMIDATE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
     } THEN {

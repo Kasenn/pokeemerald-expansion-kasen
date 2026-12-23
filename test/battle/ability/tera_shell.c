@@ -142,11 +142,11 @@ SINGLE_BATTLE_TEST("Tera Shell applies only once to Flying Press", s16 damage)
     } WHEN {
         TURN { MOVE(player, MOVE_FLYING_PRESS); }
     } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FLYING_PRESS, player);
         if (hp == 100)
             ABILITY_POPUP(opponent, ABILITY_TERA_SHELL);
         else
             NOT ABILITY_POPUP(opponent, ABILITY_TERA_SHELL);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_FLYING_PRESS, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, UQ_4_12(0.25), results[1].damage);
@@ -174,8 +174,8 @@ SINGLE_BATTLE_TEST("Tera Shell overrides Tar Shot's increased Fire-type effectiv
     } SCENE {
         if (tarShot)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_TAR_SHOT, player);
-        ABILITY_POPUP(opponent, ABILITY_TERA_SHELL);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, player);
+        ABILITY_POPUP(opponent, ABILITY_TERA_SHELL);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);

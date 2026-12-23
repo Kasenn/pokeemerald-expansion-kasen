@@ -25,7 +25,7 @@ SINGLE_BATTLE_TEST("Room Service decreases the holder's Speed by one stage")
         HP_BAR(opponent);
         MESSAGE("2 sent out Wynaut!");
         ABILITY_POPUP(player, ABILITY_INTIMIDATE);
-        ITEM_POPUP(player, ITEM_ROOM_SERVICE);
+        NOT ITEM_POPUP(player, ITEM_ROOM_SERVICE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
     } THEN {

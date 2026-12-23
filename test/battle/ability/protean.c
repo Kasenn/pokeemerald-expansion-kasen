@@ -96,23 +96,23 @@ SINGLE_BATTLE_TEST("Protean/Libero's ability to change the type of the user is r
     } SCENE {
         ABILITY_POPUP(opponent, ability);
         if (species == SPECIES_KECLEON)
-            MESSAGE("The opposing Kecleon transformed into the Water type!");
+            MESSAGE("The foe Kecleon transformed into the Water type!");
         else
-            MESSAGE("The opposing Raboot transformed into the Water type!");
+            MESSAGE("The foe Raboot transformed into the Water type!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WATER_GUN, opponent);
         NONE_OF {
             ABILITY_POPUP(opponent, ability);
-            MESSAGE("The opposing Kecleon transformed into the Normal type!");
-            MESSAGE("The opposing Raboot transformed into the Normal type!");
+            MESSAGE("The foe Kecleon transformed into the Normal type!");
+            MESSAGE("The foe Raboot transformed into the Normal type!");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, player);
         ABILITY_POPUP(opponent, ability);
         if (species == SPECIES_KECLEON)
-            MESSAGE("The opposing Kecleon transformed into the Normal type!");
+            MESSAGE("The foe Kecleon transformed into the Normal type!");
         else
-            MESSAGE("The opposing Raboot transformed into the Normal type!");
+            MESSAGE("The foe Raboot transformed into the Normal type!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }

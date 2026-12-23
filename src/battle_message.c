@@ -417,7 +417,6 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 
     // Misc.
     [STRINGID_PKMNPROTECTEDITSELF]                  = COMPOUND_STRING("{B_SCR_NAME_PREFIX}\nprotected itself!"),
-    [STRINGID_ITDOESNTAFFECT]                       = COMPOUND_STRING("It doesn't affect\n{B_DEF_NAME_PREFIX_LOWERCASE}…"),
     [STRINGID_PREVENTSESCAPE]                       = COMPOUND_STRING("{B_SCR_NAME_PREFIX} prevents\nescape with {B_SCR_ABILITY}!\p"),
     [STRINGID_PKMNENERGYDRAINED]                    = COMPOUND_STRING("{B_SCR_NAME_PREFIX} had its\nenergy drained!"),
     [STRINGID_PKMNINLOVE]                           = COMPOUND_STRING("{B_ATK_NAME_PREFIX} is in love\nwith {B_SCR_NAME_PREFIX_LOWERCASE}!"),
@@ -572,7 +571,6 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNRAISEDFIREPOWERWITH]              = COMPOUND_STRING("The power of {B_SCR_NAME_PREFIX_LOWERCASE}'s\nFire-type moves rose!"),
     [STRINGID_PKMNANCHORSITSELFWITH]                = COMPOUND_STRING("{B_EFF_NAME_PREFIX} anchors itself!"),
     [STRINGID_NOPPLEFT]                             = COMPOUND_STRING("There's no PP left for\nthis move!\p"),
-    [STRINGID_PKMNSXBLOCKSY]                        = COMPOUND_STRING("It doesn't affect\n{B_SCR_NAME_PREFIX_LOWERCASE}…"),
     [STRINGID_PKMNSXPREVENTSYLOSS]                  = COMPOUND_STRING("{B_SCR_NAME_PREFIX}'s {B_BUFF1}\nwas not lowered!"),
     [STRINGID_USINGITEMSTATOFPKMNROSE]              = COMPOUND_STRING("The {B_LAST_ITEM}{B_BUFF2} raised {B_SCR_NAME_PREFIX_LOWERCASE}'s {B_BUFF1}!"),
     [STRINGID_PKMNSXINFATUATEDY]                    = COMPOUND_STRING("{B_ATK_NAME_PREFIX}\nfell in love!"),
@@ -633,7 +631,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_REFLECTTARGETSTYPE]                   = COMPOUND_STRING("{B_ATK_NAME_PREFIX}'s type changed\nto match {B_DEF_NAME_PREFIX_LOWERCASE}'s!"),
     [STRINGID_ATTACKERABILITYSTATRAISE]             = COMPOUND_STRING("{B_ATK_NAME_PREFIX}'s {B_BUFF1}\nrose!"),
     [STRINGID_FOREWARNACTIVATES]                    = COMPOUND_STRING("It was alerted to {B_EFF_NAME_PREFIX_LOWERCASE}'s {B_BUFF1}!"),
-    [STRINGID_PKMNMOVEBOUNCEDABILITY]               = COMPOUND_STRING("{B_EFF_NAME_PREFIX} bounced\nthe {B_CURRENT_MOVE} back!"),
+    [STRINGID_PKMNMOVEBOUNCEDABILITY]               = COMPOUND_STRING("It bounced back {B_DEF_NAME_PREFIX_LOWERCASE}'s {B_CURRENT_MOVE}!"),
     [STRINGID_CURSEDBODYDISABLED]                   = COMPOUND_STRING("{B_ATK_NAME_PREFIX}'s\n{B_BUFF1} was disabled!"),
     [STRINGID_HEALBLOCKPREVENTSUSAGE]               = COMPOUND_STRING("{B_ATK_NAME_PREFIX} was\nprevented from healing!\p"),
     [STRINGID_NOTDONEYET]                           = COMPOUND_STRING("This move effect is not done yet!\p"),
@@ -831,7 +829,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_SCRCUREDPOISON]                       = COMPOUND_STRING("{B_SCR_NAME_PREFIX} was cured of its poisoning!"),
     [STRINGID_SCRCUREDBURN]                         = COMPOUND_STRING("{B_SCR_NAME_PREFIX}'s burn was healed!"),
     [STRINGID_SCRCUREDSLEEP]                        = COMPOUND_STRING("{B_SCR_NAME_PREFIX} woke up!"),
-    [STRINGID_SCRCUREDCONFUSION]                    = COMPOUND_STRING("{B_SCR_NAME_PREFIX} snapped out of its confusion!"),
+    [STRINGID_SCRCUREDCONFUSION]                    = COMPOUND_STRING("{B_SCR_NAME_PREFIX} snapped out of confusion!"),
     [STRINGID_PARTYCUREDPARALYSIS]                  = COMPOUND_STRING("{B_BUFF1} was cured of paralysis!"),
     [STRINGID_PARTYCUREDPOISON]                     = COMPOUND_STRING("{B_BUFF1} was cured of its poisoning!"),
     [STRINGID_PARTYCUREDBURN]                       = COMPOUND_STRING("{B_BUFF1}'s burn was healed!"),
@@ -839,10 +837,11 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PARTYCUREDFREEZE]                     = COMPOUND_STRING("{B_BUFF1} thawed out!"),
 
     // 1.17.0
-    [STRINGID_ITDOESNTAFFECTSCR]                    = COMPOUND_STRING("It doesn't affect {B_SCR_NAME_PREFIX_LOWERCASE}…"),
+    [STRINGID_ITDOESNTAFFECTDEF]                    = COMPOUND_STRING("It doesn't affect\n{B_DEF_NAME_PREFIX_LOWERCASE}…"),
+    [STRINGID_ITDOESNTAFFECTEFF]                    = COMPOUND_STRING("It doesn't affect\n{B_EFF_NAME_PREFIX_LOWERCASE}…"),
+    [STRINGID_ITDOESNTAFFECTSCR]                    = COMPOUND_STRING("It doesn't affect\n{B_SCR_NAME_PREFIX_LOWERCASE}…"),
     [STRINGID_STATROSE]                             = COMPOUND_STRING("{B_SCR_NAME_PREFIX}'s {B_BUFF1} rose{B_BUFF2}!"),
     [STRINGID_STATFELL]                             = COMPOUND_STRING("{B_SCR_NAME_PREFIX}'s {B_BUFF1} fell{B_BUFF2}!"),
-    [STRINGID_PKMNSXMADEITINEFFECTIVE]              = COMPOUND_STRING("It doesn't affect {B_SCR_NAME_PREFIX_LOWERCASE}…"),
     [STRINGID_S]                                    = COMPOUND_STRING("s"),
     [STRINGID_LIFEORBACTIVATES]                     = COMPOUND_STRING("{B_ATK_NAME_PREFIX} lost some of its HP!"),
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
@@ -864,9 +863,9 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_COULDNTFULLYPROTECT]                  = COMPOUND_STRING("{B_SCR_NAME_PREFIX} couldn't fully protect itself and got hurt!"),
     [STRINGID_PKMNITEMMELTED]                       = COMPOUND_STRING("{B_ATK_NAME_PREFIX} corroded {B_EFF_NAME_PREFIX_LOWERCASE}'s {B_LAST_ITEM}!"),
     [STRINGID_ATTACKERSWITCHEDSTATWITHTARGET]       = COMPOUND_STRING("{B_EFF_NAME_PREFIX} switched {B_BUFF1}\nwith its target!"),
-    [STRINGID_PKMNHEALEDPOISON]                     = COMPOUND_STRING("{B_EFF_NAME_PREFIX} was cured of its poisoning!a"),
+    [STRINGID_PKMNHEALEDPOISON]                     = COMPOUND_STRING("{B_EFF_NAME_PREFIX} was cured of its poisoning!"),
     [STRINGID_SWAPPEDABILITIES]                     = COMPOUND_STRING("{B_SCR_NAME_PREFIX} swapped Abilities\nwith its target!"),
-    [STRINGID_PKMNBURNHEALED]                       = COMPOUND_STRING("{B_EFF_NAME_PREFIX}'s burn was cured!a"),
+    [STRINGID_PKMNBURNHEALED]                       = COMPOUND_STRING("{B_EFF_NAME_PREFIX}'s burn was healed!"),
     [STRINGID_AIRBALLOONPOP]                        = COMPOUND_STRING("{B_SCR_NAME_PREFIX}'s Air Balloon popped!"),
     [STRINGID_LASERFOCUS]                           = COMPOUND_STRING("{B_EFF_NAME_PREFIX}\nconcentrated intensely!"),
     [STRINGID_GRAVITYGROUNDING]                     = COMPOUND_STRING("{B_EFF_NAME_PREFIX} couldn't stay airborne because of gravity!"),
@@ -889,8 +888,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNSABILITYSUPPRESSED]               = COMPOUND_STRING("{B_EFF_NAME_PREFIX}'s Ability\nwas suppressed!"),
     [STRINGID_PKMNCANTUSEITEMSANYMORE]              = COMPOUND_STRING("{B_EFF_NAME_PREFIX} can't use\nitems anymore!"),
     [STRINGID_BATTLERWOKEUP]                        = COMPOUND_STRING("{B_EFF_NAME_PREFIX} woke up!"),
-    [STRINGID_ITDOESNTAFFECTEFF]                    = COMPOUND_STRING("It doesn't affect {B_EFF_NAME_PREFIX_LOWERCASE}…"),
-    [STRINGID_PKMNHEALEDPARALYSIS]                  = COMPOUND_STRING("{B_EFF_NAME_PREFIX} was cured of paralysis!a"),
+    [STRINGID_PKMNHEALEDPARALYSIS]                  = COMPOUND_STRING("{B_EFF_NAME_PREFIX} was cured of paralysis!"),
     [STRINGID_PKMNFELLINLOVE]                       = COMPOUND_STRING("{B_EFF_NAME_PREFIX}\nfell in love!"),
     [STRINGID_PKMNREGAINEDHEALTH]                   = COMPOUND_STRING("{B_ATK_NAME_PREFIX}'s HP was restored."),
     [STRINGID_EFFBATTLERHPFULL]                     = COMPOUND_STRING("{B_EFF_NAME_PREFIX}'s HP is full!"),
@@ -900,7 +898,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNSEEDED]                           = COMPOUND_STRING("{B_EFF_NAME_PREFIX} was seeded!"),
     [STRINGID_EFFBATTLERAVOIDEDATTACK]              = COMPOUND_STRING("{B_EFF_NAME_PREFIX} avoided the attack!"),
     [STRINGID_SUBSTITUTEDAMAGED]                    = COMPOUND_STRING("The substitute took damage\nfor {B_SCR_NAME_PREFIX_LOWERCASE}!\p"),
-    [STRINGID_PKMNRAGEBUILDING]                     = COMPOUND_STRING("{B_EFF_NAME_PREFIX}'s rage\nis building!"),
+    [STRINGID_PKMNRAGEBUILDING]                     = COMPOUND_STRING("{B_SCR_NAME_PREFIX}'s rage\nis building!"),
     [STRINGID_PKMNMOVEWASDISABLED]                  = COMPOUND_STRING("{B_EFF_NAME_PREFIX}'s\n{B_BUFF1} was disabled!"),
     [STRINGID_PKMNGOTENCORE]                        = COMPOUND_STRING("{B_EFF_NAME_PREFIX} received\nan encore!"),
     [STRINGID_PKMNTOOKAIM]                          = COMPOUND_STRING("{B_ATK_NAME_PREFIX} took aim\nat {B_EFF_NAME_PREFIX_LOWERCASE}!"),
@@ -1425,7 +1423,7 @@ const u16 gItemSwapStringIds[] =
 const u16 gFlashFireStringIds[] =
 {
     [B_MSG_FLASH_FIRE_BOOST]    = STRINGID_PKMNRAISEDFIREPOWERWITH,
-    [B_MSG_FLASH_FIRE_NO_BOOST] = STRINGID_PKMNSXMADEITINEFFECTIVE
+    [B_MSG_FLASH_FIRE_NO_BOOST] = STRINGID_ITDOESNTAFFECTSCR
 };
 
 const u16 gCaughtMonStringIds[] =
@@ -3288,8 +3286,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 HANDLE_NICKNAME_STRING_CASE(gBattleScripting.battler)
                 break;
             case B_TXT_SCR_PARTNER_NAME:
-                GetBattlerNick(GetPartnerBattler(gBattleScripting.battler), text);
-                toCpy = text;
+                HANDLE_NICKNAME_STRING_LOWERCASE(GetPartnerBattler(gBattleScripting.battler))
                 break;
             case B_TXT_CURRENT_MOVE: // current move name
                 if (gBattleMsgDataPtr->currentMove >= MOVES_COUNT

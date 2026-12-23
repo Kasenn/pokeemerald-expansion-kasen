@@ -1527,7 +1527,7 @@ AI_DOUBLE_BATTLE_TEST("Spite: AI will prioritise Spite over best damage move on 
         ANIMATION(ANIM_TYPE_MOVE, opponentMove, opponentRight);
 
         if (playerMove == MOVE_DRAGON_RAGE) {
-            MESSAGE("Wobbuffet lost 4 PP from Dragon Rage!");
+            MESSAGE("It reduced the PP of Wobbuffet's Dragon Rage by 4!");
             MESSAGE("Wobbuffet used Dragon Rage!");
             NOT ANIMATION(ANIM_TYPE_MOVE, playerMove, playerLeft);
             MESSAGE("But there was no PP left for the move!");

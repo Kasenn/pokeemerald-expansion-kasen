@@ -71,25 +71,25 @@ DOUBLE_BATTLE_TEST("Healer cures adjacent ally's status condition 50% of the tim
         switch (status)
         {
             case STATUS1_BURN:
-                MESSAGE("The opposing Wobbuffet's burn was cured!");
+                MESSAGE("The foe Wobbuffet's burn was healed!");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("The opposing Wobbuffet was cured of paralysis!");
+                MESSAGE("The foe Wobbuffet was cured of paralysis!");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("The opposing Wobbuffet's frostbite was cured!");
+                MESSAGE("The foe Wobbuffet thawed out!");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("The opposing Wobbuffet thawed out!");
+                MESSAGE("The foe Wobbuffet thawed out!");
                 break;
             case STATUS1_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("The foe Wobbuffet was cured of its poisoning!");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("The foe Wobbuffet was cured of its poisoning!");
                 break;
             case STATUS1_SLEEP:
-                MESSAGE("The opposing Wobbuffet woke up!");
+                MESSAGE("The foe Wobbuffet woke up!");
                 break;
         }
     }
@@ -112,20 +112,20 @@ DOUBLE_BATTLE_TEST("Healer cures status condition before burn or poison damage i
     } WHEN {
         TURN {}
     } SCENE {
-        NOT MESSAGE("The opposing Wobbuffet fainted!");
+        NOT MESSAGE("The foe Wobbuffet fainted!");
         switch (status)
         {
             case STATUS1_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("The foe Wobbuffet was cured of its poisoning!");
                 break;
             case STATUS1_BURN:
-                MESSAGE("The opposing Wobbuffet's burn was cured!");
+                MESSAGE("The foe Wobbuffet's burn was healed!");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("The foe Wobbuffet was cured of its poisoning!");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("The opposing Wobbuffet's frostbite was cured!");
+                MESSAGE("The foe Wobbuffet thawed out!");
                 break;
         }
     }

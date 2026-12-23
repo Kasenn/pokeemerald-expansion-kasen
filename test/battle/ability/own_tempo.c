@@ -84,7 +84,7 @@ SINGLE_BATTLE_TEST("Mold Breaker ignores Own Tempo")
         TURN { MOVE(player, MOVE_CONFUSE_RAY); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, player);
-        NOT MESSAGE("The foe Slowpoke doesn't become confused!");
+        NOT MESSAGE("It doesn't affect the foe Slowpoke…");
     }
 }
 

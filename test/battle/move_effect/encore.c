@@ -84,7 +84,7 @@ SINGLE_BATTLE_TEST("Encore fails if the target's last move has no PP")
         TURN { MOVE(opponent, MOVE_ENCORE); MOVE(player, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("The opposing Wobbuffet used Encore!");
+        MESSAGE("The foe Wobbuffet used Encore!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, opponent);
         MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);

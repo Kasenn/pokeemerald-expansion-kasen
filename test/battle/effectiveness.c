@@ -58,7 +58,7 @@ SINGLE_BATTLE_TEST("Effectiveness strings aren't printed if the attack missed")
             MESSAGE("It's super effective!");
             MESSAGE("It's extremely effective!");
         }
-        MESSAGE("The opposing Aggron avoided the attack!");
+        MESSAGE("The foe Aggron avoided the attack!");
         MESSAGE("Aggron avoided the attack!");
     }
 }
@@ -89,7 +89,7 @@ SINGLE_BATTLE_TEST("Effectiveness strings are printed for every hit of a multihi
         {
             case MOVE_TAIL_SLAP:
                 for (j = 0; j < 10; j++)
-                    MESSAGE("It's mostly ineffective…");
+                    MESSAGE("It's not very effective…");
                 break;
             case MOVE_ICICLE_SPEAR:
                 for (j = 0; j < 10; j++)
@@ -101,7 +101,7 @@ SINGLE_BATTLE_TEST("Effectiveness strings are printed for every hit of a multihi
                 break;
             case MOVE_ARM_THRUST:
                 for (j = 0; j < 10; j++)
-                    MESSAGE("It's extremely effective!");
+                    MESSAGE("It's super effective!");
                 break;
             default:
                 break;
@@ -129,13 +129,13 @@ DOUBLE_BATTLE_TEST("Effectiveness strings are correct in Double Battles")
         {
             case MOVE_SYNCHRONOISE:
             case MOVE_BOOMBURST:
-                MESSAGE("It's not very effective on the foe Aggron. It's not very effective on the foe Aggron.");
                 MESSAGE("It's not very effective on Aggron.");
+                MESSAGE("It's not very effective on the foe Aggron. It's not very effective on the foe Aggron.");
                 break;
             case MOVE_EARTHQUAKE:
             case MOVE_SURF:
-                MESSAGE("It's super effective on the foe Aggron! It's super effective on the foe Aggron!");
                 MESSAGE("It's super effective on Aggron!");
+                MESSAGE("It's super effective on the foe Aggron! It's super effective on the foe Aggron!");
                 break;
             default:
                 break;

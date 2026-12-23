@@ -24,7 +24,7 @@ SINGLE_BATTLE_TEST("Kee Berry raises the holder's Defense by one stage when hit 
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent);
         if (move == MOVE_SCRATCH) {
-            ITEM_POPUP(opponent, ITEM_KEE_BERRY);
+            NOT ITEM_POPUP(opponent, ITEM_KEE_BERRY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
             MESSAGE("The Kee Berry raised the foe Wobbuffet's Defense!");
         } else {
@@ -50,9 +50,9 @@ SINGLE_BATTLE_TEST("Kee Berry raises the holder's Defense by two stages with Rip
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         HP_BAR(opponent);
-        ITEM_POPUP(opponent, ITEM_KEE_BERRY);
+        NOT ITEM_POPUP(opponent, ITEM_KEE_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
-        MESSAGE("The Kee Berry raised the foe Applin's Defense sharply!");
+        MESSAGE("The Kee Berry sharply raised the foe Applin's Defense!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 2);
     }

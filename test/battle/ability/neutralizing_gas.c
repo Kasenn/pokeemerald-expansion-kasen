@@ -562,7 +562,7 @@ DOUBLE_BATTLE_TEST("Neutralizing Gas continues reactivating abilities after one 
         ABILITY_POPUP(playerLeft, ABILITY_NEUTRALIZING_GAS);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentRight);
         HP_BAR(playerLeft);
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("The effects of neutralizing gas wore off!");
         ABILITY_POPUP(playerRight, ABILITY_DRIZZLE);
         ABILITY_POPUP(opponentLeft, ABILITY_INTIMIDATE);
         MESSAGE("Weezing fainted!");
@@ -786,7 +786,7 @@ SINGLE_BATTLE_TEST("Neutralizing Gas leaving activates opposing Intimidate and u
         TURN { SWITCH(player, 0); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_NEUTRALIZING_GAS);
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("The effects of neutralizing gas wore off!");
         ABILITY_POPUP(opponent, ABILITY_INTIMIDATE);
         NONE_OF {
             ITEM_POPUP(player, ITEM_EJECT_PACK);

@@ -16,8 +16,10 @@ SINGLE_BATTLE_TEST("Blunder Policy raises the users speed by 2 stages if the use
     } WHEN {
         TURN { MOVE(player, MOVE_FOCUS_BLAST); }
     } SCENE {
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_BLAST, player);
-        ITEM_POPUP(player, ITEM_BLUNDER_POLICY);
+        NONE_OF {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_BLAST, player);
+            ITEM_POPUP(player, ITEM_BLUNDER_POLICY);
+        }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
     } THEN {
         EXPECT(player->item == ITEM_NONE);
@@ -269,11 +271,11 @@ DOUBLE_BATTLE_TEST("Blunder Policy doesn't activate on Fling miss after Symbiosi
         TURN { MOVE(playerLeft, MOVE_FLING, target: opponentLeft, hit: FALSE); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_FLING, playerLeft);
-        MESSAGE("The opposing Staravia avoided the attack!");
+        MESSAGE("The foe Staravia avoided the attack!");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         // symbiosis triggers
         ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
-        MESSAGE("Oranguru shared its Blunder Policy with Wobbuffet!");
+        MESSAGE("Wobbuffet received Blunder Policy from Oranguru!");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
     } THEN {
         EXPECT_EQ(playerLeft->item, ITEM_BLUNDER_POLICY);

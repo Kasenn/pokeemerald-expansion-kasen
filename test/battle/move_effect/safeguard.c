@@ -43,6 +43,6 @@ SINGLE_BATTLE_TEST("Safeguard prevents paralysis")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SAFEGUARD, opponent);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_THUNDER_WAVE, player);
-        MESSAGE("The opposing Wobbuffet is protected by Safeguard!");
+        MESSAGE("The foe Wobbuffet is protected by Safeguard!");
     }
 }

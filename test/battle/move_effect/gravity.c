@@ -23,9 +23,9 @@ DOUBLE_BATTLE_TEST("Gravity causes all battlers to become grounded")
         TURN { MOVE(playerLeft, MOVE_EARTHQUAKE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRAVITY, playerLeft);
-        MESSAGE("Pidgey fell from the sky due to the gravity!");
-        MESSAGE("The opposing Pidgey fell from the sky due to the gravity!");
-        MESSAGE("The opposing Flygon fell from the sky due to the gravity!");
+        MESSAGE("Pidgey couldn't stay airborne because of gravity!");
+        MESSAGE("The foe Pidgey couldn't stay airborne because of gravity!");
+        MESSAGE("The foe Flygon couldn't stay airborne because of gravity!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
         HP_BAR(opponentLeft);
         HP_BAR(playerRight);
@@ -47,8 +47,8 @@ SINGLE_BATTLE_TEST("Gravity causes a Pokemon in the sky to fall down")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLY, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRAVITY, player);
         MESSAGE("Gravity intensified!");
-        MESSAGE("Wobbuffet fell from the sky due to the gravity!");
-        MESSAGE("The opposing Pidgey fell from the sky due to the gravity!");
+        MESSAGE("Wobbuffet couldn't stay airborne because of gravity!");
+        MESSAGE("The foe Pidgey couldn't stay airborne because of gravity!");
     }
 }
 

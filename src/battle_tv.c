@@ -160,7 +160,7 @@ void BattleTv_SetDataBasedOnString(enum StringID stringId)
     u32 effPartyIndex = gBattlerPartyIndexes[gEffectBattler];
 
     if (!HasAnyBattleFlags(BATTLE_TYPE_LINK)
-     && stringId != STRINGID_ITDOESNTAFFECT
+     && stringId != STRINGID_ITDOESNTAFFECTDEF
      && stringId != STRINGID_NOTVERYEFFECTIVE)
         return;
 
@@ -200,7 +200,7 @@ void BattleTv_SetDataBasedOnString(enum StringID stringId)
 
     switch (stringId)
     {
-    case STRINGID_ITDOESNTAFFECT:
+    case STRINGID_ITDOESNTAFFECTDEF:
         AddMovePoints(PTS_EFFECTIVENESS, moveSlot, 2, 0);
         if (!HasAnyBattleFlags(BATTLE_TYPE_LINK))
             TrySetBattleSeminarShow();

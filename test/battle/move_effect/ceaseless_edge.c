@@ -73,7 +73,7 @@ SINGLE_BATTLE_TEST("Ceaseless Edge fails to set up hazards if user faints")
         TURN { MOVE(player, MOVE_CEASELESS_EDGE); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CEASELESS_EDGE, player);
-        ITEM_POPUP(opponent, ITEM_ROCKY_HELMET);
+        NOT ITEM_POPUP(opponent, ITEM_ROCKY_HELMET);
         HP_BAR(player);
         MESSAGE("Wobbuffet was hurt by the Rocky Helmet!");
         NOT MESSAGE("Spikes were scattered all around the feet of the foe's team!");

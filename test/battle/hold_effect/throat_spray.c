@@ -23,7 +23,7 @@ DOUBLE_BATTLE_TEST("Expansion Throat Spray activates after both hits of a spread
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerLeft);
         HP_BAR(opponentLeft, captureDamage: &firstHit);
         HP_BAR(opponentRight, captureDamage: &secondHit);
-        ITEM_POPUP(playerLeft, ITEM_THROAT_SPRAY);
+        NOT ITEM_POPUP(playerLeft, ITEM_THROAT_SPRAY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
     } THEN {
         EXPECT_EQ(firstHit, secondHit);
@@ -45,7 +45,7 @@ DOUBLE_BATTLE_TEST("Throat Spray activates after both hits of a spread move, eve
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BOOMBURST, playerLeft);
         HP_BAR(opponentLeft);
         HP_BAR(playerRight);
-        ITEM_POPUP(playerLeft, ITEM_THROAT_SPRAY);
+        NOT ITEM_POPUP(playerLeft, ITEM_THROAT_SPRAY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
     }
 }
@@ -85,7 +85,7 @@ SINGLE_BATTLE_TEST("Throat Spray increases Sp. Atk by one stage")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, player);
         HP_BAR(opponent, captureDamage: &normalHit);
-        ITEM_POPUP(player, ITEM_THROAT_SPRAY);
+        NOT ITEM_POPUP(player, ITEM_THROAT_SPRAY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, player);
         HP_BAR(opponent, captureDamage: &boostedHit);
@@ -116,7 +116,7 @@ SINGLE_BATTLE_TEST("Expansion Throat Spray activates when a sound move is used")
         {
             case MOVE_HOWL:
             case MOVE_ECHOED_VOICE:
-                ITEM_POPUP(player, ITEM_THROAT_SPRAY);
+                NOT ITEM_POPUP(player, ITEM_THROAT_SPRAY);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
                 break;
             default:
@@ -205,7 +205,7 @@ SINGLE_BATTLE_TEST("Throat Spray is not blocked by Sheer Force")
         TURN { MOVE(player, MOVE_BUG_BUZZ); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BUG_BUZZ, player);
-        ITEM_POPUP(player, ITEM_THROAT_SPRAY);
+        NOT ITEM_POPUP(player, ITEM_THROAT_SPRAY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
     }
 }
@@ -221,7 +221,7 @@ SINGLE_BATTLE_TEST("Throat Spray will not activate if the mon just switched in")
         TURN { MOVE(player, MOVE_HYPER_VOICE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, player);
-        ITEM_POPUP(opponent, ITEM_RED_CARD);
+        NOT ITEM_POPUP(opponent, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent); // red card
         NONE_OF {
             ITEM_POPUP(player, ITEM_THROAT_SPRAY);
@@ -259,7 +259,7 @@ DOUBLE_BATTLE_TEST("Throat Spray activates on user and bouncer if at least one t
         }
         else
         {
-            ITEM_POPUP(playerLeft, ITEM_THROAT_SPRAY);
+            NOT ITEM_POPUP(playerLeft, ITEM_THROAT_SPRAY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
         }
     }

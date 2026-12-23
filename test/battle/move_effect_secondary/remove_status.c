@@ -147,8 +147,8 @@ DOUBLE_BATTLE_TEST("Sparkling Aria cures burns from all Pokemon on the field and
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SUBSTITUTE); MOVE(opponentRight, MOVE_CELEBRATE); MOVE(playerRight, MOVE_CELEBRATE); MOVE(playerLeft, MOVE_SPARKLING_ARIA); }
     } SCENE {
-        MESSAGE("The foe Wobbuffet's burn was healed!");
         MESSAGE("Wobbuffet's burn was healed!");
+        MESSAGE("The foe Wobbuffet's burn was healed!");
         MESSAGE("The foe Wynaut's burn was healed!");
     }
 }

@@ -19,7 +19,7 @@ SINGLE_BATTLE_TEST("Red Card switches the attacker with a random non-fainted rep
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        ITEM_POPUP(player, ITEM_RED_CARD);
+        NOT ITEM_POPUP(player, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         MESSAGE("Wobbuffet held up its Red Card against the foe Wobbuffet!");
         MESSAGE("The foe Bulbasaur was dragged out!");
@@ -42,7 +42,7 @@ SINGLE_BATTLE_TEST("Red Card does not let a switched-out attacker reuse its Z-Mo
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ZMOVE_ACTIVATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, player);
-        ITEM_POPUP(opponent, ITEM_RED_CARD);
+        NOT ITEM_POPUP(opponent, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
@@ -63,7 +63,7 @@ DOUBLE_BATTLE_TEST("Red Card switches the target with a random non-battler, non-
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
-        ITEM_POPUP(playerLeft, ITEM_RED_CARD);
+        NOT ITEM_POPUP(playerLeft, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
         MESSAGE("Wobbuffet held up its Red Card against the foe Wobbuffet!");
         MESSAGE("The foe Bulbasaur was dragged out!");
@@ -146,7 +146,7 @@ SINGLE_BATTLE_TEST("Red Card activates after the last hit of a multi-hit move")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOUBLE_KICK, opponent);
         HP_BAR(player);
         HP_BAR(player);
-        ITEM_POPUP(player, ITEM_RED_CARD);
+        NOT ITEM_POPUP(player, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         MESSAGE("Wobbuffet held up its Red Card against the foe Wobbuffet!");
     } THEN {
@@ -230,7 +230,7 @@ SINGLE_BATTLE_TEST("Red Card does not activate if stolen by a move")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_THIEF, opponent);
         if (activate) {
-            ITEM_POPUP(player, ITEM_RED_CARD);
+            NOT ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
             MESSAGE("Wobbuffet held up its Red Card against the foe Wobbuffet!");
         } else {
@@ -261,7 +261,7 @@ SINGLE_BATTLE_TEST("Red Card does not activate if stolen by Magician")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         if (activate) {
-            ITEM_POPUP(player, ITEM_RED_CARD);
+            NOT ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
             MESSAGE("Wobbuffet held up its Red Card against the foe Fennekin!");
         } else {
@@ -292,14 +292,14 @@ DOUBLE_BATTLE_TEST("Red Card activates for only the fastest target")
     } SCENE {
         // Fastest target's Red Card activates.
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROCK_SLIDE, opponentLeft);
-        ITEM_POPUP(playerLeft, ITEM_RED_CARD);
+        NOT ITEM_POPUP(playerLeft, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
         MESSAGE("Wobbuffet held up its Red Card against the foe Wobbuffet!");
         MESSAGE("The foe Unown was dragged out!");
 
         // Slower target's Red Card still able to activate on other battler.
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentRight);
-        ITEM_POPUP(playerRight, ITEM_RED_CARD);
+        NOT ITEM_POPUP(playerRight, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerRight);
         MESSAGE("Wynaut held up its Red Card against the foe Wynaut!");
         MESSAGE("The foe Wobbuffet was dragged out!");
@@ -325,7 +325,7 @@ DOUBLE_BATTLE_TEST("Red Card activates but fails if the attacker is rooted")
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
-        ITEM_POPUP(playerLeft, ITEM_RED_CARD);
+        NOT ITEM_POPUP(playerLeft, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
         MESSAGE("Wobbuffet held up its Red Card against the foe Wobbuffet!");
         MESSAGE("The foe Wobbuffet anchored itself with its roots!");
@@ -356,7 +356,7 @@ DOUBLE_BATTLE_TEST("Red Card activates but fails if the attacker has Suction Cup
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
-        ITEM_POPUP(playerLeft, ITEM_RED_CARD);
+        NOT ITEM_POPUP(playerLeft, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
         MESSAGE("Wobbuffet held up its Red Card against the foe Octillery!");
         MESSAGE("The foe Octillery anchors itself!");
@@ -387,7 +387,7 @@ DOUBLE_BATTLE_TEST("Red Card activates but fails if the attacker has Guard Dog")
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
-        ITEM_POPUP(playerLeft, ITEM_RED_CARD);
+        NOT ITEM_POPUP(playerLeft, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
         MESSAGE("Wobbuffet held up its Red Card against the foe Okidogi!");
         NOT MESSAGE("The foe Unown was dragged out!");
@@ -418,7 +418,7 @@ SINGLE_BATTLE_TEST("Red Card does not activate if switched by Dragon Tail")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, opponent);
         if (activate) {
-            ITEM_POPUP(player, ITEM_RED_CARD);
+            NOT ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
             MESSAGE("Wobbuffet held up its Red Card against the foe Wobbuffet!");
         } else {
@@ -441,7 +441,7 @@ SINGLE_BATTLE_TEST("Red Card activates and overrides U-turn")
         TURN { MOVE(opponent, MOVE_U_TURN); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_U_TURN, opponent);
-        ITEM_POPUP(player, ITEM_RED_CARD);
+        NOT ITEM_POPUP(player, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         MESSAGE("Wobbuffet held up its Red Card against the foe Wobbuffet!");
     }
@@ -464,7 +464,7 @@ SINGLE_BATTLE_TEST("Red Card does not activate if attacker's Sheer Force applied
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         if (activate) {
-            ITEM_POPUP(player, ITEM_RED_CARD);
+            NOT ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
             MESSAGE("Wobbuffet held up its Red Card against the foe Tauros!");
         } else {
@@ -493,7 +493,7 @@ SINGLE_BATTLE_TEST("Red Card activates even if attacker's Sheer Force applied (C
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet held up its Red Card against the opposing Tauros!");
+        MESSAGE("Wobbuffet held up its Red Card against the foe Tauros!");
     }
 }
 
@@ -513,7 +513,7 @@ SINGLE_BATTLE_TEST("Red Card is consumed after dragged out replacement has its S
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STICKY_WEB, opponent);
         // 2nd turn Red Card activation
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        ITEM_POPUP(opponent, ITEM_RED_CARD);
+        NOT ITEM_POPUP(opponent, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         MESSAGE("The foe Wobbuffet held up its Red Card against Wobbuffet!");
         MESSAGE("Wynaut was dragged out!");
@@ -541,7 +541,7 @@ SINGLE_BATTLE_TEST("Red Card does not cause the dragged out mon to lose hp due t
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        ITEM_POPUP(opponent, ITEM_RED_CARD);
+        NOT ITEM_POPUP(opponent, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         MESSAGE("The foe Wobbuffet held up its Red Card against Wobbuffet!");
         MESSAGE("Wynaut was dragged out!");

@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Custap Berry allows the holder to move first in its priority
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_CUSTAP_BERRY);
+        NOT ITEM_POPUP(player, ITEM_CUSTAP_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
         MESSAGE("Wobbuffet's Custap Berry let it move first!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Custap Berry allows the holder to move first in its priority
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_CUSTAP_BERRY);
+        NOT ITEM_POPUP(player, ITEM_CUSTAP_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
         MESSAGE("Bellsprout's Custap Berry let it move first!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("Custap Berry activates even if the foe mon switches out")
     } WHEN {
         TURN { SWITCH(opponent, 1); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_CUSTAP_BERRY);
+        NOT ITEM_POPUP(player, ITEM_CUSTAP_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
         MESSAGE("Regirock's Custap Berry let it move first!");
     }

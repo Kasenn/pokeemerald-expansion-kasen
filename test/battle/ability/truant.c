@@ -459,7 +459,7 @@ SINGLE_BATTLE_TEST("Losing Truant preserves its counter in Gen 3 and resets it i
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("The opposing Wobbuffet is loafing around!");
+        MESSAGE("The foe Wobbuffet is loafing around!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, player);
         if (gen == GEN_3) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
@@ -585,7 +585,7 @@ DOUBLE_BATTLE_TEST("Ability Shield preserves Truant's counter through Neutralizi
         MESSAGE("Neutralizing gas filled the area!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("The effects of neutralizing gas wore off!");
         MESSAGE("Slaking is loafing around!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
     }
@@ -609,7 +609,7 @@ DOUBLE_BATTLE_TEST("Ability Shield keeps Truant's counter running when Neutraliz
         MESSAGE("Neutralizing gas filled the area!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
         MESSAGE("Slaking is loafing around!");
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("The effects of neutralizing gas wore off!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
     }
 }
@@ -634,7 +634,7 @@ DOUBLE_BATTLE_TEST("Neutralizing Gas arriving and fainting on a loafing turn let
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
         ABILITY_POPUP(opponentLeft, ABILITY_NEUTRALIZING_GAS);
         MESSAGE("Neutralizing gas filled the area!");
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("The effects of neutralizing gas wore off!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
         MESSAGE("Slaking is loafing around!");
     }
@@ -657,7 +657,7 @@ SINGLE_BATTLE_TEST("Neutralizing Gas resets rather than freezes Truant's counter
         ABILITY_POPUP(opponent, ABILITY_NEUTRALIZING_GAS);
         MESSAGE("Neutralizing gas filled the area!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("The effects of neutralizing gas wore off!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         MESSAGE("Slaking is loafing around!");
     }
@@ -676,8 +676,8 @@ SINGLE_BATTLE_TEST("A battle item does not advance Truant when Neutralizing Gas 
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_NEUTRALIZING_GAS);
         MESSAGE("Neutralizing gas filled the area!");
-        MESSAGE("The effects of the neutralizing gas wore off!");
-        MESSAGE("The opposing Koffing fainted!");
+        MESSAGE("The effects of neutralizing gas wore off!");
+        MESSAGE("The foe Koffing fainted!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
 }
@@ -795,7 +795,7 @@ SINGLE_BATTLE_TEST("A Truant user can hand Truant over with Entrainment")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENTRAINMENT, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         MESSAGE("Slaking is loafing around!");
-        MESSAGE("The opposing Wobbuffet is loafing around!");
+        MESSAGE("The foe Wobbuffet is loafing around!");
     } THEN {
         EXPECT_EQ(opponent->ability, ABILITY_TRUANT);
     }
@@ -874,7 +874,7 @@ SINGLE_BATTLE_TEST("Wandering Spirit hands Truant to the attacker")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SHADOW_PUNCH, player);
         ABILITY_POPUP(opponent, ABILITY_WANDERING_SPIRIT);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SHADOW_PUNCH, player);
-        MESSAGE("The opposing Runerigus is loafing around!");
+        MESSAGE("The foe Runerigus is loafing around!");
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_WANDERING_SPIRIT);
         EXPECT_EQ(opponent->ability, ABILITY_TRUANT);
@@ -895,7 +895,7 @@ SINGLE_BATTLE_TEST("Gastro Acid stops Truant from loafing")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GASTRO_ACID, player);
-        NOT MESSAGE("The opposing Slaking is loafing around!");
+        NOT MESSAGE("The foe Slaking is loafing around!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
@@ -920,7 +920,7 @@ SINGLE_BATTLE_TEST("A Truant loafing turn does not consume a confusion turn")
         MESSAGE("Slaking is loafing around!");
         MESSAGE("Slaking is confused!");
         MESSAGE("Slaking is loafing around!");
-        MESSAGE("Slaking snapped out of its confusion!");
+        MESSAGE("Slaking snapped out of confusion!");
     }
 }
 

@@ -25,7 +25,7 @@ SINGLE_BATTLE_TEST("Corrosive Gas destroys the target's item or fails if the tar
             MESSAGE("Wobbuffet corroded the foe Wobbuffet's Potion!");
         }
         else {
-            MESSAGE("But it had no effect!");
+            MESSAGE("It doesn't affect the foe Wobbuffet…");
         }
     } THEN {
         EXPECT_EQ(opponent->item, ITEM_NONE);
@@ -44,7 +44,7 @@ SINGLE_BATTLE_TEST("Corrosive Gas doesn't destroy the item of a Pokemon with the
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CORROSIVE_GAS, player);
         NOT MESSAGE("Wobbuffet corroded the foe Wobbuffet's Potion!");
         ABILITY_POPUP(opponent, ABILITY_STICKY_HOLD);
-        MESSAGE("The foe Muk's item cannot be corroded!");
+        MESSAGE("It doesn't affect the foe Muk…"); //wip
     } THEN {
         EXPECT_EQ(opponent->item, ITEM_POISON_BARB);
     }
@@ -97,17 +97,17 @@ DOUBLE_BATTLE_TEST("Corrosive Gas destroys foes and ally's items if they have on
         if (itemPlayerLeft == ITEM_CHERI_BERRY) {
             MESSAGE("Wynaut corroded Wobbuffet's Cheri Berry!");
         } else {
-            MESSAGE("But it had no effect!");
+            MESSAGE("It doesn't affect Wobbuffet…");
         }
         if (itemOpponentLeft == ITEM_ORAN_BERRY) {
             MESSAGE("Wynaut corroded the foe Abra's Oran Berry!");
         } else {
-            MESSAGE("But it had no effect!");
+            MESSAGE("It doesn't affect the foe Abra…");
         }
         if (itemOpponentRight == ITEM_CHESTO_BERRY) {
             MESSAGE("Wynaut corroded the foe Kadabra's Chesto Berry!");
         } else {
-            MESSAGE("But it had no effect!");
+            MESSAGE("It doesn't affect the foe Kadabra…");
         }
 
     } THEN {

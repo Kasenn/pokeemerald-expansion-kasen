@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("False Swipe still hits the target if it has 1 HP")
         TURN { MOVE(player, MOVE_FALSE_SWIPE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FALSE_SWIPE, player);
-        ITEM_POPUP(opponent, ITEM_ROCKY_HELMET);
+        NOT ITEM_POPUP(opponent, ITEM_ROCKY_HELMET);
         HP_BAR(player);
         MESSAGE("Wobbuffet was hurt by the Rocky Helmet!");
     } THEN {

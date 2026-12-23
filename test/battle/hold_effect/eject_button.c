@@ -65,7 +65,7 @@ SINGLE_BATTLE_TEST("Eject Button activates by a Sheer Force boosted move (Champi
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLAMETHROWER, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
+        MESSAGE("The foe Wobbuffet is switched out with the Eject Button!");
         MESSAGE("2 sent out Wobbuffet!");
     }
 }
@@ -209,7 +209,7 @@ SINGLE_BATTLE_TEST("Eject Button does not prevent Volt Switch / U-Turn from acti
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VOLT_SWITCH, player);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
+        MESSAGE("The foe Wobbuffet is switched out with the Eject Button!");
         MESSAGE("Manectric went back to 1!");
     }
 }
@@ -324,10 +324,10 @@ DOUBLE_BATTLE_TEST("Eject Button only activates once per move")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BRUTAL_SWING, playerLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
+        MESSAGE("The foe Wobbuffet is switched out with the Eject Button!");
         MESSAGE("2 sent out Wobbuffet!");
         NONE_OF {
-            MESSAGE("The opposing Wynaut is switched out with the Eject Button!");
+            MESSAGE("The foe Wynaut is switched out with the Eject Button!");
             MESSAGE("Wynaut is switched out with the Eject Button!");
         }
     }

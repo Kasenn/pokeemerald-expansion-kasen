@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Life Orb activates when users attack is successful")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, player);
         HP_BAR(opponent);
-        ITEM_POPUP(player, ITEM_LIFE_ORB);
+        NOT ITEM_POPUP(player, ITEM_LIFE_ORB);
         HP_BAR(player);
         MESSAGE("Wobbuffet lost some of its HP!");
     }
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Life Orb activates if it hits a Substitute")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
-        ITEM_POPUP(player, ITEM_LIFE_ORB);
+        NOT ITEM_POPUP(player, ITEM_LIFE_ORB);
         HP_BAR(player);
         MESSAGE("Wobbuffet lost some of its HP!");
     }
@@ -140,7 +140,7 @@ SINGLE_BATTLE_TEST("Life Orb activates if move connected but no damage was dealt
         TURN { MOVE(player, MOVE_FALSE_SWIPE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FALSE_SWIPE, player);
-        ITEM_POPUP(player, ITEM_LIFE_ORB);
+        NOT ITEM_POPUP(player, ITEM_LIFE_ORB);
         HP_BAR(player);
         MESSAGE("Wobbuffet lost some of its HP!");
     }

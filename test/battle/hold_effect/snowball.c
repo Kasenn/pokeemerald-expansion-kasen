@@ -17,10 +17,10 @@ SINGLE_BATTLE_TEST("Snowball raises Attack by one stage if hit by an Ice-type mo
             MOVE(player, MOVE_ICE_SHARD);
         }
     } SCENE {
-        ITEM_POPUP(opponent, ITEM_SNOWBALL);
+        NOT ITEM_POPUP(opponent, ITEM_SNOWBALL);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack rose!");
+        MESSAGE("The Snowball raised the foe Wobbuffet's Attack!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
     }
@@ -41,7 +41,7 @@ SINGLE_BATTLE_TEST("Snowball doesn't activate if the holder protects")
             ITEM_POPUP(opponent, ITEM_SNOWBALL);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Wobbuffet's Attack rose!");
+            MESSAGE("The foe Wobbuffet's Attack rose!");
         }
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
@@ -67,7 +67,7 @@ SINGLE_BATTLE_TEST("Snowball raises Attack by one stage and is consumed when its
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_BEAM, opponent);
         HP_BAR(player);
-        ITEM_POPUP(player, ITEM_SNOWBALL);
+        NOT ITEM_POPUP(player, ITEM_SNOWBALL);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
     } THEN {

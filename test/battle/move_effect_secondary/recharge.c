@@ -62,7 +62,7 @@ SINGLE_BATTLE_TEST("Recharge: Knocking out the target with Recharge moves causes
         TURN { SKIP_TURN(opponent); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METEOR_ASSAULT, opponent);
-        MESSAGE("The opposing Wobbuffet must recharge!");
+        MESSAGE("The foe Wobbuffet must recharge!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
     }
 }
@@ -79,7 +79,7 @@ SINGLE_BATTLE_TEST("Recharge: Knocking out the target with Recharge moves does n
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METEOR_ASSAULT, opponent);
-        NOT MESSAGE("The opposing Wobbuffet must recharge!");
+        NOT MESSAGE("The foe Wobbuffet must recharge!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
     }

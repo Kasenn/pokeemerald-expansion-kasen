@@ -788,11 +788,11 @@ DOUBLE_BATTLE_TEST("Defog doesn't remove Stealth Rock / Light Screen from non-us
         ANIMATION(ANIM_TYPE_MOVE, move, opponentLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, playerRight);
         if (move == MOVE_STEALTH_ROCK) {
-            MESSAGE("The pointed stones disappeared from your side!");
-            NOT MESSAGE("The pointed stones disappeared from your opposing side!");
+            MESSAGE("The pointed stones disappeared from around your team!");
+            NOT MESSAGE("The pointed stones disappeared from your foe's team!");
         } else {
-            MESSAGE("Your side's Light Screen wore off!");
-            NOT MESSAGE("The opposing side's Light Screen wore off!");
+            MESSAGE("Your team's Light Screen wore off!");
+            NOT MESSAGE("The opposing team's Light Screen wore off!");
         }
     }
 }

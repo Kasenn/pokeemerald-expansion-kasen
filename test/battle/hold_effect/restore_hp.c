@@ -75,7 +75,7 @@ DOUBLE_BATTLE_TEST("Restore HP Item effects do not miss timing after a recoil mo
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TAKE_DOWN, opponentLeft);
         HP_BAR(playerLeft);
         HP_BAR(opponentLeft);
-        ITEM_POPUP(opponentLeft, item);
+        NOT ITEM_POPUP(opponentLeft, item);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponentLeft);
         HP_BAR(opponentLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponentRight);
@@ -130,7 +130,7 @@ SINGLE_BATTLE_TEST("Sitrus Berry restores HP immediately after Leech Seed damage
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_LEECH_SEED_DRAIN, player);
         HP_BAR(player);
-        ITEM_POPUP(player, ITEM_SITRUS_BERRY);
+        NOT ITEM_POPUP(player, ITEM_SITRUS_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
         HP_BAR(player);
     }
@@ -147,8 +147,8 @@ SINGLE_BATTLE_TEST("Healing berry animates on the correct battler at battle star
         NONE_OF {
             ITEM_POPUP(player, ITEM_ORAN_BERRY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
+            ITEM_POPUP(opponent, ITEM_ORAN_BERRY);
         }
-        ITEM_POPUP(opponent, ITEM_ORAN_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
     }
 }

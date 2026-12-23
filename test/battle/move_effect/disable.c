@@ -54,8 +54,8 @@ SINGLE_BATTLE_TEST("Disable prevents the target from using the last move used (G
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch is disabled!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }
@@ -77,7 +77,7 @@ SINGLE_BATTLE_TEST("Disable fails if one of the target's moves is already disabl
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
         MESSAGE("But it failed!");
@@ -98,8 +98,8 @@ SINGLE_BATTLE_TEST("Disable fails if the target haven't used a move yet (Gen 2+)
         MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch is disabled!");
     }
 }
 
@@ -118,7 +118,7 @@ SINGLE_BATTLE_TEST("Disable fails if the last move used was Struggle (Gen 2+)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-            MESSAGE("The opposing Wynaut's Scratch was disabled!");
+            MESSAGE("The foe Wynaut's Scratch was disabled!");
         }
         MESSAGE("But it failed!");
     }
@@ -154,12 +154,12 @@ SINGLE_BATTLE_TEST("Disabled moves can still be used via Sleep Talk")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
         MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
-        NOT MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        NOT MESSAGE("The foe Wynaut's Scratch is disabled!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }
@@ -175,7 +175,7 @@ SINGLE_BATTLE_TEST("Disabled moves can still be used via Metronome")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut used Metronome!");
+        MESSAGE("The foe Wynaut used Metronome!");
         NOT MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METRONOME, opponent);
         MESSAGE("Waggling a finger let it use Scratch!");
@@ -192,12 +192,12 @@ SINGLE_BATTLE_TEST("Disabled moves can still be used via Mirror Move")
         TURN { MOVE(opponent, MOVE_DISABLE); MOVE(player, MOVE_DISABLE); }
         TURN { MOVE(opponent, MOVE_MIRROR_MOVE); MOVE(player, MOVE_DISABLE); }
     } SCENE {
-        MESSAGE("The opposing Wynaut used Disable!");
+        MESSAGE("The foe Wynaut used Disable!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, opponent);
         MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Disable was disabled!");
-        MESSAGE("The opposing Wynaut used Mirror Move!");
+        MESSAGE("The foe Wynaut's Disable was disabled!");
+        MESSAGE("The foe Wynaut used Mirror Move!");
         NOT MESSAGE("But it failed!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MIRROR_MOVE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, opponent);
@@ -224,15 +224,15 @@ SINGLE_BATTLE_TEST("Disable lasts 0-7 turns (Gen 1)")
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch is disabled!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!");
+        MESSAGE("The foe Wynaut is no longer disabled!");
     }
 }
 
@@ -247,8 +247,8 @@ SINGLE_BATTLE_TEST("Disable has a 1 in 8 chance for the target to still use its 
         TURN { MOVE(player, MOVE_DISABLE, WITH_RNG(RNG_DISABLE_MOVE, 0)); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        NOT MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
+        NOT MESSAGE("The foe Wynaut's Scratch is disabled!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }
@@ -273,16 +273,16 @@ SINGLE_BATTLE_TEST("Disable lasts 1-7 turns (Gen 2)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        MESSAGE("The foe Wynaut's Scratch is disabled!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 7 turns
+        MESSAGE("The foe Wynaut is no longer disabled!"); // 7 turns
     }
 }
 
@@ -304,15 +304,15 @@ SINGLE_BATTLE_TEST("Disable lasts 2-5 turns (Gen 3)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 1 turn
+        MESSAGE("The foe Wynaut's Scratch is disabled!");
+        NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 1 turn
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 5 turns
+        MESSAGE("The foe Wynaut is no longer disabled!"); // 5 turns
     }
 }
 
@@ -336,19 +336,19 @@ SINGLE_BATTLE_TEST("Disable lasts 4-7 turns (Gen 4)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 1 turn
+        MESSAGE("The foe Wynaut's Scratch is disabled!");
+        NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 1 turn
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 2 turns
+        NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 2 turns
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 3 turns
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
+        NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 3 turns
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
+        MESSAGE("The foe Wynaut is no longer disabled!");
     }
 }
 
@@ -369,16 +369,16 @@ SINGLE_BATTLE_TEST("Disable lasts 4 turns (Gen 5+)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 1 turn
+        MESSAGE("The foe Wynaut's Scratch is disabled!");
+        NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 1 turn
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 2 turns
+        NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 2 turns
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 3 turns
+        NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 3 turns
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!");
+        MESSAGE("The foe Wynaut is no longer disabled!");
     }
 }
 
@@ -410,15 +410,15 @@ SINGLE_BATTLE_TEST("Disable's timer only counts down when trying to use a move (
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 1 turn
+        MESSAGE("The foe Wynaut's Scratch is disabled!");
+        NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 1 turn
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         if (move == MOVE_SCRATCH)
-            MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 2 turns
+            MESSAGE("The foe Wynaut is no longer disabled!"); // 2 turns
         else
-            NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 2 turns
+            NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 2 turns
     }
 }
 
@@ -440,10 +440,10 @@ DOUBLE_BATTLE_TEST("Disable's timer does not count down if a faster battler make
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FAKE_OUT, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, playerRight);
-        MESSAGE("The opposing Wobbuffet's Scratch was disabled!");
-        NOT MESSAGE("The opposing Wobbuffet's move is no longer disabled!");
+        MESSAGE("The foe Wobbuffet's Scratch was disabled!");
+        NOT MESSAGE("The foe Wobbuffet is no longer disabled!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, opponentLeft);
-        MESSAGE("The opposing Wobbuffet's move is no longer disabled!");
+        MESSAGE("The foe Wobbuffet is no longer disabled!");
     }
 }
 
@@ -461,10 +461,10 @@ SINGLE_BATTLE_TEST("Disable's timer counts a turn spent fully paralyzed (Gen 2)"
         ANIMATION(ANIM_TYPE_MOVE, MOVE_THUNDER_WAVE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        MESSAGE("The opposing Wynaut couldn't move because it's paralyzed!");
-        MESSAGE("The opposing Wynaut's move is no longer disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch is disabled!");
+        MESSAGE("The foe Wynaut is paralyzed! It can't move!");
+        MESSAGE("The foe Wynaut is no longer disabled!");
     }
 }
 
@@ -480,10 +480,10 @@ SINGLE_BATTLE_TEST("Disable's timer counts a forced move attempt after a slower 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROLLOUT, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Rollout was disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!");
-        MESSAGE("The opposing Wynaut's Rollout is disabled!");
-        MESSAGE("The opposing Wynaut's move is no longer disabled!");
+        MESSAGE("The foe Wynaut's Rollout was disabled!");
+        NOT MESSAGE("The foe Wynaut is no longer disabled!");
+        MESSAGE("The foe Wynaut's Rollout is disabled!");
+        MESSAGE("The foe Wynaut is no longer disabled!");
     }
 }
 
@@ -520,12 +520,12 @@ SINGLE_BATTLE_TEST("Disable's timer counts down regardless of the action (Gen 3+
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 1 turn
+        MESSAGE("The foe Wynaut's Scratch is disabled!");
+        NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 1 turn
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 2 turns
+        MESSAGE("The foe Wynaut is no longer disabled!"); // 2 turns
     }
 }
 
@@ -543,17 +543,17 @@ SINGLE_BATTLE_TEST("Baton Pass doesn't pass Disable's effect")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        MESSAGE("The opposing Wynaut used Baton Pass!");
+        MESSAGE("The foe Wynaut's Scratch was disabled!");
+        MESSAGE("The foe Wynaut used Baton Pass!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut used Scratch!");
+        MESSAGE("The foe Wynaut used Scratch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut used Scratch!");
+        MESSAGE("The foe Wynaut used Scratch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 4 turns
+        NOT MESSAGE("The foe Wynaut is no longer disabled!"); // 4 turns
     }
 }
 

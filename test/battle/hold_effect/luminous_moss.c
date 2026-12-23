@@ -17,10 +17,10 @@ SINGLE_BATTLE_TEST("Luminous Moss raises Sp. Def by one stage if hit by an Water
             MOVE(player, MOVE_WATER_GUN);
         }
     } SCENE {
-        ITEM_POPUP(opponent, ITEM_LUMINOUS_MOSS);
+        NOT ITEM_POPUP(opponent, ITEM_LUMINOUS_MOSS);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Sp. Def rose!");
+        MESSAGE("The Luminous Moss raised the foe Wobbuffet's Sp. Def!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + 1);
     }
@@ -41,7 +41,7 @@ SINGLE_BATTLE_TEST("Luminous Moss doesn't activate if the holder protects")
             ITEM_POPUP(opponent, ITEM_LUMINOUS_MOSS);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Wobbuffet's Sp. Def rose!");
+            MESSAGE("The foe Wobbuffet's Sp. Def rose!");
         }
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE);
@@ -67,7 +67,7 @@ SINGLE_BATTLE_TEST("Luminous Moss raises Sp. Def by one stage and is consumed wh
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BUBBLE, opponent);
         HP_BAR(player);
-        ITEM_POPUP(player, ITEM_LUMINOUS_MOSS);
+        NOT ITEM_POPUP(player, ITEM_LUMINOUS_MOSS);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
     } THEN {

@@ -1138,7 +1138,7 @@ void PrepareStringBattle(enum StringID stringId, enum BattlerId battler)
 {
     switch (stringId)
     {
-    case STRINGID_ITDOESNTAFFECT:
+    case STRINGID_ITDOESNTAFFECTDEF:
     case STRINGID_PKMNUNAFFECTED:
         TryInitializeTrainerSlideFirstIneffectiveMove(gBattlerTarget, gBattlerAttacker);
         break;

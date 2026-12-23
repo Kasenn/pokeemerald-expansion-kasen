@@ -18,10 +18,10 @@ DOUBLE_BATTLE_TEST("Moves hitting all other battlers activate all effects on all
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, playerLeft);
         MESSAGE("A critical hit on Wobbuffet!");
         MESSAGE("Wobbuffet's Air Balloon popped!");
-        MESSAGE("A critical hit on the opposing Wobbuffet!");
-        MESSAGE("A critical hit on the opposing Wynaut!");
-        MESSAGE("The opposing Wobbuffet's Air Balloon popped!");
-        MESSAGE("The opposing Wynaut's Air Balloon popped!");
+        MESSAGE("A critical hit on the foe Wobbuffet!");
+        MESSAGE("A critical hit on the foe Wynaut!");
+        MESSAGE("The foe Wobbuffet's Air Balloon popped!");
+        MESSAGE("The foe Wynaut's Air Balloon popped!");
     }
 }
 
@@ -42,8 +42,7 @@ DOUBLE_BATTLE_TEST("Moves hitting all other battlers print effectiveness message
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, playerLeft);
         MESSAGE("It's super effective on Charmander!");
-        MESSAGE("It's not very effective on the opposing Squirtle.");
-        MESSAGE("It's mostly ineffective on the opposing Ludicolo.");
+        MESSAGE("It's not very effective on the foe Ludicolo. It's not very effective on the foe Squirtle.");
     }
 }
 
@@ -60,10 +59,10 @@ DOUBLE_BATTLE_TEST("Moves hitting both opponents trigger effects on Left opponen
         TURN { MOVE(playerLeft, MOVE_HYPER_VOICE, criticalHit: TRUE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerLeft);
-        MESSAGE("A critical hit on the opposing Wobbuffet!");
-        MESSAGE("A critical hit on the opposing Wynaut!");
-        MESSAGE("The opposing Wobbuffet's Air Balloon popped!");
-        MESSAGE("The opposing Wynaut's Air Balloon popped!");
+        MESSAGE("A critical hit on the foe Wobbuffet!");
+        MESSAGE("A critical hit on the foe Wynaut!");
+        MESSAGE("The foe Wobbuffet's Air Balloon popped!");
+        MESSAGE("The foe Wynaut's Air Balloon popped!");
     }
 }
 
@@ -89,17 +88,17 @@ DOUBLE_BATTLE_TEST("Moves hitting into Substitute and non-Substitute trigger eff
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, playerLeft);
         SUB_HIT(substituteUser);
         if (substituteUserBattlerPosition == B_POSITION_OPPONENT_LEFT) {
-            MESSAGE("A critical hit on the opposing Wobbuffet!");
-            MESSAGE("The substitute took damage for the opposing Wobbuffet!");
-            MESSAGE("The opposing Wobbuffet's Air Balloon popped!");
-            MESSAGE("A critical hit on the opposing Wynaut!");
-            MESSAGE("The opposing Wynaut's Air Balloon popped!");
+            MESSAGE("A critical hit on the foe Wobbuffet!");
+            MESSAGE("The substitute took damage for the foe Wobbuffet!");
+            MESSAGE("The foe Wobbuffet's Air Balloon popped!");
+            MESSAGE("A critical hit on the foe Wynaut!");
+            MESSAGE("The foe Wynaut's Air Balloon popped!");
         } else {
-            MESSAGE("A critical hit on the opposing Wynaut!");
-            MESSAGE("The substitute took damage for the opposing Wynaut!");
-            MESSAGE("The opposing Wynaut's Air Balloon popped!");
-            MESSAGE("A critical hit on the opposing Wobbuffet!");
-            MESSAGE("The opposing Wobbuffet's Air Balloon popped!");
+            MESSAGE("A critical hit on the foe Wynaut!");
+            MESSAGE("The substitute took damage for the foe Wynaut!");
+            MESSAGE("The foe Wynaut's Air Balloon popped!");
+            MESSAGE("A critical hit on the foe Wobbuffet!");
+            MESSAGE("The foe Wobbuffet's Air Balloon popped!");
         }
     }
 }

@@ -749,7 +749,7 @@ SINGLE_BATTLE_TEST("Full Heal, Heal Powder and Local Specialties heal a battler 
         TURN { MOVE(opponent, MOVE_CONFUSE_RAY); }
         TURN { USE_ITEM(player, item, partyIndex: 0); }
     } SCENE {
-        MESSAGE("Wobbuffet snapped out of its confusion!");
+        MESSAGE("Wobbuffet snapped out of confusion!");
     } THEN {
         EXPECT(player->volatiles.confusionTimer == 0);
     }

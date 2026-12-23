@@ -197,6 +197,8 @@ TEST("Species' overworld sprites have correct number of frames for animTable")
                 EXPECT_EQ(6, frameCount);
             else if (speciesAnimTable == sAnimTable_Following_Asym)
                 EXPECT_EQ(8, frameCount);
+            else if (speciesAnimTable == sAnimTable_Following_Spheal)
+                EXPECT_EQ(27, frameCount);
             else
                 Test_ExitWithResult(TEST_RESULT_ASSUMPTION_FAIL, __LINE__, "%s:%d: Unknown anim table: %p", gTestRunnerState.test->filename, __LINE__, speciesAnimTable);
         }

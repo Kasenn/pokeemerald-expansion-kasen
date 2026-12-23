@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Air Balloon prevents the holder from taking damage from grou
     } WHEN {
         TURN { MOVE(opponent, MOVE_EARTHQUAKE); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
         MESSAGE("The foe Wobbuffet used Earthquake!");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponent);
@@ -33,7 +33,7 @@ SINGLE_BATTLE_TEST("Air Balloon only displays entry message when user switches i
     } WHEN {
         TURN { SWITCH(opponent, 1); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
         NOT MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
     }
@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("Air Balloon pops when the holder is hit by a move that is no
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
         MESSAGE("The foe Wobbuffet used Scratch!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
@@ -64,7 +64,7 @@ SINGLE_BATTLE_TEST("Air Balloon no longer prevents the holder from taking damage
         TURN { MOVE(opponent, MOVE_SCRATCH); }
         TURN { MOVE(opponent, MOVE_EARTHQUAKE); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
         MESSAGE("The foe Wobbuffet used Scratch!");
         MESSAGE("Wobbuffet's Air Balloon popped!");
@@ -86,7 +86,7 @@ SINGLE_BATTLE_TEST("Air Balloon can not be restored with Recycle after it has be
             MOVE(player, MOVE_RECYCLE);
         }
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
         MESSAGE("The foe Wobbuffet used Scratch!");
         MESSAGE("Wobbuffet's Air Balloon popped!");
@@ -105,7 +105,7 @@ SINGLE_BATTLE_TEST("Air Balloon prevents the user from being healed by Grassy Te
     } WHEN {
         TURN { MOVE(player, MOVE_GRASSY_TERRAIN); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRASSY_TERRAIN, player);
         NOT MESSAGE("Wobbuffet is healed by the Grassy Terrain!");
@@ -120,7 +120,7 @@ SINGLE_BATTLE_TEST("Air Balloon pops before it can be stolen with Magician")
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         MESSAGE("Wobbuffet's Air Balloon popped!");
@@ -137,7 +137,7 @@ SINGLE_BATTLE_TEST("Air Balloon pops before it can be stolen by Thief")
     } WHEN {
         TURN { MOVE(opponent, MOVE_THIEF); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_THIEF, opponent);
         MESSAGE("Wobbuffet's Air Balloon popped!");
@@ -154,7 +154,7 @@ SINGLE_BATTLE_TEST("Air Balloon pops if a damaging move hits the holder's Substi
     } WHEN {
         TURN {MOVE(player, MOVE_SUBSTITUTE); MOVE(opponent, MOVE_EMBER);}
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, opponent);
@@ -176,7 +176,7 @@ SINGLE_BATTLE_TEST("Air Balloon pops when Disguise is broken")
     } WHEN {
         TURN { MOVE(opponent, MOVE_AERIAL_ACE); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Mimikyu floats in the air with its Air Balloon!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AERIAL_ACE, opponent);
         MESSAGE("Mimikyu's Air Balloon popped!");
@@ -195,7 +195,7 @@ SINGLE_BATTLE_TEST("Air Balloon pops when the holder faints from a damaging move
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
-        ITEM_POPUP(player, ITEM_AIR_BALLOON);
+        NOT ITEM_POPUP(player, ITEM_AIR_BALLOON);
         MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         MESSAGE("Wobbuffet's Air Balloon popped!");

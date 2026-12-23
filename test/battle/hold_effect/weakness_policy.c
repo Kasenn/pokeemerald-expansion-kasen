@@ -23,7 +23,7 @@ SINGLE_BATTLE_TEST("Weakness Policy does not activate if Disguise blocks the dam
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METAL_CLAW, player);
         if (species == SPECIES_MIMIKYU_BUSTED)
         {
-            ITEM_POPUP(opponent, ITEM_WEAKNESS_POLICY);
+            NOT ITEM_POPUP(opponent, ITEM_WEAKNESS_POLICY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         }
         else

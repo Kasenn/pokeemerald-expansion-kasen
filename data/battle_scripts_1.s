@@ -1133,7 +1133,7 @@ BattleScript_SkyDropTargetTooHeavy::
 
 BattleScript_SkyDropFlyingType::
 	makevisible BS_TARGET
-	printstring STRINGID_ITDOESNTAFFECT
+	printstring STRINGID_ITDOESNTAFFECTDEF
 	waitmessage B_WAIT_TIME_LONG
 	makevisible BS_ATTACKER
 	return
@@ -1462,9 +1462,9 @@ BattleScript_StealStats::
 BattleScript_PrintAbilityMadeIneffectiveRet::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
-	printstring STRINGID_ITDOESNTAFFECT
+	printstring STRINGID_ITDOESNTAFFECTDEF
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_PrintAbilityMadeIneffective2::
 	pause B_WAIT_TIME_SHORT
@@ -1474,7 +1474,7 @@ BattleScript_PrintAbilityMadeIneffective2::
 	return
 
 BattleScript_PrintAbilityMadeIneffective::
-	call BattleScript_PrintAbilityMadeIneffectiveRet
+	call BattleScript_PrintAbilityMadeIneffective2
 	goto BattleScript_MoveEnd
 
 BattleScript_MoveEffectRefresh::
@@ -2683,7 +2683,7 @@ BattleScript_MagicCoatPrankster::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNMOVEBOUNCED
 	waitmessage B_WAIT_TIME_LONG
-	printstring STRINGID_ITDOESNTAFFECT
+	printstring STRINGID_ITDOESNTAFFECTDEF
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
@@ -3945,6 +3945,7 @@ BattleScript_ImposterActivates::
 BattleScript_HurtAttacker:
 	healthbarupdate BS_ATTACKER
 	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	printfromtable gHurtByStringIds
 	waitmessage B_WAIT_TIME_LONG
 	return
 
@@ -4042,8 +4043,8 @@ BattleScript_AbilityCuredStatus::
 
 BattleScript_AbilityCuredInfatuationAndTaunt::
 	call BattleScript_AbilityPopUp
-	@printstring STRINGID_PKMNGOTOVERITSINFATUATION //wip
-	@waitmessage B_WAIT_TIME_LONG
+	printstring STRINGID_SCR_CURE_INFATUATION
+	waitmessage B_WAIT_TIME_LONG
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_PKMNSHOOKOFFTHETAUNT
 	waitmessage B_WAIT_TIME_LONG
@@ -4140,12 +4141,9 @@ BattleScript_BerryReduceAnimation::
 	waitabilitypopup
 	printstring STRINGID_BERRYDMGREDUCES
 	waitmessage B_WAIT_TIME_LONG
-	removeitem BS_SCRIPTING
 	return
 
 BattleScript_BerryReduceDmg::
-	printstring STRINGID_BERRYDMGREDUCES
-	waitmessage B_WAIT_TIME_LONG
 	removeitem BS_SCRIPTING
 	return
 

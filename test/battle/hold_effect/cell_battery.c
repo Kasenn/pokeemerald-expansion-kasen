@@ -17,10 +17,10 @@ SINGLE_BATTLE_TEST("Cell Battery raises Attack by one stage if hit by an Electri
             MOVE(player, MOVE_SHOCK_WAVE);
         }
     } SCENE {
-        ITEM_POPUP(opponent, ITEM_CELL_BATTERY);
+        NOT ITEM_POPUP(opponent, ITEM_CELL_BATTERY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack rose!");
+        MESSAGE("The Cell Battery raised the foe Wobbuffet's Attack!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
     }
@@ -41,7 +41,7 @@ SINGLE_BATTLE_TEST("Cell Battery doesn't activate if the holder protects")
             ITEM_POPUP(opponent, ITEM_CELL_BATTERY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Wobbuffet's Attack rose!");
+            MESSAGE("The Cell Battery raised the foe Wobbuffet's Attack!");
         }
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
@@ -68,7 +68,7 @@ SINGLE_BATTLE_TEST("Cell Battery raises Attack by one stage and is consumed when
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_THUNDER_SHOCK, opponent);
         HP_BAR(player);
-        ITEM_POPUP(player, ITEM_CELL_BATTERY);
+        NOT ITEM_POPUP(player, ITEM_CELL_BATTERY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
     } THEN {

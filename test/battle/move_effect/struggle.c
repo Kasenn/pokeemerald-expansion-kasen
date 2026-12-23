@@ -100,7 +100,7 @@ SINGLE_BATTLE_TEST("Struggle is Normal-type in Gen 1 and typeless in Gen 2+")
             ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, player);
             HP_BAR(opponent);
         } else {
-            MESSAGE("It doesn't affect the opposing Drifblim…");
+            MESSAGE("It doesn't affect the foe Drifblim…");
         }
     } THEN {
         if (GetConfig(B_UPDATED_MOVE_FLAGS) >= GEN_2)

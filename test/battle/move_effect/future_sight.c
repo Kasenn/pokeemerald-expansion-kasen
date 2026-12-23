@@ -626,7 +626,7 @@ DOUBLE_BATTLE_TEST("Future Sight doesn't print an erroneous failure message in d
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, playerLeft);
-        NOT MESSAGE("It doesn't affect the opposing Poochyena…");
+        NOT MESSAGE("It doesn't affect the foe Poochyena…");
     }
 }
 

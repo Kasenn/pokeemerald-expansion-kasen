@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Maranga Berry raises the holder's Sp. Def by one stage when 
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent);
         if (move == MOVE_SWIFT) {
-            ITEM_POPUP(opponent, ITEM_MARANGA_BERRY);
+            NOT ITEM_POPUP(opponent, ITEM_MARANGA_BERRY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
             MESSAGE("The Maranga Berry raised the foe Wobbuffet's Sp. Def!");
         }
@@ -50,7 +50,7 @@ SINGLE_BATTLE_TEST("Maranga Berry raises the holder's Sp. Def by two stages with
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SWIFT, player);
         HP_BAR(opponent);
-        ITEM_POPUP(opponent, ITEM_MARANGA_BERRY);
+        NOT ITEM_POPUP(opponent, ITEM_MARANGA_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
         MESSAGE("The Maranga Berry sharply raised the foe Applin's Sp. Def!");
     } THEN {

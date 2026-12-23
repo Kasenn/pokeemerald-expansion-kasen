@@ -133,13 +133,13 @@ SINGLE_BATTLE_TEST("Download activates when Skill Swapped to another target")
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Porygon-Z's Attack rose!");
+        MESSAGE("The foe Porygon-Z's Attack rose!");
         ABILITY_POPUP(player, ABILITY_DOWNLOAD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         MESSAGE("Wobbuffet's Attack rose!");
         ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Porygon-Z's Attack rose!");
+        MESSAGE("The foe Porygon-Z's Attack rose!");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);

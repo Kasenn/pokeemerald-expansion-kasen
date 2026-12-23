@@ -90,8 +90,8 @@ DOUBLE_BATTLE_TEST("Doodle will change either user's or partner's ability if one
         TURN { MOVE(playerLeft, MOVE_DOODLE, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOODLE, playerLeft);
-        MESSAGE("Wynaut copied the opposing Torchic's Ability!");
-        NOT MESSAGE("Cramorant copied the opposing Torchic's Ability!");
+        MESSAGE("Wynaut copied the foe Torchic's Blaze!");
+        NOT MESSAGE("Cramorant copied the foe Torchic's Blaze!");
     } THEN {
         if (speciesAtk == SPECIES_WYNAUT) {
             EXPECT(playerLeft->ability == ABILITY_BLAZE);
@@ -121,11 +121,11 @@ DOUBLE_BATTLE_TEST("Doodle doesn't change the ability if user or partner have an
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOODLE, playerLeft);
         if (itemAttacker == ITEM_ABILITY_SHIELD) {
-            MESSAGE("Wynaut copied the opposing Torchic's Ability!");
-            NOT MESSAGE("Wobbuffet copied the opposing Torchic's Ability!");
+            MESSAGE("Wynaut copied the foe Torchic's Blaze!");
+            NOT MESSAGE("Wobbuffet copied the foe Torchic's Blaze!");
         } else {
-            NOT MESSAGE("Wynaut copied the opposing Torchic's Ability!");
-            MESSAGE("Wobbuffet copied the opposing Torchic's Ability!");
+            NOT MESSAGE("Wynaut copied the foe Torchic's Blaze!");
+            MESSAGE("Wobbuffet copied the foe Torchic's Blaze!");
         }
     } THEN {
         if (itemAttacker == ITEM_ABILITY_SHIELD) {

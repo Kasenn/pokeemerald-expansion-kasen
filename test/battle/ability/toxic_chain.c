@@ -75,7 +75,7 @@ SINGLE_BATTLE_TEST("Toxic Chain doesn't prevent move's additional effect except 
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, opponent);
             STATUS_ICON(opponent, burn: TRUE);
         }
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("The foe Wobbuffet flinched!");
     }
 }
 

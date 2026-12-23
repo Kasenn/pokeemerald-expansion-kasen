@@ -17,10 +17,10 @@ SINGLE_BATTLE_TEST("Absorb Bulb raises Sp. Atk by one stage if hit by an Water-t
             MOVE(player, MOVE_WATER_GUN);
         }
     } SCENE {
-        ITEM_POPUP(opponent, ITEM_ABSORB_BULB);
+        NOT ITEM_POPUP(opponent, ITEM_ABSORB_BULB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Sp. Atk rose!");
+        MESSAGE("The Absorb Bulb raised the foe Wobbuffet's Sp. Atk!");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + 1);
     }
@@ -41,7 +41,7 @@ SINGLE_BATTLE_TEST("Absorb Bulb doesn't activate if the holder protects")
             ITEM_POPUP(opponent, ITEM_ABSORB_BULB);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Wobbuffet's Sp. Atk rose!");
+            MESSAGE("The foe Wobbuffet's Sp. Atk rose!");
         }
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_SPATK], DEFAULT_STAT_STAGE);
@@ -67,7 +67,7 @@ SINGLE_BATTLE_TEST("Absorb Bulb raises Sp. Atk by one stage and is consumed when
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BUBBLE, opponent);
         HP_BAR(player);
-        ITEM_POPUP(player, ITEM_ABSORB_BULB);
+        NOT ITEM_POPUP(player, ITEM_ABSORB_BULB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
     } THEN {

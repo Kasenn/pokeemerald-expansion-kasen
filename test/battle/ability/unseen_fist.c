@@ -118,7 +118,7 @@ DOUBLE_BATTLE_TEST("Unseen Fist does not print a protection bypass message when 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponentLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
         HP_BAR(opponentRight);
-        NOT MESSAGE("The opposing Wynaut couldn't fully protect itself and got hurt!");
+        NOT MESSAGE("The foe Wynaut couldn't fully protect itself and got hurt!");
     }
 }
 
