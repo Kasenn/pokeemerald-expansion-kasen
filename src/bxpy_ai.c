@@ -177,7 +177,7 @@ void BXPY_ScorePartyMons(enum BattlerId battler, struct BXPYAiPartyData *bxpyAiP
                 bxpyAiPartyData->checkedMatchups += 1;
             }
             if (BXPY_AI_DEBUG)
-                DebugPrintf("%S, Index: %d, Score: %d", gSpeciesInfo[gBattleMons[battler].species].speciesName, monIndex, bxpyAiPartyData->scores[monIndex]);
+                DebugPrintf("%S, Index: %d, Score: %d", gSpeciesDexInfo[gBattleMons[battler].species].speciesName, monIndex, bxpyAiPartyData->scores[monIndex]);
         }
     }
     if (BXPY_AI_DEBUG)

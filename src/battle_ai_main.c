@@ -2114,7 +2114,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             if (gBattleMons[battlerDef].volatiles.cursed
               || DoesPartnerHaveSameMoveEffect(GetPartnerBattler(battlerAtk), battlerDef, move, aiData->partnerMove))
                 ADJUST_SCORE(-10);
-            else if (aiData->hpPercents[battlerAtk] <= 50)
+            else if (GetHealthPercentage(battlerAtk) <= 50)
                 ADJUST_SCORE(-8);
         }
         else if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
@@ -7094,7 +7094,7 @@ static s32 AI_WildCanFlee(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
 {
     bool8 wildCanFlee = FALSE;
     u32 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES);
-    u32 hpPercent = gAiLogicData->hpPercents[battlerAtk];
+    u32 hpPercent = GetHealthPercentage(battlerAtk);
 
     if (AI_CanBattlerEscape(battlerAtk))
         wildCanFlee = TRUE;

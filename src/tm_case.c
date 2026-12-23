@@ -1263,11 +1263,11 @@ static void DrawPartyMonIcons(void)
 
         //get species
         species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
-        gMoveMenuSpriteIdData[i] = CreateMonIcon(species, SpriteCB_MonIcon, icon_x, icon_y, 1, GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY));
+        gMoveMenuSpriteIdData[i] = CreateMonIcon(species, SpriteCallbackDummy, icon_x, icon_y, 1, GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY));
 
         //Set priority, stop movement and save original palette position
         gSprites[gMoveMenuSpriteIdData[i]].oam.priority = 0;
-        StartSpriteAnim(&gSprites[gMoveMenuSpriteIdData[i]], 4); //full stop
+        // StartSpriteAnim(&gSprites[gMoveMenuSpriteIdData[i]], 4); //full stop
         gMoveMenuSpriteIdPalette[i] = gSprites[gMoveMenuSpriteIdData[i]].oam.paletteNum; //save correct palette number to array
     }
 }

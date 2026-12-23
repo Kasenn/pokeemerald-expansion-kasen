@@ -92,7 +92,7 @@ bool32 CanDynamax(enum BattlerId battler)
     }
 
     // Check if species isn't allowed to Dynamax.
-    if (gSpeciesInfo[species].isDynamaxBanned)
+    if (gSpeciesMiscInfo[species].isDynamaxBanned)
         return FALSE;
 
     // Check if Trainer has already Dynamaxed.

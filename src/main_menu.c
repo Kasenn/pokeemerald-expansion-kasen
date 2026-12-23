@@ -410,13 +410,6 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] =
     },
     DUMMY_WIN_TEMPLATE
 };
-#define sMonIconStill data[5]
-static void SpriteCb_MonIcon(struct Sprite *sprite)
-{
-    if (!sprite->sMonIconStill)
-        UpdateMonIconFrame(sprite);
-}
-#undef sMonIconStill
 
 #define CONTINUE_MON_ICON_START_X  16
 #define CONTINUE_MON_ICON_START_Y  80
@@ -458,11 +451,11 @@ static void DrawPartyMonIcons2(void)
     {
         species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
 
-        gMoveMenuSpriteIdData[i] = CreateMonIcon(species, SpriteCb_MonIcon, 32 + (i * 35), 72, 1, GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY));
+        gMoveMenuSpriteIdData[i] = CreateMonIcon(species, SpriteCallbackDummy, 32 + (i * 35), 72, 1, GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY));
         gSprites[gMoveMenuSpriteIdData[i]].oam.priority = 0;
         gMoveMenuSpriteIdPalette[i] = gSprites[gMoveMenuSpriteIdData[i]].oam.paletteNum; //save correct palette number to array    
 
-        StartSpriteAnim(&gSprites[gMoveMenuSpriteIdData[i]], 4); //full stop
+        // StartSpriteAnim(&gSprites[gMoveMenuSpriteIdData[i]], 4); //full stop
     }
 }
 

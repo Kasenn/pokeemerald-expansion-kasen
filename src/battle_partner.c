@@ -118,12 +118,7 @@ static void FillRecordMixingPartnerParty(u16 friendRecordId)
 
 static void FillApprenticePartnerParty(u16 apprenticeId)
 {
-    for (u32 i = 0; i < FRONTIER_MULTI_PARTY_SIZE; i++)
-    {
-        CreateApprenticeMon(&gParties[B_TRAINER_PARTNER][i], &gSaveBlock2Ptr->apprentices[apprenticeId], gSaveBlock2Ptr->frontier.trainerIds[18 + i]);
-        enum Gender gender = IsFrontierTrainerFemale(apprenticeId + TRAINER_RECORD_MIXING_APPRENTICE);
-        SetMonData(&gParties[B_TRAINER_PARTNER][i], MON_DATA_OT_GENDER, &gender);
-    }
+    return;
 }
 
 void FillPartnerParty(u16 trainerId)

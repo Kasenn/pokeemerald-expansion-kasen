@@ -507,17 +507,6 @@ static void GetPartyAndSlotFromPartyMenuId(s8 menuId, struct Pokemon **party, s8
 static struct Pokemon *GetPartyMonFromPartyMenuId(s8 menuId);
 static void GetMultiPartyForSummaryScreen(void);
 static void RestoreMultiPartyFromSummaryScreen(void);
-static void Task_FirstBattleEnterParty_WaitFadeIn(u8 taskId);
-static void Task_FirstBattleEnterParty_DarkenScreen(u8 taskId);
-static void Task_FirstBattleEnterParty_WaitDarken(u8 taskId);
-static void Task_FirstBattleEnterParty_CreatePrinter(u8 taskId);
-static void Task_FirstBattleEnterParty_RunPrinterMsg1(u8 taskId);
-static void Task_FirstBattleEnterParty_LightenFirstMonIcon(u8 taskId);
-static void Task_FirstBattleEnterParty_WaitLightenFirstMonIcon(u8 taskId);
-static void Task_FirstBattleEnterParty_StartPrintMsg2(u8 taskId);
-static void Task_FirstBattleEnterParty_RunPrinterMsg2(u8 taskId);
-static void Task_FirstBattleEnterParty_FadeNormal(u8 taskId);
-static void Task_FirstBattleEnterParty_WaitFadeNormal(u8 taskId);
 
 static const u8 sText_askText[] = _("Would you like to change {STR_VAR_1}'s\nability to {STR_VAR_2}?");
 static const u8 sText_doneText[] = _("{STR_VAR_1}'s ability became\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}");
@@ -1738,7 +1727,7 @@ static void HandleChooseMonCancel(u8 taskId, s8 *slotPtr)
         Task_ClosePartyMenu(taskId);
         break;
     default:
-        if (sPartyMenuInternal->chooseHalf){
+        if (sPartyMenuInternal->chooseNumber){
             break;
         }
         else{
@@ -1893,7 +1882,7 @@ static void UpdatePartySelectionSingleLayout(s8 *slotPtr, s8 movementDir)
     case MENU_DIR_UP:
         if (*slotPtr == 0)
         {
-            if (sPartyMenuInternal->chooseHalf)
+            if (sPartyMenuInternal->chooseNumber)
                 *slotPtr = PARTY_SIZE;
             else
                 *slotPtr = PARTY_SIZE + 1;
@@ -1931,7 +1920,7 @@ static void UpdatePartySelectionSingleLayout(s8 *slotPtr, s8 movementDir)
 
             else if (*slotPtr == PARTY_SIZE)
             {
-                if (sPartyMenuInternal->chooseHalf)
+                if (sPartyMenuInternal->chooseNumber)
                     *slotPtr = 0;
                 else
                     (*slotPtr)++;
@@ -2507,7 +2496,7 @@ static void CreateCancelConfirmWindows(bool8 chooseNumber)
             offset = 3;
         }
         FillWindowPixelBuffer(cancelWindowId, PIXEL_FILL(0));
-        if (chooseHalf == TRUE){}
+        if (chooseNumber == TRUE){}
         else{
             // Branches are functionally identical. Second branch is never reached, Spin Trade wasnt fully implemented
             if (gPartyMenu.menuType != PARTY_MENU_TYPE_SPIN_TRADE)

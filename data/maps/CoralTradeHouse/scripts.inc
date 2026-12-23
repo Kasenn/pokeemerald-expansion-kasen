@@ -136,7 +136,7 @@ CoralgroveDartrixTrade::
 # 77 "data/maps/CoralTradeHouse/scripts.pory"
 	special ChoosePartyMon
 # 78 "data/maps/CoralTradeHouse/scripts.pory"
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, Coralgrove_TradeDecline
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, Coralgrove_TradeDecline
 # 79 "data/maps/CoralTradeHouse/scripts.pory"
 	copyvar VAR_0x8005, VAR_0x8004
 # 80 "data/maps/CoralTradeHouse/scripts.pory"
@@ -178,7 +178,7 @@ CoralgroveCombuskenTrade::
 # 100 "data/maps/CoralTradeHouse/scripts.pory"
 	special ChoosePartyMon
 # 101 "data/maps/CoralTradeHouse/scripts.pory"
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, Coralgrove_TradeDecline
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, Coralgrove_TradeDecline
 # 102 "data/maps/CoralTradeHouse/scripts.pory"
 	copyvar VAR_0x8005, VAR_0x8004
 # 103 "data/maps/CoralTradeHouse/scripts.pory"
@@ -220,7 +220,7 @@ CoralgrovePrinplupTrade::
 # 123 "data/maps/CoralTradeHouse/scripts.pory"
 	special ChoosePartyMon
 # 124 "data/maps/CoralTradeHouse/scripts.pory"
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, Coralgrove_TradeDecline
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, Coralgrove_TradeDecline
 # 125 "data/maps/CoralTradeHouse/scripts.pory"
 	copyvar VAR_0x8005, VAR_0x8004
 # 126 "data/maps/CoralTradeHouse/scripts.pory"

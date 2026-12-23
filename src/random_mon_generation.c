@@ -76,7 +76,7 @@ static s32 RandomElementFromFilteredArray(rng_value_t *rng, s32 *array, u32 leng
 static bool32 IsSpeciesBannedByRandomSpeciesOptions(enum Species species, const struct RandomSpeciesGeneratorOptions *options, const struct FilterFuncArgs *filterFuncArgs)
 {
     enum Species baseSpecies = GetBaseSpecies(species);
-    const struct SpeciesInfo *speciesInfo = &gSpeciesMiscInfo[species];
+    const struct SpeciesMiscInfo *speciesInfo = &gSpeciesMiscInfo[species];
 
     for (u32 i = 0; i < options->bannedSpeciesCount; i++)
     {

@@ -1681,11 +1681,8 @@ static void SaveChangesToPlayerParty(void)
 
 bool8 HandleBattleVariantEndParty(void)
 {
-    bool32 isNotSkyBattle = !FlagGet(B_FLAG_SKY_BATTLE);
-    bool32 isNotBXPYBattle = !FlagGet(B_FLAG_BXPY);
-
-    if (isNotSkyBattle && isNotBXPYBattle)
-        return;
+    if (B_FLAG_SKY_BATTLE == 0 || !FlagGet(B_FLAG_SKY_BATTLE))
+        return FALSE;
 
     SaveChangesToPlayerParty();
     LoadPlayerParty();

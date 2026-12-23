@@ -5,6 +5,8 @@ eventually fix song instruments
 
 fix contest brendan backpic
 
+fix kaolile boats at night
+
 add fly to somewhere near fishing village (maybe brother, maybe a house)
 eventual redesigns:
 add canopy effect to windy woods?

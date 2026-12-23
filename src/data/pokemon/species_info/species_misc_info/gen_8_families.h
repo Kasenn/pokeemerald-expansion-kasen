@@ -186,6 +186,7 @@ const struct SpeciesMiscInfo gSpeciesMiscInfoGen8[] =
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .isDynamaxBanned = TRUE,
     },
 
     [SPECIES_ZACIAN_CROWNED] =
@@ -193,6 +194,7 @@ const struct SpeciesMiscInfo gSpeciesMiscInfoGen8[] =
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .isDynamaxBanned = TRUE,
     },
 #endif //P_FAMILY_ZACIAN
 
@@ -202,6 +204,7 @@ const struct SpeciesMiscInfo gSpeciesMiscInfoGen8[] =
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .isDynamaxBanned = TRUE,
     },
 
     [SPECIES_ZAMAZENTA_CROWNED] =
@@ -209,6 +212,7 @@ const struct SpeciesMiscInfo gSpeciesMiscInfoGen8[] =
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .isDynamaxBanned = TRUE,
     },
 #endif //P_FAMILY_ZAMAZENTA
 
@@ -218,6 +222,7 @@ const struct SpeciesMiscInfo gSpeciesMiscInfoGen8[] =
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .isDynamaxBanned = TRUE,
     },
 
     [SPECIES_ETERNATUS_ETERNAMAX] =
@@ -225,6 +230,7 @@ const struct SpeciesMiscInfo gSpeciesMiscInfoGen8[] =
         .isRestrictedLegendary = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .isDynamaxBanned = TRUE,
     },
 #endif //P_FAMILY_ETERNATUS
 

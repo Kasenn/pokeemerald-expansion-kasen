@@ -1033,6 +1033,7 @@ static void CB2_InitJournal(void)
         FreeAllSpritePalettes();
         ResetPaletteFade();
         gMain.state++;
+        break;
     case 4:
         InitBgsAndWindows();
         gMain.state++;
@@ -2362,6 +2363,7 @@ static u8 SetJournalPalsAndBGs(void)
         FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 32, 32);
         FillBgTilemapBufferRect_Palette0(2, 0, 0, 0, 32, 32);
         FillBgTilemapBufferRect_Palette0(3, 0, 0, 0, 32, 32);
+        break;
     default:
         return 1;
     }

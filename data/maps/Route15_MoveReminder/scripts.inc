@@ -164,7 +164,7 @@ MoveReminder_ChooseMon::
 # 72 "data/maps/Route15_MoveReminder/scripts.pory"
 	special ChooseMonForMoveRelearner
 # 73 "data/maps/Route15_MoveReminder/scripts.pory"
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, ComeBackWithHeartScale
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, ComeBackWithHeartScale
 # 74 "data/maps/Route15_MoveReminder/scripts.pory"
 	special IsSelectedMonEgg
 # 75 "data/maps/Route15_MoveReminder/scripts.pory"

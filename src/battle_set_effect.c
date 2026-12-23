@@ -444,7 +444,10 @@ static void HandleSetEffectCurse(struct BattleCalcValues *cv, struct SetEffect *
     else if (!cv->onlyChecking)
     {
         gBattleMons[se->effectBattler].volatiles.cursed = TRUE;
-        SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 2);
+        if (cv->move == MOVE_FORESTS_CURSE)
+            SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 4);
+        else
+            SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 2);
         BattleScriptPushAndSet(se->script, BattleScript_Curse);
     }
 }
@@ -2954,7 +2957,7 @@ static void HandleSetEffectImprison(struct BattleCalcValues *cv, struct SetEffec
 
 static void HandleSetEffectRefresh(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    enum StringID cureString = STRINGID_EMPTYSTRING3;
+    enum StringID cureString = STRINGID_EMPTYSTRING;
 
     u32 status = gBattleMons[se->effectBattler].status1;
     u32 shouldHeal = status & STATUS1_CAN_MOVE;
@@ -3123,7 +3126,7 @@ static void HandleSetEffectLuckyChant(struct BattleCalcValues *cv, struct SetEff
     else if (!cv->onlyChecking)
     {
         gSideStatuses[side] |= SIDE_STATUS_LUCKY_CHANT;
-        PrepareStringBattleWithWait(STRINGID_SHIELDEDFROMCRITICALHITS, se->effectBattler);
+        PrepareStringBattleWithWait(STRINGID_LUCKYCHANTSHIELDED, se->effectBattler);
         gSideTimers[side].luckyChantTimer = 5;
         gBattlescriptCurrInstr = se->script;
     }
@@ -3285,6 +3288,10 @@ static void HandleSetEffectTrick(struct BattleCalcValues *cv, struct SetEffect *
     bool32 isKnockedOff = (GetBattlerPartyState(cv->battlerAtk)->isKnockedOff || GetBattlerPartyState(se->effectBattler)->isKnockedOff);
     bool32 cantSwapIfKnockedOff = !HasAnyBattleFlags(notRegularBattleType | battleTypeTrainer) && isKnockedOff;
 
+    if (FlagGet(FLAG_SYSTEM_NOREWARDBATTLES)){
+        SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);//wip, test in-game
+    }
+    
     if (opponentCantSwapItems || cantSwapIfKnockedOff)
     {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
@@ -3395,8 +3402,8 @@ static void HandleSetEffectSetRoom(struct BattleCalcValues *cv, struct SetEffect
         break;
     default:
         errorf("Invalid argument for roomType: %d", roomType);
-        roomString = STRINGID_EMPTYSTRING3;
-        roomEndString = STRINGID_EMPTYSTRING3;
+        roomString = STRINGID_EMPTYSTRING;
+        roomEndString = STRINGID_EMPTYSTRING;
         timer = NULL;
         roomStatus = 0;
         break;
@@ -3467,7 +3474,7 @@ static void HandleSetEffectAverageStats(struct BattleCalcValues *cv, struct SetE
             AverageBattlerStats(cv->battlerAtk, se->effectBattler, stats[i].enumerator);
     }
 
-    enum StringID effectString = STRINGID_EMPTYSTRING3;
+    enum StringID effectString = STRINGID_EMPTYSTRING;
 
     if (sf.def && sf.spdef)
         effectString = STRINGID_SHAREDITSGUARD;
@@ -3802,7 +3809,7 @@ static void HandleSetEffectOctolock(struct BattleCalcValues *cv, struct SetEffec
         gBattleMons[se->effectBattler].volatiles.octolockedBy = cv->battlerAtk;
         gBattleMons[se->effectBattler].volatiles.escapePrevention = TRUE;
         gBattleMons[se->effectBattler].volatiles.battlerPreventingEscape = cv->battlerAtk;
-        PrepareStringBattleWithWait(STRINGID_CANTESCAPEBECAUSEOFCURRENTMOVE, se->effectBattler);
+        PrepareStringBattleWithWait(STRINGID_TARGETCANTESCAPENOW, se->effectBattler);
         BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
     }
 }
@@ -3886,7 +3893,7 @@ static void HandleSetEffectCorrosiveGas(struct BattleCalcValues *cv, struct SetE
     if (item == ITEM_NONE || !CanBattlerGetOrLoseItem(se->effectBattler, cv->battlerAtk, item))
     {
         SetEffectFailAndCheckReturn;
-        PrepareStringBattleWithWait(STRINGID_NOEFFECTONTARGET, se->effectBattler);
+        PrepareStringBattleWithWait(STRINGID_ITDOESNTAFFECTEFF, se->effectBattler);
         BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
     }
     else if (cv->abilities[se->effectBattler] == ABILITY_STICKY_HOLD)
@@ -4574,7 +4581,7 @@ enum StringID GetStatus1String(u32 status1)
     if (status1 & STATUS1_SLEEP)        return STRINGID_PKMNFELLASLEEP;
     if (status1 & STATUS1_FROSTBITE)    return STRINGID_PKMNGOTFROSTBITE;
 
-    return STRINGID_EMPTYSTRING3;
+    return STRINGID_EMPTYSTRING;
 }
 
 static s32 GetMaxHpWithRounding(enum BattlerId battler)

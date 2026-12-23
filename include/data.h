@@ -174,8 +174,12 @@ struct Trainer
     u16 battleType:2;
     u16 mugshotColor:5;
     u16 partySize:3;
-    u16 padding:15;
+    // End of byte
     u16 gender:1;
+    u16 isGymTrainer:1;
+    u16 extendedBpCap:1;
+    u16 isRival:1;
+    u16 padding:12;
     enum TrainerPicID trainerPic;
     u8 trainerName[TRAINER_NAME_LENGTH + 1];
     u8 poolSize;
@@ -183,10 +187,6 @@ struct Trainer
     u8 poolPickIndex;
     u8 poolPruneIndex;
     u16 overrideTrainer;
-    bool8 isGymTrainer:1;
-    bool8 extendedBpCap:1;
-    bool8 isRival:1;
-    bool8 padding:5;
     u16 trainerPartnerPic:13;
     u16 trainerPartnerPicIsSpecies:1;
     u16 trainerPartnerPicLinearMovement:1;

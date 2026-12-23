@@ -365,7 +365,6 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_FORESTS_CURSE] =
     {
-        .battleScript = BattleScript_Effect_Forests_Curse,
         .battleTvScore = 2,
         .encourageEncore = TRUE,
     },

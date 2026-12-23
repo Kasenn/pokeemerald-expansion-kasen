@@ -104,8 +104,6 @@ static void ReloadMoveNames(enum BattlerId battler);
 static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId battlerDef);
 static u32 CheckTargetTypeEffectiveness(enum BattlerId battler);
 static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum BattlerId battler);
-static void OpenBattleStatusMenu(enum BattlerId battler);
-static void WaitForBattleStatusMenu(enum BattlerId battler);
 
 static const u16 *const sHealthBoxColor[] =
 {
@@ -576,25 +574,6 @@ static void HandleInputChooseAction(enum BattlerId battler)
         BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
         BtlController_Complete(battler);
     }
-}
-
-static void OpenBattleStatusMenu(enum BattlerId battler)
-{
-    if (!gPaletteFade.active)
-    {
-        gBattlerControllerFuncs[battler] = WaitForBattleStatusMenu;
-        CloseMainBattleScreen();
-        CB2_BattleInfoFromBattle();
-    }
-}
-
-static void WaitForBattleStatusMenu(enum BattlerId battler)
-{
-    if (gPaletteFade.active)
-        return;
-
-    if (gMain.callback2 == BattleMainCB2)
-        PlayerHandleChooseAction(battler);
 }
 
 void HandleInputChooseTarget(enum BattlerId battler)

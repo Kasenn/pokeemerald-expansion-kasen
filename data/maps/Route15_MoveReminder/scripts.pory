@@ -70,7 +70,7 @@ script ReminderGoodbye{
 script MoveReminder_ChooseMon{
     msgbox(TutorWhichMon)
 	special(ChooseMonForMoveRelearner)
-	goto_if_eq(VAR_0x8004, PARTY_NOTHING_CHOSEN, ComeBackWithHeartScale)
+	goto_if_eq(VAR_0x8004, PARTY_SLOT_CANCEL, ComeBackWithHeartScale)
 	special(IsSelectedMonEgg)
 	goto_if_eq(VAR_RESULT, TRUE, CantTeachEgg)
 	goto_if_eq(VAR_0x8005, 0, NoMoveToTeachMon)

@@ -1712,7 +1712,7 @@ static enum Stat GetTutorTeamShareEvs(u32 sentInBits, u32 statEv, u32 *numMons)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][k];
 
-        if (!IsValidForBattle(mon)
+        if (!IsMonValidForBattle(mon)
          || ((1u << k) & sentInBits)
          || GetMonHoldEffect(mon) == HOLD_EFFECT_EXP_SHARE)
             continue;
@@ -1956,11 +1956,9 @@ static void Cmd_getexp(void)
                                 gBattleStruct->battlerExpReward = gExperienceTables[growthRate][levelCap] - currentExp;
                         }
 
-                        i = STRINGID_EMPTYSTRING;
-
                         // buffer 'gained' or 'gained a boosted'
                         PREPARE_MON_NICK_WITH_PREFIX_BUFFER(gBattleTextBuff1, 0, *expMonId);
-                        PREPARE_STRING_BUFFER(gBattleTextBuff2, i);
+                        PREPARE_STRING_BUFFER(gBattleTextBuff2, STRINGID_EMPTYSTRING);
                         PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, gBattleStruct->battlerExpReward);
 
                         if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
@@ -5188,7 +5186,6 @@ void BS_SetCameraEffect(void)
     CMD_ARGS();
 
     u16 effect = sCameraChoices[Random() % ARRAY_COUNT(sCameraChoices)];
-    effect = CAMERA_STAT_DOWN;
     u16 ability = GetBattlerAbility(gBattlerTarget);
     u16 holdEffect = GetBattlerHoldEffect(gBattlerTarget);
 
@@ -8135,6 +8132,8 @@ void BS_JumpIfHoldEffect(void)
     {
         if (cmd->equal)
             gLastUsedItem = gBattleMons[battler].item; // For B_LAST_USED_ITEM
+        gBattlescriptCurrInstr = cmd->jumpInstr;
+    }
     else
     {
         if (!cmd->equal)

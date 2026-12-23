@@ -65,6 +65,7 @@ void HandleAction_Switch(void);
 void HandleAction_UseItem(void);
 bool32 TryRunFromBattle(enum BattlerId battler);
 void HandleAction_Run(void);
+void HandleAction_WallyBallThrow(void);
 void HandleAction_TryFinish(void);
 void HandleAction_NothingIsFainted(void);
 void HandleAction_ActionFinished(void);

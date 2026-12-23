@@ -24,7 +24,7 @@ Frosthearth_HyperTraining_Guru_7:
 # 26 "data/maps/FrosthearthCity_House1/scripts.pory"
 	special ChoosePartyMon
 # 27 "data/maps/FrosthearthCity_House1/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq Frosthearth_HyperTraining_Guru_11
 # 31 "data/maps/FrosthearthCity_House1/scripts.pory"
 	checkmonlevel 50

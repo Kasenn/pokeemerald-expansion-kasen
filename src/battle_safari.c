@@ -8,7 +8,7 @@
 
 static const u8 *const sSafariControllerMenuString[] = {
     [SAFARI_ACTIONS_RSE] = gText_SafariZoneMenu,
-    [SAFARI_ACTIONS_FRLG] = gText_SafariZoneMenuFrlg,
+    [SAFARI_ACTIONS_FRLG] = gText_SafariZoneMenu,
 };
 
 const u8 *GetSafariControllerMenu(void)
@@ -38,7 +38,7 @@ const u8 *GetSafariControllerActions(void)
 
 u32 GetInitialSafariCatchFactor(void)
 {
-    return gSpeciesInfo[GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)].catchRate * 100 / 1275;
+    return gSpeciesBaseInfo[GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES)].catchRate * 100 / 1275;
 }
 
 static const u8 sPkblToEscapeFactor[][3] = {
@@ -210,6 +210,22 @@ void HandleAction_ThrowRock(void)
 
     gBattlescriptCurrInstr = gBattlescriptsForSafariActions[4];
 
+    gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
+}
+
+void HandleAction_LayLow(void)
+{
+    gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+
+    gBattleStruct->safariEscapeFactor -= 1;
+    if (gBattleStruct->safariEscapeFactor < 1)
+        gBattleStruct->safariEscapeFactor = 1;
+
+    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_LAY_LOW;
+
+    gBattlescriptCurrInstr = gBattlescriptsForSafariActions[4];
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }
 

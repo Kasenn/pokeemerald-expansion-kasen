@@ -540,7 +540,7 @@ ReassemblyUnit_Assemble10Forme_10:
 # 429 "data/maps/Route119_WeatherInstitute_2F/scripts.pory"
 	special ChoosePartyMon
 # 430 "data/maps/Route119_WeatherInstitute_2F/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq ReassemblyUnit_Assemble10Forme_14
 ReassemblyUnit_Assemble10Forme_13:
 # 434 "data/maps/Route119_WeatherInstitute_2F/scripts.pory"
@@ -652,7 +652,7 @@ ReassemblyUnit_Assemble50Forme_23:
 # 487 "data/maps/Route119_WeatherInstitute_2F/scripts.pory"
 	special ChoosePartyMon
 # 488 "data/maps/Route119_WeatherInstitute_2F/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq ReassemblyUnit_Assemble50Forme_30
 ReassemblyUnit_Assemble50Forme_29:
 # 492 "data/maps/Route119_WeatherInstitute_2F/scripts.pory"
@@ -789,7 +789,7 @@ ReassemblyUnit_Separation_9:
 # 554 "data/maps/Route119_WeatherInstitute_2F/scripts.pory"
 	special ChoosePartyMon
 # 555 "data/maps/Route119_WeatherInstitute_2F/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq ReassemblyUnit_Separation_15
 ReassemblyUnit_Separation_14:
 # 559 "data/maps/Route119_WeatherInstitute_2F/scripts.pory"

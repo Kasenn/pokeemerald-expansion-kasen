@@ -357,7 +357,7 @@ FanClub_TradeSetup::
 # 211 "data/maps/Kaolisle_FishingAssociation/scripts.pory"
 	special ChoosePartyMon
 # 212 "data/maps/Kaolisle_FishingAssociation/scripts.pory"
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, FanClub_TradeDecline
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, FanClub_TradeDecline
 # 213 "data/maps/Kaolisle_FishingAssociation/scripts.pory"
 	copyvar VAR_0x8005, VAR_0x8004
 # 214 "data/maps/Kaolisle_FishingAssociation/scripts.pory"

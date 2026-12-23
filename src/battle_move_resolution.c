@@ -2555,9 +2555,6 @@ static bool32 ShouldSkipFRLGAccuracyCheck(void)
         return TRUE;
     }
 
-    if (HasAnyBattleFlags(BATTLE_TYPE_POKEDUDE))
-        return TRUE;
-
     return FALSE;
 }
 static bool32 CanRedirectToPartner(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
@@ -3675,16 +3672,6 @@ static bool32 ShouldPrintEffectivenessMessage(struct BattleCalcValues *cv)
         BattleScriptCall(BattleScript_PrintNoEffectMessage);
         return TRUE;
     }
-    else if (ShouldPrintEffectivenessMessageForFlag(battler1, battler2, MOVE_RESULT_EXTREMELY_EFFECTIVE))
-    {
-        if (gSpecialStatuses[battler1].resultMessagePrinted)
-            TryInitializeTrainerSlideLandsFirstSuperEffectiveHit(battler1, cv->battlerAtk);
-        if (battler2 != battler1 && gSpecialStatuses[battler2].resultMessagePrinted)
-            TryInitializeTrainerSlideLandsFirstSuperEffectiveHit(battler2, cv->battlerAtk);
-
-        BattleScriptCall(BattleScript_PrintExtremelyEffectiveMessage);
-        return TRUE;
-    }
     else if (ShouldPrintEffectivenessMessageForFlag(battler1, battler2, MOVE_RESULT_SUPER_EFFECTIVE))
     {
         if (gSpecialStatuses[battler1].resultMessagePrinted)
@@ -3698,11 +3685,6 @@ static bool32 ShouldPrintEffectivenessMessage(struct BattleCalcValues *cv)
     else if (ShouldPrintEffectivenessMessageForFlag(battler1, battler2, MOVE_RESULT_NOT_VERY_EFFECTIVE))
     {
         BattleScriptCall(BattleScript_PrintNotVeryEffectiveMessage);
-        return TRUE;
-    }
-    else if (ShouldPrintEffectivenessMessageForFlag(battler1, battler2, MOVE_RESULT_MOSTLY_INEFFECTIVE))
-    {
-        BattleScriptCall(BattleScript_PrintMostlyIneffectiveMessage);
         return TRUE;
     }
     return FALSE;
@@ -3742,6 +3724,11 @@ static bool32 ShouldPrintCritMessage(enum BattlerId battler)
         BattleScriptCall(BattleScript_CriticalHitMessageMultiTarget);
     else
         BattleScriptCall(BattleScript_CriticalHitMessage);
+
+    if (GetBattlerSide(gBattlerTarget) == B_SIDE_PLAYER)
+        IncrementGameStat(GAME_STAT_FOE_CRIT_PLAYER);
+    else
+        IncrementGameStat(GAME_STAT_PLAYER_CRIT_FOE);
 
     TryInitializeTrainerSlideEnemyLandsFirstCriticalHit(battler);
     TryInitializeTrainerSlidePlayerLandsFirstCriticalHit(battler);

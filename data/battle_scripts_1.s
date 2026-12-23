@@ -13,6 +13,7 @@
 #include "constants/hold_effects.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
+#include "constants/game_stat.h"
 #include "constants/trainers.h"
 #include "constants/species.h"
 #include "constants/config_changes.h"
@@ -409,7 +410,7 @@ BattleScript_AffectionBasedEndurance::
 	pause B_WAIT_TIME_MED
 	trainerslidein BS_OPPONENT1
 	waitstate
-	printstring STRINGID_TARGETTOUGHEDITOUT
+	printstring STRINGID_BROTHERSTOP
 	waitmessage B_WAIT_TIME_LONG
 	setteleportoutcome BS_ATTACKER
 	finishaction
@@ -502,8 +503,8 @@ BattleScript_FlingFailConsumeItem::
 	goto BattleScript_ButItFailed
 
 BattleScript_FlingBlockedByShieldDust::
-	printstring STRINGID_ITEMWASUSEDUP
-	waitmessage B_WAIT_TIME_LONG
+	@printstring STRINGID_ITEMWASUSEDUP //wip
+	@waitmessage B_WAIT_TIME_LONG
 	return
 
 BattleScript_RemoveItem::
@@ -946,12 +947,11 @@ BattleScript_StatUp::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
-BattleScript_EffectCamera::
+BattleScript_EffectCamera::@//wip
 	trybattlerstatchange BS_TARGET, STAT_CHANGE_NO_FLAGS@//wip
 	jumpifbyte CMP_LESS_THAN, cMULTISTRING_CHOOSER, B_MSG_STAT_WONT_CHANGE, BattleScript_StatDownDoAnimCamera
 	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_STAT_CHANGE_EMPTY, BattleScript_StatDownEnd
 	pause B_WAIT_TIME_SHORT
-	setmoveresultflags MOVE_RESULT_MISSED @ TODO: Is this even necessary?
 	goto BattleScript_StatDownPrintString
 BattleScript_StatDownDoAnimCamera::
 	bicword gHitMarker, HITMARKER_DISABLE_ANIMATION
@@ -995,7 +995,7 @@ BattleScript_PrintNoEffectMessage::
 	return
 
 BattleScript_PrintExtremelyEffectiveMessage::
-	printfromtable gExtremelyEffectiveStringIds
+	printfromtable gSuperEffectiveStringIds
 	waitmessage B_WAIT_TIME_LONG
 	return
 
@@ -1010,7 +1010,7 @@ BattleScript_PrintNotVeryEffectiveMessage::
 	return
 
 BattleScript_PrintMostlyIneffectiveMessage::
-	printfromtable gMostlyIneffectiveStringIds
+	printfromtable gNotVeryEffectiveStringIds
 	waitmessage B_WAIT_TIME_LONG
 	return
 
@@ -1080,8 +1080,6 @@ BattleScript_RecoilEnd:
 
 BattleScript_EffectConfuseCamera::
 	seteffectprimary BS_ATTACKER, BS_TARGET, MOVE_EFFECT_CONFUSION
-	resultmessage
-	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
 BattleScript_MoveEffectTransform::
@@ -1159,8 +1157,7 @@ BattleScript_MoveUsedMustRecharge::
 	goto BattleScript_MoveEnd
 
 BattleScript_EffectDisableCamera::
-	jumpifability BS_TARGET_SIDE, ABILITY_AROMA_VEIL, BattleScript_AromaVeilProtects
-	disablelastusedattack BattleScript_ButItFailed
+	@ jumpifability BS_TARGET_SIDE, ABILITY_AROMA_VEIL, BattleScript_AromaVeilProtects//wip
 	printstring STRINGID_PKMNMOVEWASDISABLED
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
@@ -1217,14 +1214,13 @@ BattleScript_Curse::
 	goto BattleScript_MoveEnd
 
 BattleScript_Effect_Forests_Curse::
-	jumpifnottype BS_ATTACKER, TYPE_GHOST, BattleScript_EffectThirdType
+	@ jumpifnottype BS_ATTACKER, TYPE_GHOST, BattleScript_EffectThirdType //wip
 	jumpiftype BS_ATTACKER, TYPE_GHOST, BattleScript_ForestsCurseEqualByte
 	attackcanceler
 	jumpiftype BS_ATTACKER, TYPE_GHOST, BattleScript_DoForestsCurse
 	goto BattleScript_ButItFailed
 BattleScript_ForestsCurseEqualByte::
 	jumpifbytenotequal gBattlerAttacker, gBattlerTarget, BattleScript_DoForestsCurse
-	getmovetarget
 BattleScript_DoForestsCurse::
 	attackcanceler
 	forestscursetarget BattleScript_ButItFailed
@@ -1427,8 +1423,7 @@ BattleScript_FocusPunchLostFocus::
 	goto BattleScript_MoveEnd
 
 BattleScript_EffectTauntCamera::
-	jumpifability BS_TARGET_SIDE, ABILITY_AROMA_VEIL, BattleScript_AromaVeilProtects
-	settaunt BattleScript_ButItFailed
+	@ jumpifability BS_TARGET_SIDE, ABILITY_AROMA_VEIL, BattleScript_AromaVeilProtects //wip
 	printstring STRINGID_PKMNFELLFORCAMERATAUNT
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
@@ -4047,8 +4042,8 @@ BattleScript_AbilityCuredStatus::
 
 BattleScript_AbilityCuredInfatuationAndTaunt::
 	call BattleScript_AbilityPopUp
-	printstring STRINGID_PKMNGOTOVERITSINFATUATION
-	waitmessage B_WAIT_TIME_LONG
+	@printstring STRINGID_PKMNGOTOVERITSINFATUATION //wip
+	@waitmessage B_WAIT_TIME_LONG
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_PKMNSHOOKOFFTHETAUNT
 	waitmessage B_WAIT_TIME_LONG

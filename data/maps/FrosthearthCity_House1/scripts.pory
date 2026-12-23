@@ -24,7 +24,7 @@ script Frosthearth_HyperTraining_Guru{
     }
     msgbox(ChooseMonForHyperTraining)
     special(ChoosePartyMon)
-    if(var(VAR_MON_SLOT) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_MON_SLOT) == PARTY_SLOT_CANCEL){
         msgbox(NotInterestedInHyperTraining, MSGBOX_AUTOCLOSE)
         end
     }

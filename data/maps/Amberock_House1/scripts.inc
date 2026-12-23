@@ -36,7 +36,7 @@ Amberock_House3_HPChecker_1:
 # 47 "data/maps/Amberock_House1/scripts.pory"
 	special ChoosePartyMon
 # 48 "data/maps/Amberock_House1/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq Amberock_House3_HPChecker_9
 # 52 "data/maps/Amberock_House1/scripts.pory"
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
@@ -99,7 +99,7 @@ Amberock_House2_ChanseyTrader_4:
 # 111 "data/maps/Amberock_House1/scripts.pory"
 	special ChoosePartyMon
 # 112 "data/maps/Amberock_House1/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq Amberock_House2_ChanseyTrader_8
 Amberock_House2_ChanseyTrader_7:
 # 115 "data/maps/Amberock_House1/scripts.pory"

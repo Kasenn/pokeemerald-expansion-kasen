@@ -1674,6 +1674,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuCosplay,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_PikachuCosplay,
+            gShinyOverworldPalette_PikachuCosplay
+        )
     },
 
     [SPECIES_PIKACHU_ROCK_STAR] =
@@ -1697,6 +1706,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuRockStar,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_PikachuRockStar,
+            gShinyOverworldPalette_PikachuRockStar
+        )
     },
 
     [SPECIES_PIKACHU_BELLE] =
@@ -1721,6 +1739,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuBelle,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_PikachuBelle,
+            gShinyOverworldPalette_PikachuBelle
+        )
     },
 
     [SPECIES_PIKACHU_POP_STAR] =
@@ -1745,6 +1772,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuPopStar,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_PikachuPopStar,
+            gShinyOverworldPalette_PikachuPopStar
+        )
     },
 
     [SPECIES_PIKACHU_PHD] =
@@ -1768,6 +1804,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuPhD,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_PikachuPhD,
+            gShinyOverworldPalette_PikachuPhD
+        )
     },
 
     [SPECIES_PIKACHU_LIBRE] =
@@ -1791,6 +1836,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuLibre,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_PikachuLibre,
+            gShinyOverworldPalette_PikachuLibre
+        )
     },
 #endif //P_COSPLAY_PIKACHU_FORMS
 
@@ -1817,6 +1871,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuOriginal,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_PikachuOriginal,
+            gShinyOverworldPalette_PikachuOriginal
+        )
     },
 
     [SPECIES_PIKACHU_HOENN] =
@@ -1840,6 +1903,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuHoenn,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_PikachuHoenn,
+            gShinyOverworldPalette_PikachuHoenn
+        )
     },
 
     [SPECIES_PIKACHU_SINNOH] =
@@ -1863,6 +1935,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuSinnoh,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_PikachuSinnoh,
+            gShinyOverworldPalette_PikachuSinnoh
+        )
     },
 
     [SPECIES_PIKACHU_UNOVA] =
@@ -1886,6 +1967,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuUnova,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_PikachuUnova,
+            gShinyOverworldPalette_PikachuUnova
+        )
     },
 
     [SPECIES_PIKACHU_KALOS] =
@@ -1909,6 +1999,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuKalos,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_PikachuKalos,
+            gShinyOverworldPalette_PikachuKalos
+        )
     },
 
     [SPECIES_PIKACHU_ALOLA] =
@@ -1932,6 +2031,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuAlola,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_PikachuAlola,
+            gShinyOverworldPalette_PikachuAlola
+        )
     },
 
     [SPECIES_PIKACHU_PARTNER] =
@@ -1956,6 +2064,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
         SHADOW(-3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Pikachu)
+        OVERWORLD(
+            sPicTable_PikachuPartner,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_PikachuPartner,
+            gShinyOverworldPalette_PikachuPartner
+        )
     },
 
     [SPECIES_PIKACHU_WORLD] =
@@ -5598,8 +5715,12 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .frontPic = gMonFrontPic_SlowpokeGalar,
         .frontPicSize = MON_COORDS_SIZE(56, 32),
         .frontPicYOffset = 19,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
-        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(1, 50),
+            ANIMCMD_FRAME(0, 20),
+        ),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
         .backPic = gMonBackPic_SlowpokeGalar,
         .backPicSize = MON_COORDS_SIZE(64, 40),
         .backPicYOffset = 13,
@@ -5632,8 +5753,11 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .frontPic = gMonFrontPic_SlowbroGalar,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 4,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
-        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_TWICE_SLOW,
         .backPic = gMonBackPic_SlowbroGalar,
         .backPicSize = MON_COORDS_SIZE(64, 48),
         .backPicYOffset = 9,
@@ -5666,8 +5790,11 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
         .frontPic = gMonFrontPic_SlowkingGalar,
         .frontPicSize = MON_COORDS_SIZE(48, 64),
         .frontPicYOffset = 0,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
-        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_SWING_CONCAVE,
         .backPic = gMonBackPic_SlowkingGalar,
         .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 3,
@@ -5897,7 +6024,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_FarfetchdGalar,
             gShinyOverworldPalette_FarfetchdGalar
         )
@@ -5930,7 +6057,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Sirfetchd,
             gShinyOverworldPalette_Sirfetchd
         )
@@ -7291,7 +7418,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_MarowakAlola,
             gShinyOverworldPalette_MarowakAlola
         )
@@ -7654,7 +7781,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_WeezingGalar,
             gShinyOverworldPalette_WeezingGalar
         )
@@ -8587,7 +8714,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen1[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_MrRime,
             gShinyOverworldPalette_MrRime
         )

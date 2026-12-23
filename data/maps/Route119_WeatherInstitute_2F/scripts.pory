@@ -427,7 +427,7 @@ script ReassemblyUnit_Assemble10Forme{
         }
         msgbox(ChooseZygardeForAssembly)
 	    special(ChoosePartyMon)
-        if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+        if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
             msgbox(AssemblyAborted)
             goto(ReassemblyUnit_MainScript)
         }
@@ -485,7 +485,7 @@ script ReassemblyUnit_Assemble50Forme{
         }
         msgbox(ChooseZygardeForAssembly)
 	    special(ChoosePartyMon)
-        if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+        if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
             msgbox(AssemblyAborted)
             goto(ReassemblyUnit_MainScript)
         }
@@ -552,7 +552,7 @@ script ReassemblyUnit_Separation{
     }
 	msgbox(ChooseZygardeForSeparation)
 	special(ChoosePartyMon)
-    if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
         msgbox(SeparationAborted)
         goto(ReassemblyUnit_MainScript)
     }

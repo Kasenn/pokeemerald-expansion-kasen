@@ -1998,14 +1998,6 @@ static void FormatTextByWidth(u8 *result, s32 maxWidth, u8 fontId, const u8 *str
     }
 }
 
-#define sMonIconStill data[3]
-static void SpriteCb_MonIcon(struct Sprite *sprite)
-{
-    if (!sprite->sMonIconStill)
-        UpdateMonIconFrame(sprite);
-}
-#undef sMonIconStill
-
 #define SHOP_MON_ICON_START_X  20
 #define SHOP_MON_ICON_START_Y  51
 #define SHOP_MON_ICON_PADDING  32
@@ -2065,12 +2057,12 @@ static void DrawPartyMonIcons(void)
         #ifndef POKEMON_EXPANSION
             gMoveMenuSpriteIdData[i] = CreateMonIcon(species, SpriteCb_MonIcon, icon_x, icon_y, 1, GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY), TRUE);
         #else
-            gMoveMenuSpriteIdData[i] = CreateMonIcon(species, SpriteCb_MonIcon, icon_x, icon_y, 1, GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY));
+            gMoveMenuSpriteIdData[i] = CreateMonIcon(species, SpriteCallbackDummy, icon_x, icon_y, 1, GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY));
         #endif
 
         //Set priority, stop movement and save original palette position
         gSprites[gMoveMenuSpriteIdData[i]].oam.priority = 0;
-        StartSpriteAnim(&gSprites[gMoveMenuSpriteIdData[i]], 4); //full stop
+        // StartSpriteAnim(&gSprites[gMoveMenuSpriteIdData[i]], 4); //full stop
         gMoveMenuSpriteIdPalette[i] = gSprites[gMoveMenuSpriteIdData[i]].oam.paletteNum; //save correct palette number to array
     }
 }

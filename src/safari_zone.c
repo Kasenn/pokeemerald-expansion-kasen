@@ -95,10 +95,10 @@ void SetSafariExitWarp(void)
 
 void RestAtSafari(void)
 {
-    gSafariZoneStepCounter = gSafariZoneStepCounter + 100;
-    if(gSafariZoneStepCounter >= 500)
+    sSafariZoneStepCounter = sSafariZoneStepCounter + 100;
+    if(sSafariZoneStepCounter >= 500)
     {
-        gSafariZoneStepCounter = 500;
+        sSafariZoneStepCounter = 500;
     }
 }
 
@@ -124,15 +124,15 @@ bool8 SafariZoneTakeStep(void)
 {
     if(FlagGet(FLAG_DESERT_STEPS))
     {
-        if(gSafariZoneStepCounter == 0)
+        if(sSafariZoneStepCounter == 0)
         {
-            gSafariZoneStepCounter = 500;
+            sSafariZoneStepCounter = 500;
         }
 
-        gSafariZoneStepCounter--;
-        if (gSafariZoneStepCounter == 425)
+        sSafariZoneStepCounter--;
+        if (sSafariZoneStepCounter == 425)
         {
-            gSafariZoneStepCounter = 500;
+            sSafariZoneStepCounter = 500;
             ScriptContext_SetupScript(ScorchedDesert_TriggerQuakes);
             return TRUE;
         }

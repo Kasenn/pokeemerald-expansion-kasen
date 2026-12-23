@@ -155,7 +155,7 @@ void ApplyNewEncryptionKeyToBagItems(u32 newKey)
     }
 }
 
-void InitializeBagPocket(enum Pocket pocket, enum BagCounts count, struct ItemSlot *slot)
+void InitializeBagPocket(enum Pocket pocket, u16 count, struct ItemSlot *slot)
 {
     gBagPockets[pocket].itemSlots = slot;
     gBagPockets[pocket].capacity = count;

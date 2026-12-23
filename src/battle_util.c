@@ -9077,7 +9077,7 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
             gBattleMons[battler].volatiles.autotomizeCount = 0;
         RecalcBattlerStats(battler, mon, method == FORM_CHANGE_BATTLE_GIGANTAMAX);
 
-        if (!gSpeciesInfo[targetSpecies].isMegaEvolution && currSpeciesAbility == gBattleMons[battler].ability)
+        if (!gSpeciesMiscInfo[targetSpecies].isMegaEvolution && currSpeciesAbility == gBattleMons[battler].ability)
         {
             gBattleMons[battler].ability = currentAbility;
         }
@@ -10304,8 +10304,8 @@ bool32 AreMultiPartiesHalfTeams(void)
 
     if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_LINK_OPPONENT
      || IsTowerLinkMulti()
-     || (gTrainers[difficulty][TRAINER_BATTLE_PARAM.opponentA].multiTeamSize == MULTI_TEAM_SIZE_HALF)
-     || (gTrainers[difficulty][TRAINER_BATTLE_PARAM.opponentB].multiTeamSize == MULTI_TEAM_SIZE_HALF))
+     || (gTrainers[TRAINER_BATTLE_PARAM.opponentA].multiTeamSize == MULTI_TEAM_SIZE_HALF)
+     || (gTrainers[TRAINER_BATTLE_PARAM.opponentB].multiTeamSize == MULTI_TEAM_SIZE_HALF))
     {
         gSpecialVar_Result = TRUE;
         return TRUE;
@@ -10740,6 +10740,15 @@ enum TwoTurnMoveActivation GetTwoTurnMoveActivation(struct BattleCalcValues *cv,
 
     if (cv->moveEffect == EFFECT_SKY_DROP)
         return ACTIVATION_NEXT_TURN;
+
+    if (attackerWeather & B_WEATHER_STRONG_WINDS
+    && (cv->move == MOVE_SKY_ATTACK
+     || cv->move == MOVE_RAZOR_WIND
+     || cv->move == MOVE_BOUNCE
+     || cv->move == MOVE_FLY))
+    {
+        return ACTIVATION_STRONG_WIND;
+    }
 
     if (attackerWeather != B_WEATHER_NONE)
     {

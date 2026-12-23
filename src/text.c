@@ -1917,6 +1917,7 @@ s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing)
             case EXT_CTRL_CODE_PLAY_BGM:
             case EXT_CTRL_CODE_PLAY_SE:
                 ++str;
+                [[fallthrough]];
             case EXT_CTRL_CODE_PAL_CHANGE:
                 [[fallthrough]];
             case EXT_CTRL_CODE_BACKGROUND:

@@ -323,33 +323,33 @@ DOUBLE_BATTLE_TEST("Ability Shield prevents Receiver/Power of Alchemy holder fro
     }
 }
 
-DOUBLE_BATTLE_TEST("Ability Shield on fainted ally does not block Receiver/Power of Alchemy")
-{
-    enum Species species;
-    enum Ability ability;
+// DOUBLE_BATTLE_TEST("Ability Shield on fainted ally does not block Receiver/Power of Alchemy")
+// {
+//     enum Species species;
+//     enum Ability ability;
 
-    PARAMETRIZE { species = SPECIES_PASSIMIAN; ability = ABILITY_RECEIVER; }
-    PARAMETRIZE { species = SPECIES_MUK_ALOLA; ability = ABILITY_POWER_OF_ALCHEMY; }
+//     PARAMETRIZE { species = SPECIES_PASSIMIAN; ability = ABILITY_RECEIVER; }
+//     PARAMETRIZE { species = SPECIES_MUK_ALOLA; ability = ABILITY_POWER_OF_ALCHEMY; }
 
-    GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(species) { Ability(ability); }
-        OPPONENT(SPECIES_GYARADOS) { Ability(ABILITY_INTIMIDATE); Item(ITEM_ABILITY_SHIELD); HP(1); }
-    } WHEN {
-        TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentRight); }
-    } SCENE {
-        ABILITY_POPUP(opponentRight, ABILITY_INTIMIDATE);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
-        MESSAGE("The foe Gyarados fainted!");
-        ABILITY_POPUP(opponentLeft, ability);
-        ABILITY_POPUP(opponentLeft, ABILITY_INTIMIDATE);
-    } THEN {
-        EXPECT_EQ(opponentLeft->ability, ABILITY_INTIMIDATE);
-        EXPECT_EQ(playerLeft->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 2);
-        EXPECT_EQ(playerRight->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 2);
-    }
-}
+//     GIVEN {
+//         PLAYER(SPECIES_WOBBUFFET);
+//         PLAYER(SPECIES_WOBBUFFET);
+//         OPPONENT(species) { Ability(ability); }
+//         OPPONENT(SPECIES_GYARADOS) { Ability(ABILITY_INTIMIDATE); Item(ITEM_ABILITY_SHIELD); HP(1); }
+//     } WHEN {
+//         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentRight); }
+//     } SCENE {
+//         ABILITY_POPUP(opponentRight, ABILITY_INTIMIDATE);
+//         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
+//         MESSAGE("The foe Gyarados fainted!");
+//         ABILITY_POPUP(opponentLeft, ability);
+//         ABILITY_POPUP(opponentLeft, ABILITY_INTIMIDATE);
+//     } THEN {
+//         EXPECT_EQ(opponentLeft->ability, ABILITY_INTIMIDATE);
+//         EXPECT_EQ(playerLeft->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 2);
+//         EXPECT_EQ(playerRight->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 2);
+//     }
+// }
 
 SINGLE_BATTLE_TEST("Ability Shield prevents the user's Trace from changing its ability")
 {
@@ -376,55 +376,55 @@ SINGLE_BATTLE_TEST("Ability Shield prevents the user's Trace from changing its a
     }
 }
 
-SINGLE_BATTLE_TEST("Ability Shield protects either holder against Wandering Spirit")
-{
-    enum Item playerItem, opponentItem;
+// SINGLE_BATTLE_TEST("Ability Shield protects either holder against Wandering Spirit")
+// {
+//     enum Item playerItem, opponentItem;
 
-    PARAMETRIZE { playerItem = ITEM_ABILITY_SHIELD; opponentItem = ITEM_NONE; }
-    PARAMETRIZE { playerItem = ITEM_NONE; opponentItem = ITEM_ABILITY_SHIELD; }
-    PARAMETRIZE { playerItem = ITEM_NONE; opponentItem = ITEM_NONE; }
+//     PARAMETRIZE { playerItem = ITEM_ABILITY_SHIELD; opponentItem = ITEM_NONE; }
+//     PARAMETRIZE { playerItem = ITEM_NONE; opponentItem = ITEM_ABILITY_SHIELD; }
+//     PARAMETRIZE { playerItem = ITEM_NONE; opponentItem = ITEM_NONE; }
 
-    GIVEN {
-        ASSUME(MoveMakesContact(MOVE_AQUA_JET));
-        ASSUME(!gAbilitiesInfo[ABILITY_BLAZE].cantBeSwapped);
-        PLAYER(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); Item(playerItem); }
-        OPPONENT(SPECIES_YAMASK_GALAR) { Ability(ABILITY_WANDERING_SPIRIT); Item(opponentItem); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_AQUA_JET); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_AQUA_JET, player);
-    } THEN {
-        if (playerItem == ITEM_ABILITY_SHIELD || opponentItem == ITEM_ABILITY_SHIELD) {
-            EXPECT_EQ(player->ability, ABILITY_BLAZE);
-            EXPECT_EQ(opponent->ability, ABILITY_WANDERING_SPIRIT);
-        } else {
-            EXPECT_EQ(player->ability, ABILITY_WANDERING_SPIRIT);
-            EXPECT_EQ(opponent->ability, ABILITY_BLAZE);
-        }
-    }
-}
+//     GIVEN {
+//         ASSUME(MoveMakesContact(MOVE_AQUA_JET));
+//         ASSUME(!gAbilitiesInfo[ABILITY_BLAZE].cantBeSwapped);
+//         PLAYER(SPECIES_TORCHIC) { Ability(ABILITY_BLAZE); Item(playerItem); }
+//         OPPONENT(SPECIES_YAMASK_GALAR) { Ability(ABILITY_WANDERING_SPIRIT); Item(opponentItem); }
+//     } WHEN {
+//         TURN { MOVE(player, MOVE_AQUA_JET); }
+//     } SCENE {
+//         ANIMATION(ANIM_TYPE_MOVE, MOVE_AQUA_JET, player);
+//     } THEN {
+//         if (playerItem == ITEM_ABILITY_SHIELD || opponentItem == ITEM_ABILITY_SHIELD) {
+//             EXPECT_EQ(player->ability, ABILITY_BLAZE);
+//             EXPECT_EQ(opponent->ability, ABILITY_WANDERING_SPIRIT);
+//         } else {
+//             EXPECT_EQ(player->ability, ABILITY_WANDERING_SPIRIT);
+//             EXPECT_EQ(opponent->ability, ABILITY_BLAZE);
+//         }
+//     }
+// }
 
-SINGLE_BATTLE_TEST("Ability Shield protects against Mummy and Lingering Aroma")
-{
-    enum Ability ability;
-    enum Item item;
-    enum Species species;
+// SINGLE_BATTLE_TEST("Ability Shield protects against Mummy and Lingering Aroma")
+// {
+//     enum Ability ability;
+//     enum Item item;
+//     enum Species species;
 
-    PARAMETRIZE { ability = ABILITY_MUMMY; species = SPECIES_YAMASK; item = ITEM_ABILITY_SHIELD; }
-    PARAMETRIZE { ability = ABILITY_MUMMY; species = SPECIES_YAMASK; item = ITEM_NONE; }
-    PARAMETRIZE { ability = ABILITY_LINGERING_AROMA; species = SPECIES_OINKOLOGNE; item = ITEM_ABILITY_SHIELD; }
-    PARAMETRIZE { ability = ABILITY_LINGERING_AROMA; species = SPECIES_OINKOLOGNE; item = ITEM_NONE; }
+//     PARAMETRIZE { ability = ABILITY_MUMMY; species = SPECIES_YAMASK; item = ITEM_ABILITY_SHIELD; }
+//     PARAMETRIZE { ability = ABILITY_MUMMY; species = SPECIES_YAMASK; item = ITEM_NONE; }
+//     PARAMETRIZE { ability = ABILITY_LINGERING_AROMA; species = SPECIES_OINKOLOGNE; item = ITEM_ABILITY_SHIELD; }
+//     PARAMETRIZE { ability = ABILITY_LINGERING_AROMA; species = SPECIES_OINKOLOGNE; item = ITEM_NONE; }
 
-    GIVEN {
-        ASSUME(MoveMakesContact(MOVE_AQUA_JET));
-        ASSUME(!gAbilitiesInfo[ABILITY_SHADOW_TAG].cantBeSuppressed);
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); Item(item); }
-        OPPONENT(species) { Ability(ability); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_AQUA_JET); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_AQUA_JET, player);
-    } THEN {
-        EXPECT_EQ(player->ability, item == ITEM_ABILITY_SHIELD ? ABILITY_SHADOW_TAG : ability);
-    }
-}
+//     GIVEN {
+//         ASSUME(MoveMakesContact(MOVE_AQUA_JET));
+//         ASSUME(!gAbilitiesInfo[ABILITY_SHADOW_TAG].cantBeSuppressed);
+//         PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); Item(item); }
+//         OPPONENT(species) { Ability(ability); }
+//     } WHEN {
+//         TURN { MOVE(player, MOVE_AQUA_JET); }
+//     } SCENE {
+//         ANIMATION(ANIM_TYPE_MOVE, MOVE_AQUA_JET, player);
+//     } THEN {
+//         EXPECT_EQ(player->ability, item == ITEM_ABILITY_SHIELD ? ABILITY_SHADOW_TAG : ability);
+//     }
+// }

@@ -51,7 +51,7 @@ SINGLE_BATTLE_TEST("Poison Touch doesn't prevent move's non-volatile status addi
         ASSUME(GetMovePower(MOVE_NUZZLE) > 0);
         ASSUME(MoveMakesContact(MOVE_NUZZLE));
         ASSUME(MoveHasAdditionalEffectWithChance(MOVE_NUZZLE, MOVE_EFFECT_PARALYSIS, 100) == TRUE);
-        ASSUME(GetItemHoldEffect(ITEM_LUM_BERRY) == HOLD_EFFECT_CURE_STATUS);
+        ASSUME(GetItemHoldEffect(ITEM_LUM_BERRY) == HOLD_EFFECT_LUM_BERRY);
         PLAYER(SPECIES_GRIMER) { Ability(ABILITY_POISON_TOUCH); }
         OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_LUM_BERRY); }
     } WHEN {

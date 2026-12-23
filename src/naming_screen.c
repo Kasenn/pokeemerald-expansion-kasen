@@ -2324,7 +2324,6 @@ static const struct NamingScreenTemplate sBrotherNamingScreenTemplate =
     .iconFunction = 5,
     .addGenderIcon = FALSE,
     .initialPage = KBPAGE_LETTERS_UPPER,
-    .unused = 35,
     .title = gText_BrotherName,
 };
 

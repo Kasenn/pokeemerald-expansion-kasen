@@ -97,7 +97,7 @@ Sandstone_BigHouse1_1F_Youngster::
 # 91 "data/maps/Sandstone_LargeHouse1_1F/scripts.pory"
 	special ChoosePartyMon
 # 92 "data/maps/Sandstone_LargeHouse1_1F/scripts.pory"
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, SmeargleTradeDecline
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, SmeargleTradeDecline
 # 93 "data/maps/Sandstone_LargeHouse1_1F/scripts.pory"
 	copyvar VAR_0x8005, VAR_0x8004
 # 94 "data/maps/Sandstone_LargeHouse1_1F/scripts.pory"

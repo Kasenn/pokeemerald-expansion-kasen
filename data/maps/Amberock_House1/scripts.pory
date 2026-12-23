@@ -45,7 +45,7 @@ script Amberock_House3_HPChecker{
     msgbox(WhichPokemonToAscertain)
     closemessage
     special(ChoosePartyMon)
-    if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
         msgbox(DontCheckHP, MSGBOX_NPC)
         end
     }
@@ -109,7 +109,7 @@ script Amberock_House2_ChanseyTrader{
         goto(DeclineChanseyTrade)
     }
     special(ChoosePartyMon)
-    if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
         goto(DeclineChanseyTrade)
     }
 	copyvar(VAR_0x8005, VAR_0x8004)

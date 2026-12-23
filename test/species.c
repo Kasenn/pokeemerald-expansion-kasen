@@ -174,7 +174,7 @@ TEST("Species' overworld sprites have correct number of frames for animTable")
     }
 
     {
-        struct ObjectEventGraphicsInfo const * const overworldData = &gSpeciesInfo[species].overworldData;
+        struct ObjectEventGraphicsInfo const * const overworldData = &gSpeciesGraphicsInfo[species].overworldData;
         union AnimCmd const * const * const speciesAnimTable = overworldData->anims;
 
         if (speciesAnimTable == NULL)
@@ -204,7 +204,7 @@ TEST("Species' overworld sprites have correct number of frames for animTable")
 
     #if P_GENDER_DIFFERENCES
     {
-        struct ObjectEventGraphicsInfo const * const overworldData = &gSpeciesInfo[species].overworldDataFemale;
+        struct ObjectEventGraphicsInfo const * const overworldData = &gSpeciesGraphicsInfo[species].overworldDataFemale;
         union AnimCmd const * const * const speciesAnimTable = overworldData->anims;
 
         if (speciesAnimTable == NULL)

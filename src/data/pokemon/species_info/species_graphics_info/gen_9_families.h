@@ -62,7 +62,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_S,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Floragato,
             gShinyOverworldPalette_Floragato
         )
@@ -226,7 +226,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_S,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Quaxly,
             gShinyOverworldPalette_Quaxly
         )
@@ -388,7 +388,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_OinkologneF,
             gShinyOverworldPalette_OinkologneF
         )
@@ -422,7 +422,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_S,
             TRACKS_BUG,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Tarountula,
             gShinyOverworldPalette_Tarountula
         )
@@ -1044,7 +1044,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_S,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Nacli,
             gShinyOverworldPalette_Nacli
         )
@@ -1547,7 +1547,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_NONE,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Brambleghast,
             gShinyOverworldPalette_Brambleghast
         )
@@ -2901,7 +2901,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_BruteBonnet,
             gShinyOverworldPalette_BruteBonnet
         )
@@ -3368,8 +3368,8 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SHADOW_SIZE_S,
             TRACKS_NONE,
             sAnimTable_Following,
-            gOverworldPalette_GimmighoulChest,
-            gShinyOverworldPalette_GimmighoulChest
+            gOverworldPalette_Gimmighoul,
+            gShinyOverworldPalette_Gimmighoul
         )
     },
 
@@ -3394,6 +3394,15 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
         SHADOW(-1, -4, SHADOW_SIZE_S)
         FOOTPRINT(GimmighoulRoaming)
+        OVERWORLD(
+            sPicTable_GimmighoulRoaming,
+            SIZE_32x32,
+            SHADOW_SIZE_S,
+            TRACKS_NONE,
+            sAnimTable_Following,
+            gOverworldPalette_Gimmighoul,
+            gShinyOverworldPalette_Gimmighoul
+        )
     },
 
     [SPECIES_GHOLDENGO] =
@@ -3422,7 +3431,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_NONE,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Gholdengo,
             gShinyOverworldPalette_Gholdengo
         )
@@ -3800,7 +3809,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_S,
             TRACKS_NONE,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Poltchageist,
             gShinyOverworldPalette_Poltchageist
         )
@@ -3833,7 +3842,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_S,
             TRACKS_NONE,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Poltchageist,
             gShinyOverworldPalette_Poltchageist
         )
@@ -3866,7 +3875,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_NONE,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Sinistcha,
             gShinyOverworldPalette_Sinistcha
         )
@@ -3899,7 +3908,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_NONE,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Sinistcha,
             gShinyOverworldPalette_Sinistcha
         )
@@ -3933,7 +3942,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Okidogi,
             gShinyOverworldPalette_Okidogi
         )
@@ -3967,7 +3976,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
-            sAnimTable_Following,
+            sAnimTable_Following_Asym,
             gOverworldPalette_Munkidori,
             gShinyOverworldPalette_Munkidori
         )
@@ -4039,7 +4048,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             SIZE_32x32,                                                                                    \
             SHADOW_SIZE_M,                                                                                 \
             TRACKS_FOOT,                                                                                   \
-            sAnimTable_Following,                                                                          \
+            sAnimTable_Following_Asym,                                                                     \
             gOverworldPalette_Ogerpon##Form2,                                                              \
             gShinyOverworldPalette_Ogerpon##Form2                                                          \
         )                                                                                                  \
@@ -4248,6 +4257,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(-4, 8, SHADOW_SIZE_L)
         FOOTPRINT(TerapagosTerastal)
+    #if OW_BATTLE_ONLY_FORMS
         OVERWORLD(
             sPicTable_TerapagosTerastal,
             SIZE_32x32,
@@ -4257,6 +4267,7 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
             gOverworldPalette_TerapagosTerastal,
             gShinyOverworldPalette_TerapagosTerastal
         )
+    #endif
     },
 
     [SPECIES_TERAPAGOS_STELLAR] =
@@ -4280,6 +4291,17 @@ const struct SpeciesGraphicsInfo gSpeciesGraphicsInfoGen9[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 12, SHADOW_SIZE_L)
         FOOTPRINT(TerapagosStellar)
+    #if OW_BATTLE_ONLY_FORMS
+        OVERWORLD(
+            sPicTable_TerapagosStellar,
+            SIZE_64x64,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_TerapagosStellar,
+            gShinyOverworldPalette_TerapagosStellar
+        )
+    #endif //OW_BATTLE_ONLY_FORMS
     },
 #endif //P_FAMILY_TERAPAGOS
 

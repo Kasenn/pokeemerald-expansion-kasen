@@ -126,7 +126,6 @@ BattleScript_ItemHealAndCureStatus_HasStatus::
 	updatestatusicon BS_SCRIPTING
 	printfromtable gCureStatusStringIds
 	waitmessage B_WAIT_TIME_LONG
-	clearmoveresultflags MOVE_RESULT_NO_EFFECT
 	healthbarupdate BS_SCRIPTING
 	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
 	printstring STRINGID_ITEMRESTOREDSPECIESHEALTH
@@ -134,7 +133,6 @@ BattleScript_ItemHealAndCureStatus_HasStatus::
 	end
 
 BattleScript_ItemHealAndCureStatus_NoStatus::
-	clearmoveresultflags MOVE_RESULT_NO_EFFECT
 	healthbarupdate BS_SCRIPTING
 	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
 	printstring STRINGID_ITEMRESTOREDSPECIESHEALTH
