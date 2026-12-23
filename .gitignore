@@ -16,6 +16,7 @@
 *.smol
 *.fastSmol
 *.smolTM
+*.rlfast
 *.rl
 *.latfont
 *.hwjpnfont
@@ -59,6 +60,9 @@ newmagma.bin
 include/constants/heal_locations.h
 include/constants/script_commands.h
 tools/trainerproc/trainerproc
+src/data/mining_minigame/enums.h
+src/data/mining_minigame/objects.h
+src/data/mining_minigame/tile_data.h
 tools/compresSmol/compresSmol
 tools/compresSmol/compresSmolTilemap
 tools/aif2pcm/aif2pcm
@@ -80,3 +84,4 @@ Stitch_From_BasaluffTown.png
 *.smolTM
 __pycache__
 .map_version
+memory

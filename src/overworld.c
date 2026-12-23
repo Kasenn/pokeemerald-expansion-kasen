@@ -400,10 +400,19 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
 // code
 void DoWhiteOut(void)
 {
-    RunScriptImmediately(EventScript_WhiteOut);
+    if (IS_FRLG)
+        RunScriptImmediately(EventScript_ResetEliteFourEnd);
+    else
+        RunScriptImmediately(EventScript_WhiteOut);
     HealPlayerParty();
     Overworld_ResetStateAfterWhiteOut();
     SetWarpDestinationToLastHealLocation();
+    if (GetSafariZoneFlag())
+    {
+        VarSet(VAR_SAFARI_WARP_STATE, SAFARI_WARP_WHITEOUT);
+        if (ShouldRetireFromSafariOnWhiteout())
+            SetSafariExitWarp();
+    }
     WarpIntoMap();
 }
 
@@ -413,8 +422,6 @@ void Overworld_ResetStateAfterFly(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     FlagClear(FLAG_INCREASED_SHINY_ODDS);
@@ -432,6 +439,7 @@ void Overworld_ResetStateAfterFly(void)
     FlagClear(FLAG_WILDS_CAN_FLEE);
     FlagClear(FLAG_IN_HIDDEN_FOREST);
     VarSet(VAR_HIDDEN_FOREST_STEPS, 0);
+    ResetSafariZoneFlag();
 }
 
 void Overworld_ResetStateAfterTeleport(void)
@@ -440,8 +448,6 @@ void Overworld_ResetStateAfterTeleport(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_TIME_STOP);
     FlagClear(FLAG_PERMA_DAY);
@@ -457,6 +463,7 @@ void Overworld_ResetStateAfterTeleport(void)
     VarSet(VAR_POKECENTER_TRAINING, 0);
     VarSet(VAR_SHINY_MULTIPLIER, 0);
     FlagClear(FLAG_WILDS_CAN_FLEE);
+    ResetSafariZoneFlag();
     RunScriptImmediately(EventScript_ResetMrBriney);
     FlagClear(FLAG_IN_HIDDEN_FOREST);
     VarSet(VAR_HIDDEN_FOREST_STEPS, 0);
@@ -468,8 +475,6 @@ void Overworld_ResetStateAfterDigEscRope(void)
     ResetInitialPlayerAvatarState();
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_TIME_STOP);
     FlagClear(FLAG_PERMA_DAY);
@@ -487,6 +492,7 @@ void Overworld_ResetStateAfterDigEscRope(void)
     FlagClear(FLAG_WILDS_CAN_FLEE);
     FlagClear(FLAG_IN_HIDDEN_FOREST);
     VarSet(VAR_HIDDEN_FOREST_STEPS, 0);
+    ResetSafariZoneFlag();
 }
 
 #if B_RESET_FLAGS_VARS_AFTER_WHITEOUT == TRUE
@@ -533,8 +539,7 @@ static void Overworld_ResetStateAfterWhiteOut(void)
     FlagClear(FLAG_ESCORTING_PRYCE);
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
+    VarSet(VAR_SAFARI_WARP_STATE, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_TIME_STOP);
     FlagClear(FLAG_PERMA_DAY);
@@ -556,8 +561,6 @@ static void Overworld_ResetStateAfterWhiteOut(void)
 
 static void UpdateMiscOverworldStates(void)
 {
-    FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
     ChooseAmbientCrySpecies();
     ResetCyclingRoadChallengeData();
     UpdateLocationHistoryForRoamer();
@@ -715,7 +718,7 @@ void SetWarpData(struct WarpData *warp, s8 mapGroup, s8 mapNum, s8 warpId, s8 x,
     warp->y = y;
 }
 
-static bool32 IsDummyWarp(struct WarpData *warp)
+bool32 IsDummyWarp(struct WarpData *warp)
 {
     if (warp->mapGroup != (s8)MAP_GROUP(MAP_UNDEFINED))
         return FALSE;
@@ -788,6 +791,11 @@ void WarpIntoMap(void)
 void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 {
     SetWarpData(&sWarpDestination, mapGroup, mapNum, warpId, x, y);
+}
+
+void SetWarpDestinationFromWarpData(struct WarpData warp)
+{
+    sWarpDestination = warp;
 }
 
 void SetWarpDestinationToMapWarp(s8 mapGroup, s8 mapNum, s8 warpId)
@@ -1818,11 +1826,6 @@ void CleanupOverworldWindowsAndTilemaps(void)
     TRY_FREE_AND_SET_NULL(gOverworldTilemapBuffer_Bg1);
 }
 
-static void ResetSafariZoneFlag_(void)
-{
-    ResetSafariZoneFlag();
-}
-
 bool32 IsOverworldLinkActive(void)
 {
     if (gMain.callback1 == CB1_OverworldLink)
@@ -2197,7 +2200,7 @@ void CB2_NewGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
-    ResetSafariZoneFlag_();
+    ResetSafariZoneFlag();
     NewGameInitData();
     ResetInitialPlayerAvatarState();
     PlayTimeCounter_Start();
@@ -2228,15 +2231,19 @@ void CB2_WhiteOut(void)
     {
         FieldClearVBlankHBlankCallbacks();
         StopMapMusic();
-        ResetSafariZoneFlag_();
         DoWhiteOut();
         ResetInitialPlayerAvatarState();
         ScriptContext_Init();
         UnlockPlayerFieldControls();
         if (IsWhiteoutCutscene())
+        {
             gFieldCallback = FieldCB_RushInjuredPokemonToCenter;
+        }
         else
+        {
+            ResetSafariZoneFlag(); // needs to happen after cutscene if there is a cutscene
             gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+        }
         state = 0;
         SetFollowerNPCData(FNPC_DATA_SURF_BLOB, FNPC_SURF_BLOB_NONE);
         DoMapLoadLoop(&state);
@@ -2385,7 +2392,6 @@ void CB2_ContinueSavedGame(void)
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
-    ResetSafariZoneFlag_();
     FlagClear(FLAG_FREE_MART);
     if (FlagGet(FLAG_ENCHANTED_FOREST_NIGHT))
         gEnchantedForestNight = TRUE;

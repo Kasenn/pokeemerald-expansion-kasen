@@ -143,6 +143,7 @@ s32 FirstBattleTrainerIdToRematchTableId(const struct RematchTrainer *table, u16
 u16 GetRematchTrainerIdFromTable(const struct RematchTrainer *table, u16 firstBattleTrainerId);
 u8 GetRivalBattleFlags(void);
 bool8 HandleBattleVariantEndParty(void);
+void BattleSetup_StartBXPYBattle(u32 battleType);
 
 void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer);
 void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);

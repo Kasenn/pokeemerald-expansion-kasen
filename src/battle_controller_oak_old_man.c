@@ -213,10 +213,10 @@ static void HandleInputChooseAction(enum BattlerId battler)
     }
     else if (JOY_NEW(B_BUTTON))
     {
-        if ((gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
+        if (HasAnyBattleFlags(BATTLE_TYPE_DOUBLE)
          && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT
          && !(gAbsentBattlerFlags & (1 << GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))
-         && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+         && !HasAnyBattleFlags(BATTLE_TYPE_MULTI))
         {
             if (gBattleResources->bufferA[battler][1] == B_ACTION_USE_ITEM)
             {
@@ -245,7 +245,7 @@ static void SimulateInputChooseAction(enum BattlerId battler)
     case 0:
         gBattleStruct->simulatedInputState2 = 64;
         ++gBattleStruct->simulatedInputState0;
-        // fall through
+        [[fallthrough]];
     case 1:
         if (--gBattleStruct->simulatedInputState2 == 0)
         {
@@ -313,7 +313,7 @@ static void WaitForMonSelection(enum BattlerId battler)
         if (gPartyMenuUseExitCallback == TRUE)
             BtlController_EmitChosenMonReturnValue(battler, 1, gSelectedMonPartyId, gBattlePartyCurrentOrder);
         else
-            BtlController_EmitChosenMonReturnValue(battler, 1, 6, NULL);
+            BtlController_EmitChosenMonReturnValue(battler, 1, PARTY_SLOT_NONE, NULL);
         OakOldManBufferExecCompleted(battler);
     }
 }
@@ -350,7 +350,7 @@ static void Intro_TryShinyAnimShowHealthbox(enum BattlerId battler)
         TryShinyAnimation(GetPartnerBattler(battler), &party[gBattlerPartyIndexes[GetPartnerBattler(battler)]]);
     if (!gBattleSpritesDataPtr->healthBoxesData[battler].ballAnimActive && !gBattleSpritesDataPtr->healthBoxesData[GetPartnerBattler(battler)].ballAnimActive)
     {
-        if (IsDoubleBattle() && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        if (IsDoubleBattle() && !HasAnyBattleFlags(BATTLE_TYPE_MULTI))
         {
             DestroySprite(&gSprites[gBattleControllerData[GetPartnerBattler(battler)]]);
             UpdateHealthboxAttribute(gHealthboxSpriteIds[GetPartnerBattler(battler)],
@@ -575,7 +575,7 @@ static void PrintOakTextWithMainBgDarkened(enum BattlerId battler, const u8 *tex
 void OakOldManBufferExecCompleted(enum BattlerId battler)
 {
     gBattlerControllerFuncs[battler] = OakOldManBufferRunCommand;
-    if (gBattleTypeFlags & BATTLE_TYPE_LINK)
+    if (HasAnyBattleFlags(BATTLE_TYPE_LINK))
     {
         u8 playerId = GetMultiplayerId();
 
@@ -592,7 +592,7 @@ static void OakOldManHandleDrawTrainerPic(enum BattlerId battler)
 {
     enum TrainerPicID trainerPicId;
 
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
+    if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
         trainerPicId = GetPlayerTrainerPic();
     else
         trainerPicId = 0;
@@ -604,7 +604,7 @@ static void OakOldManHandleTrainerSlide(enum BattlerId battler)
 {
     enum TrainerPicID trainerPicId;
 
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
+    if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
         trainerPicId = GetPlayerTrainerPic();
     else
         trainerPicId = 0;
@@ -619,7 +619,7 @@ static void OakOldManHandlePrintString(enum BattlerId battler)
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
     stringId = (u16 *)(&gBattleResources->bufferA[battler][2]);
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE && *stringId == 1)
+    if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE) && *stringId == 1)
     {
         OakOldManBufferExecCompleted(battler);
     }
@@ -630,7 +630,7 @@ static void OakOldManHandlePrintString(enum BattlerId battler)
         //     BattlePutTextOnWindow(gDisplayedStringBattle, (B_WIN_MSG | B_TEXT_FLAG_NPC_CONTEXT_FONT));
         // else
             BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MSG);
-        if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
+        if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
         {
             switch (*stringId)
             {
@@ -668,7 +668,7 @@ static void HandleChooseActionAfterDma3(enum BattlerId battler)
     {
         gBattle_BG0_X = 0;
         gBattle_BG0_Y = 160;
-        if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
+        if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
             gBattlerControllerFuncs[battler] = HandleInputChooseAction;
         else
             gBattlerControllerFuncs[battler] = SimulateInputChooseAction;
@@ -685,7 +685,7 @@ static void OakOldManHandleChooseAction(enum BattlerId battler)
     for (i = 0; i < MAX_MON_MOVES; ++i)
         ActionSelectionDestroyCursorAt((u8)i);
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
+    if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
     {
         PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, battler, gBattlerPartyIndexes[battler]);
         BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo);
@@ -707,7 +707,7 @@ static void OakHandleChooseMove_WaitDma3(enum BattlerId battler)
 
 static void OakOldManHandleChooseMove(enum BattlerId battler)
 {
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
+    if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
     {
         InitMoveSelectionsVarsAndStrings(battler);
         gBattlerControllerFuncs[battler] = OakHandleChooseMove_WaitDma3;
@@ -720,7 +720,7 @@ static void OakOldManHandleChooseMove(enum BattlerId battler)
             InitMoveSelectionsVarsAndStrings(battler);
             ++gBattleStruct->simulatedInputState1;
             gBattleStruct->simulatedInputState3 = 80;
-            // fall through
+            [[fallthrough]];
         case 1:
             if (--gBattleStruct->simulatedInputState3 == 0)
             {
@@ -751,7 +751,7 @@ static void OakOldManHandleChoosePokemon(enum BattlerId battler)
     gBattleControllerData[battler] = CreateTask(TaskDummy, 0xFF);
     gTasks[gBattleControllerData[battler]].data[0] = gBattleResources->bufferA[battler][1];
     *(&gBattleStruct->battlerPreventingSwitchout) = gBattleResources->bufferA[battler][8];
-    *(&gBattleStruct->prevSelectedPartySlot) = gBattleResources->bufferA[battler][2];
+    gBattleStruct->prevSelectedPartySlot = (enum PartySlot)gBattleResources->bufferA[battler][2];
     *(&gBattleStruct->abilityPreventingSwitchout) = (gBattleResources->bufferA[battler][3] & 0xFF) | (gBattleResources->bufferA[battler][7] << 8);
     for (i = 0; i < 3; ++i)
         gBattlePartyCurrentOrder[i] = gBattleResources->bufferA[battler][4 + i];
@@ -777,7 +777,7 @@ static void OakOldManHandleFaintingCry(enum BattlerId battler)
 
 static void OakOldManHandleIntroTrainerBallThrow(enum BattlerId battler)
 {
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
+    if (HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
     {
         enum TrainerPicID trainerPicID = GetPlayerTrainerPic();
         const u16 *trainerPal = GetTrainerBackPicPalette(trainerPicID);
@@ -837,7 +837,7 @@ static void OakOldManHandleEndLinkBattle(enum BattlerId battler)
     FadeOutMapMusic(5);
     BeginFastPaletteFade(3);
     OakOldManBufferExecCompleted(battler);
-    if (!(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER) && gBattleTypeFlags & BATTLE_TYPE_LINK)
+    if (!HasAnyBattleFlags(BATTLE_TYPE_IS_MASTER) && HasAnyBattleFlags(BATTLE_TYPE_LINK))
         gBattlerControllerFuncs[battler] = OakOldManSetBattleEndCallbacks;
 }
 

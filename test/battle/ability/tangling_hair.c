@@ -45,6 +45,7 @@ SINGLE_BATTLE_TEST("Tangling Hair does not cause Rocky Helmet miss activation")
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
         MESSAGE("The foe Wynaut's Speed fell!");
         MESSAGE("The foe Wynaut was hurt by the Rocky Helmet!");
+        NOT ITEM_POPUP(player, ITEM_ROCKY_HELMET);
     }
 }
 
@@ -63,6 +64,7 @@ SINGLE_BATTLE_TEST("Tangling Hair Speed stat drop triggers defiant and keeps ori
         ABILITY_POPUP(opponent, ABILITY_DEFIANT);
         MESSAGE("The foe Pawniard's Attack rose sharply!");
         MESSAGE("The foe Pawniard was hurt by the Rocky Helmet!");
+        NOT ITEM_POPUP(player, ITEM_ROCKY_HELMET);
     }
 }
 

@@ -39,9 +39,8 @@ void TryHideBattleTowerReporter(void);
 // bool32 EmeraldBattleTowerRecordToRuby(struct EmeraldBattleTowerRecord *src, struct RSBattleTowerRecord *dst);
 // void CalcApprenticeChecksum(void);
 void GetBattleTowerTrainerLanguage(u8 *dst, u16 trainerId);
+struct FacilityMonGenerator GetFacilityMonGenerator(u16 trainerId);
 u8 SetTentPtrsGetLevel(void);
 // void TrySetLinkBattleTowerEnemyPartyLevel(void);
-void FillTentTrainerParty(u8 monsCount);
-
 
 #endif //GUARD_BATTLE_TOWER_H
