@@ -677,14 +677,21 @@ SINGLE_BATTLE_TEST("My own: Forest's Curse only works for ghosts")
     }
     WHEN {
         TURN { MOVE(player, MOVE_FORESTS_CURSE); }
+        TURN { MOVE(player, MOVE_FORESTS_CURSE); }
     }
     SCENE {
         if (species == SPECIES_TREVENANT)
         {
+            // Turn 1
             MESSAGE("Trevenant used Forest's Curse!");
             HP_BAR(player);
             MESSAGE("Trevenant laid the forest's curse on the foe Wobbuffet!");
+            // NOT MESSAGE("But it failed!");
             HP_BAR(opponent);
+            // Turn 2
+            MESSAGE("Trevenant used Forest's Curse!");
+            NOT MESSAGE("Trevenant laid the forest's curse on the foe Wobbuffet!");
+            MESSAGE("But it failed!");
         }
         else
         {
@@ -694,10 +701,14 @@ SINGLE_BATTLE_TEST("My own: Forest's Curse only works for ghosts")
                 MESSAGE("Wobbuffet laid the forest's curse on the foe Wobbuffet!");
                 HP_BAR(opponent);    
             }
+            MESSAGE("But it failed!");
         }
     }
     THEN {
-        EXPECT_EQ(opponent->types[2], TYPE_GRASS);
+        if (species == SPECIES_TREVENANT)
+            EXPECT_EQ(opponent->types[2], TYPE_GRASS);
+        else
+            EXPECT_EQ(opponent->types[2], TYPE_MYSTERY);
     }
 }
 
@@ -744,6 +755,7 @@ SINGLE_BATTLE_TEST("My own: Forest's Curse will set third type even if target is
         NONE_OF {
             s32 maxHP = GetMonData(&PLAYER_PARTY[0], MON_DATA_MAX_HP);
             HP_BAR(player, hp: maxHP / 3);
+            HP_BAR(player, hp: maxHP / 4);
             MESSAGE("But it failed!");
         }
         MESSAGE("Trevenant laid the forest's curse on the foe Wobbuffet!");

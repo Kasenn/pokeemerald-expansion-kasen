@@ -1213,25 +1213,20 @@ BattleScript_Curse::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
-BattleScript_Effect_Forests_Curse::
-	@ jumpifnottype BS_ATTACKER, TYPE_GHOST, BattleScript_EffectThirdType //wip
-	jumpiftype BS_ATTACKER, TYPE_GHOST, BattleScript_ForestsCurseEqualByte
-	attackcanceler
-	jumpiftype BS_ATTACKER, TYPE_GHOST, BattleScript_DoForestsCurse
-	goto BattleScript_ButItFailed
-BattleScript_ForestsCurseEqualByte::
-	jumpifbytenotequal gBattlerAttacker, gBattlerTarget, BattleScript_DoForestsCurse
-BattleScript_DoForestsCurse::
-	attackcanceler
-	forestscursetarget BattleScript_ButItFailed
-	setbyte sB_ANIM_TURN, 0
-	attackanimation
-	waitanimation
+BattleScript_ForestsCurse::
 	healthbarupdate BS_ATTACKER
 	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
 	printstring STRINGID_FORESTCURSE
 	waitmessage B_WAIT_TIME_LONG
-	tryfaintmon BS_ATTACKER
+	goto BattleScript_MoveEnd
+
+BattleScript_ForestsCurseWithType::
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	printstring STRINGID_FORESTCURSE
+	waitmessage B_WAIT_TIME_LONG
+	printstring STRINGID_THIRDTYPEADDED
+	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 
 BattleScript_TryDestinyKnotTarget:

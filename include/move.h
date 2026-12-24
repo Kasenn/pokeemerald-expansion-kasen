@@ -786,7 +786,6 @@ static inline enum Type GetMoveArgType(enum Move moveId)
     assertf(effect == EFFECT_OVERWRITE_TYPE
          || effect == EFFECT_TWO_TYPED_MOVE
          || effect == EFFECT_THIRD_TYPE
-         || effect == EFFECT_FORESTS_CURSE
          || effect == EFFECT_SUPER_EFFECTIVE_ON_ARG
          || effect == EFFECT_FAIL_IF_NOT_ARG_TYPE
          || effect == EFFECT_FLOWER_SHIELD

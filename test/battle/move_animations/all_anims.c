@@ -2522,8 +2522,6 @@ DOUBLE_BATTLE_TEST("Move Animations work Gen3")
         for (k = 0; k < variationsNumber; k++) {
             ParametrizeMovesAndSpecies(j, &tempMove, &tempSpecies, k);
             tempFriendship = ParametrizeFriendship(j, k);
-            if (tempMove == MOVE_IDLE_AROUND)
-                tempMove = MOVE_FLAMETHROWER;
             PARAMETRIZE { move = tempMove; species = tempSpecies; variation = k; friendship = tempFriendship; }
         }
     }
@@ -2599,8 +2597,6 @@ DOUBLE_BATTLE_TEST("Move Animations work Gen4")
         for (k = 0; k < variationsNumber; k++) {
             ParametrizeMovesAndSpecies(j, &tempMove, &tempSpecies, k);
             tempFriendship = ParametrizeFriendship(j, k);
-            if (tempMove == MOVE_NONE_SPECIAL)
-                tempMove = MOVE_FLAMETHROWER;
             PARAMETRIZE { move = tempMove; species = tempSpecies; variation = k; friendship = tempFriendship; }
         }
     }

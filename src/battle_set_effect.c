@@ -444,11 +444,48 @@ static void HandleSetEffectCurse(struct BattleCalcValues *cv, struct SetEffect *
     else if (!cv->onlyChecking)
     {
         gBattleMons[se->effectBattler].volatiles.cursed = TRUE;
-        if (cv->move == MOVE_FORESTS_CURSE)
-            SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 4);
-        else
-            SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 2);
+        SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 2);
         BattleScriptPushAndSet(se->script, BattleScript_Curse);
+    }
+}
+
+static void HandleSetEffectForestsCurse(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    enum Type type = se->additionalEffect->argument.type;
+    bool32 canAddType = !IS_BATTLER_OF_TYPE(se->effectBattler, type);
+    bool32 canCurse = !gBattleMons[se->effectBattler].volatiles.cursed;
+
+    DebugPrintf("battler id %d", se->effectBattler);
+
+    if (!IS_BATTLER_OF_TYPE(cv->battlerAtk, TYPE_GHOST) || (!canCurse && !canAddType))
+    {
+        SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+        return;
+    }
+
+    if (!cv->onlyChecking)
+    {
+        if (canCurse && canAddType)
+        {
+            gBattleMons[se->effectBattler].volatiles.cursed = TRUE;
+            SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 4);
+            gBattleMons[se->effectBattler].types[2] = type;
+            PREPARE_TYPE_BUFFER(gBattleTextBuff1, type);
+            BattleScriptPushAndSet(se->script, BattleScript_ForestsCurseWithType);
+        }
+        else if (canCurse)
+        {
+            gBattleMons[se->effectBattler].volatiles.cursed = TRUE;
+            SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 4);
+            BattleScriptPushAndSet(se->script, BattleScript_ForestsCurse);
+        }
+        else if (canAddType)
+        {
+            gBattleMons[se->effectBattler].types[2] = type;
+            PREPARE_TYPE_BUFFER(gBattleTextBuff1, type);
+            PrepareStringBattleWithWait(STRINGID_THIRDTYPEADDED, se->effectBattler);
+            BattleScriptPushAndSet(se->script, BattleScript_WaitMessage);
+        }
     }
 }
 
@@ -4214,6 +4251,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_PREVENT_ESCAPE] = HandleSetEffectPreventEscape,
     [MOVE_EFFECT_NIGHTMARE] = HandleSetEffectNightmare,
     [MOVE_EFFECT_CURSE] = HandleSetEffectCurse,
+    [MOVE_EFFECT_FORESTS_CURSE] = HandleSetEffectForestsCurse,
     [MOVE_EFFECT_GLAIVE_RUSH] = HandleSetEffectGlaiveRush,
     [MOVE_EFFECT_REMOVE_STATUS] = HandleSetEffectRemoveStatus,
     [MOVE_EFFECT_THRASH] = HandleSetEffectThrash,

@@ -7116,10 +7116,12 @@ static void UpdateStallMons(struct BattleCalcValues *cv)
 
 static bool32 IsStatChangeMove(enum BattlerId battlerAtk, enum Move move)
 {
-    if (GetMoveEffect(move) == EFFECT_CURSE && IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST))
+    enum BattleMoveEffects moveEffect = GetMoveEffect(move);
+
+    if (moveEffect == EFFECT_CURSE && IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GHOST))
         return FALSE;
 
-    if (GetMoveEffect(move) == EFFECT_ACUPRESSURE)
+    if (moveEffect == EFFECT_ACUPRESSURE)
         return TRUE;
 
     u32 additionalEffectCount = GetMoveAdditionalEffectCount(move);

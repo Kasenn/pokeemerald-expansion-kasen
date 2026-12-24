@@ -591,6 +591,8 @@ extern const u8 BattleScript_MoveEffectPainSplit[];
 extern const u8 BattleScript_MoveEffectHealBell[];
 extern const u8 BattleScript_MoveEffectAromatherapy[];
 extern const u8 BattleScript_Curse[];
+extern const u8 BattleScript_ForestsCurse[];
+extern const u8 BattleScript_ForestsCurseWithType[];
 extern const u8 BattleScript_EffectHealingWish[];
 extern const u8 BattleScript_MoveEffectAttract[];
 extern const u8 BattleScript_MegaSolActivatesHealing[];
@@ -669,7 +671,6 @@ extern const u8 BattleScript_TakeHeart[];
 
 extern const u8 BattleScript_EffectCamera[];
 extern const u8 BattleScript_EffectDisableCamera[];
-extern const u8 BattleScript_Effect_Forests_Curse[];
 extern const u8 BattleScript_EffectTauntCamera[];
 
 #endif // GUARD_BATTLE_SCRIPTS_H
