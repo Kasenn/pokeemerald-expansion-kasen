@@ -459,6 +459,18 @@ static bool32 HandleEndTurnFirstEventBlock(struct BattleCalcValues *cv, enum Bat
             dmgCtx.move = MOVE_NONE_SPECIAL;
             u16 speAttack = CalculateMoveDamage(&dmgCtx);
 
+            // u8 level = gBattleMons[battler].level;
+            // u16 atk = gBattleMons[battler].attack;
+            // u16 spAtk = gBattleMons[battler].spAttack;
+            // u16 def = gBattleMons[battler].defense;
+            // u16 spDef = gBattleMons[battler].spDefense;
+            // s8 atkStage = gBattleMons[battler].statStages[STAT_ATK];
+            // s8 spAtkStage = gBattleMons[battler].statStages[STAT_ATK];
+            // u16 physDmg = ((((2 * level / 5) + 2) * 40 * atk   / def   / 50) + 2) * gStatStageRatios[atkStage][0]   / gStatStageRatios[atkStage][1];
+            // u16 spDmg =   ((((2 * level / 5) + 2) * 40 * spAtk / spDef / 50) + 2) * gStatStageRatios[spAtkStage][0] / gStatStageRatios[spAtkStage][1];
+
+            // SetPassiveDamageAmount(battler, min(dmgCap, max(physDmg, spDmg)));
+
             if (speAttack > physAttack)
                 SetPassiveDamageAmount(battler, min(speAttack, dmgCap));
             else

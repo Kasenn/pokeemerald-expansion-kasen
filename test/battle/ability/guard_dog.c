@@ -147,18 +147,18 @@ SINGLE_BATTLE_TEST("Guard Dog does not activate if Intimidate cannot lower Attac
 DOUBLE_BATTLE_TEST("Guard Dog does not activate if Intimidate is blocked by Flower Veil")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE) == EFFECT_FORESTS_CURSE);
-        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE) == TYPE_GRASS);
+        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE_ORIGINAL) == EFFECT_THIRD_TYPE);
+        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE_ORIGINAL) == TYPE_GRASS);
         PLAYER(SPECIES_COMFEY) { Ability(ABILITY_FLOWER_VEIL); Speed(40); }
         PLAYER(SPECIES_OKIDOGI) { Ability(ABILITY_GUARD_DOG); Speed(30); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(20); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
         OPPONENT(SPECIES_ARBOK) { Ability(ABILITY_INTIMIDATE); Speed(5); }
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_FORESTS_CURSE, target: playerRight); }
+        TURN { MOVE(playerLeft, MOVE_FORESTS_CURSE_ORIGINAL, target: playerRight); }
         TURN { SWITCH(opponentRight, 2); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESTS_CURSE, playerLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESTS_CURSE_ORIGINAL, playerLeft);
         ABILITY_POPUP(opponentRight, ABILITY_INTIMIDATE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         ABILITY_POPUP(playerLeft, ABILITY_FLOWER_VEIL);
@@ -176,18 +176,18 @@ DOUBLE_BATTLE_TEST("Guard Dog does not activate if Intimidate is blocked by Flow
 DOUBLE_BATTLE_TEST("Guard Dog activates before Flower Veil if it has higher unmodified Speed")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE) == EFFECT_FORESTS_CURSE);
-        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE) == TYPE_GRASS);
+        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE_ORIGINAL) == EFFECT_THIRD_TYPE);
+        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE_ORIGINAL) == TYPE_GRASS);
         PLAYER(SPECIES_COMFEY) { Ability(ABILITY_FLOWER_VEIL); Speed(30); }
         PLAYER(SPECIES_OKIDOGI) { Ability(ABILITY_GUARD_DOG); Speed(40); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(20); }
         OPPONENT(SPECIES_WOBBUFFET) { Speed(10); }
         OPPONENT(SPECIES_ARBOK) { Ability(ABILITY_INTIMIDATE); Speed(5); }
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_FORESTS_CURSE, target: playerRight); }
+        TURN { MOVE(playerLeft, MOVE_FORESTS_CURSE_ORIGINAL, target: playerRight); }
         TURN { SWITCH(opponentRight, 2); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESTS_CURSE, playerLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESTS_CURSE_ORIGINAL, playerLeft);
         ABILITY_POPUP(opponentRight, ABILITY_INTIMIDATE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         ABILITY_POPUP(playerRight, ABILITY_GUARD_DOG);

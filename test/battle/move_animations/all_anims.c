@@ -15,6 +15,11 @@ static void ParametrizeMovesAndSpecies(u32 j, enum Move *pMove, enum Species *pS
         *pMove = j;
         *pSpecies = SPECIES_DARKRAI;
     }
+    else if (effect == EFFECT_FORESTS_CURSE)
+    {
+        *pMove = j;
+        *pSpecies = SPECIES_TREVENANT; // User needs to be Ghost-type
+    }
     else if (effect == EFFECT_HYPERSPACE_FURY) // User needs to be Hoopa Unbound
     {
         *pMove = j;
@@ -46,6 +51,11 @@ static void ParametrizeMovesAndSpecies(u32 j, enum Move *pMove, enum Species *pS
         *pSpecies = SPECIES_KLINKLANG;
     }
     else if (effect == EFFECT_PLACEHOLDER) // Ignore placeholder *pMoves
+    {
+        *pMove = MOVE_POUND;
+        *pSpecies = SPECIES_WOBBUFFET;
+    }
+    else if (*pMove == MOVE_IDLE_AROUND)
     {
         *pMove = MOVE_POUND;
         *pSpecies = SPECIES_WOBBUFFET;

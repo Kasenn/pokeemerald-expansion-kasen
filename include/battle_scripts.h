@@ -198,6 +198,7 @@ extern const u8 BattleScript_OwnTempoPreventsRet[];
 extern const u8 BattleScript_SwaggerOwnTempoPrevents[];
 extern const u8 BattleScript_StickyHoldActivates[];
 extern const u8 BattleScript_StickyHoldActivatesRet[];
+extern const u8 BattleScript_StickyHoldActivatesRetCorrode[];
 extern const u8 BattleScript_ColorChangeActivates[];
 extern const u8 BattleScript_RoughSkinActivates[];
 extern const u8 BattleScript_CuteCharmActivates[];

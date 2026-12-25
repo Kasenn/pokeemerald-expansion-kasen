@@ -1517,6 +1517,9 @@ static void HandleSetEffectWeather(struct BattleCalcValues *cv, struct SetEffect
     case MOVE_EFFECT_SNOW:
         weather = BATTLE_WEATHER_SNOW;
         break;
+    case MOVE_EFFECT_STRONG_WINDS:
+        weather = BATTLE_WEATHER_STRONG_WINDS;
+        break;
     default:
         break;
     }
@@ -3940,7 +3943,7 @@ static void HandleSetEffectCorrosiveGas(struct BattleCalcValues *cv, struct SetE
         gLastUsedAbility = ABILITY_STICKY_HOLD;
         gBattlerAbility = se->effectBattler;
         RecordAbilityBattle(se->effectBattler, gLastUsedAbility);
-        BattleScriptPushAndSet(se->script, BattleScript_StickyHoldActivatesRet);
+        BattleScriptPushAndSet(se->script, BattleScript_StickyHoldActivatesRetCorrode);
     }
     else if (!cv->onlyChecking)
     {
@@ -4377,6 +4380,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_SUN] = HandleSetEffectWeather,
     [MOVE_EFFECT_RAIN] = HandleSetEffectWeather,
     [MOVE_EFFECT_SANDSTORM] = HandleSetEffectWeather,
+    [MOVE_EFFECT_STRONG_WINDS] = HandleSetEffectWeather,
     [MOVE_EFFECT_HAIL] = HandleSetEffectWeather,
     [MOVE_EFFECT_SNOW] = HandleSetEffectWeather,
     [MOVE_EFFECT_MISTY_TERRAIN] = HandleSetEffectTerrain,
@@ -4506,6 +4510,7 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     case MOVE_EFFECT_RAIN:
     case MOVE_EFFECT_SANDSTORM:
     case MOVE_EFFECT_HAIL:
+    case MOVE_EFFECT_STRONG_WINDS:
     case MOVE_EFFECT_MISTY_TERRAIN:
     case MOVE_EFFECT_GRASSY_TERRAIN:
     case MOVE_EFFECT_ELECTRIC_TERRAIN:

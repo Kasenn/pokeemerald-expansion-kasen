@@ -1211,14 +1211,14 @@ BattleScript_Curse::
 	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
 	printstring STRINGID_PKMNLAIDCURSE
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_ForestsCurse::
 	healthbarupdate BS_ATTACKER
 	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
 	printstring STRINGID_FORESTCURSE
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_ForestsCurseWithType::
 	healthbarupdate BS_ATTACKER
@@ -1227,7 +1227,7 @@ BattleScript_ForestsCurseWithType::
 	waitmessage B_WAIT_TIME_LONG
 	printstring STRINGID_THIRDTYPEADDED
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_TryDestinyKnotTarget:
 	jumpifnoholdeffect BS_ATTACKER, HOLD_EFFECT_DESTINY_KNOT, BattleScript_TryDestinyKnotTargetRet
@@ -2970,6 +2970,15 @@ BattleScript_DoTurnDmg:
 BattleScript_DoTurnDmgEnd:
 	return
 
+BattleScript_MegaExhaustion::
+	printstring STRINGID_TARGETISHURTBYMEGAEXHAUSTION
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	tryfaintmon BS_ATTACKER
+	checkteamslost BattleScript_DoTurnDmgEnd
+	end
+
 BattleScript_PoisonHealActivates::
 	copybyte gBattlerAbility, gBattlerAttacker
 	call BattleScript_AbilityPopUp
@@ -3818,6 +3827,14 @@ BattleScript_StickyHoldActivates2::
 	printstring STRINGID_PKMNSXMADEYINEFFECTIVE2
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
+
+BattleScript_StickyHoldActivatesRetCorrode::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	copybyte sBATTLER, gBattlerAbility
+	printstring STRINGID_PKMNSXMADEYINEFFECTIVE2
+	waitmessage B_WAIT_TIME_LONG
+	return
 
 BattleScript_ColorChangeActivates::
 	call BattleScript_AbilityPopUp
@@ -5008,15 +5025,6 @@ BattleScript_ForfeitBattleGaveMoney::
 	printstring STRINGID_PLAYERWHITEOUT_WILDMON
 .endif
 	waitmessage B_WAIT_TIME_LONG
-	end
-
-BattleScript_MegaExhaustion::
-	printstring STRINGID_TARGETISHURTBYMEGAEXHAUSTION
-	waitmessage B_WAIT_TIME_LONG
-	healthbarupdate BS_ATTACKER
-	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
-	tryfaintmon BS_ATTACKER
-	checkteamslost BattleScript_DoTurnDmgEnd
 	end
 
 BattleScript_Attackstring::

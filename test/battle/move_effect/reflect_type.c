@@ -168,13 +168,13 @@ SINGLE_BATTLE_TEST("Reflect Type defaults to Normal type for the user's types[0]
         ASSUME(GetSpeciesType(SPECIES_ARCANINE, 1) == TYPE_FIRE);
         ASSUME(GetMoveEffect(MOVE_BURN_UP) == EFFECT_FAIL_IF_NOT_ARG_TYPE);
         ASSUME(IsMoveEffectRemoveSpeciesType(MOVE_BURN_UP, MOVE_EFFECT_REMOVE_ARG_TYPE, TYPE_FIRE) == TRUE);
-        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE) == EFFECT_FORESTS_CURSE);
-        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE) == TYPE_GRASS);
+        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE_ORIGINAL) == EFFECT_THIRD_TYPE);
+        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE_ORIGINAL) == TYPE_GRASS);
         PLAYER(SPECIES_TREVENANT);
         OPPONENT(SPECIES_ARCANINE) { SpAttack(20); }
     } WHEN {
         TURN { MOVE(opponent, MOVE_BURN_UP); }
-        TURN { MOVE(player, MOVE_FORESTS_CURSE); }
+        TURN { MOVE(player, MOVE_FORESTS_CURSE_ORIGINAL); }
         TURN { MOVE(player, MOVE_REFLECT_TYPE); }
     } SCENE {
         // Turn 1
@@ -184,8 +184,7 @@ SINGLE_BATTLE_TEST("Reflect Type defaults to Normal type for the user's types[0]
         MESSAGE("The foe Arcanine burned itself out!");
         // Turn 2
         MESSAGE("Trevenant used Forest's Curse!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESTS_CURSE, player);
-        MESSAGE("Trevenant laid the forest's curse on the foe Arcanine!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESTS_CURSE_ORIGINAL, player);
         // Turn 3
         MESSAGE("Trevenant used Reflect Type!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REFLECT_TYPE, player);

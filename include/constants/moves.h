@@ -907,6 +907,7 @@ enum __attribute__((packed)) Move
     MOVE_WIND_STARTER = 849,
     MOVE_IDLE_AROUND = 850,
     MOVE_NONE_SPECIAL = 851,
+    MOVE_FORESTS_CURSE_ORIGINAL = 852,
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

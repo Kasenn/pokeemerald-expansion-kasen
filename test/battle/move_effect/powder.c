@@ -183,17 +183,17 @@ SINGLE_BATTLE_TEST("Powder fails if the target has Overcoat (Gen6+)")
 DOUBLE_BATTLE_TEST("Powder still blocks the target's Fire type moves even if it was given Grass type")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE) == EFFECT_FORESTS_CURSE);
-        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE) == TYPE_GRASS);
+        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE_ORIGINAL) == EFFECT_THIRD_TYPE);
+        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE_ORIGINAL) == TYPE_GRASS);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_TREVENANT);
         OPPONENT(SPECIES_VIVILLON);
     } WHEN {
-        TURN { MOVE(opponentRight, MOVE_POWDER, target: playerLeft); MOVE(opponentLeft, MOVE_FORESTS_CURSE, target: playerLeft); MOVE(playerLeft, MOVE_EMBER, target: opponentRight); }
+        TURN { MOVE(opponentRight, MOVE_POWDER, target: playerLeft); MOVE(opponentLeft, MOVE_FORESTS_CURSE_ORIGINAL, target: playerLeft); MOVE(playerLeft, MOVE_EMBER, target: opponentRight); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POWDER, opponentRight);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESTS_CURSE, opponentLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESTS_CURSE_ORIGINAL, opponentLeft);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, playerLeft);
             // HP_BAR(opponentLeft);

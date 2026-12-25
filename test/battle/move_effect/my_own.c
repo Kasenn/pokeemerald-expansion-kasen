@@ -686,7 +686,7 @@ SINGLE_BATTLE_TEST("My own: Forest's Curse only works for ghosts")
             MESSAGE("Trevenant used Forest's Curse!");
             HP_BAR(player);
             MESSAGE("Trevenant laid the forest's curse on the foe Wobbuffet!");
-            // NOT MESSAGE("But it failed!");
+            NOT MESSAGE("But it failed!");
             HP_BAR(opponent);
             // Turn 2
             MESSAGE("Trevenant used Forest's Curse!");
@@ -727,7 +727,9 @@ SINGLE_BATTLE_TEST("My own: Forest's Curse will curse even if target is grass-ty
         MESSAGE("Trevenant used Forest's Curse!");
         HP_BAR(player);
         MESSAGE("Trevenant laid the forest's curse on the foe Oddish!");
+        NOT MESSAGE("Grass type was added to the foe Oddish!");
         HP_BAR(opponent);
+        NOT MESSAGE("Grass type was added to the foe Oddish!");
     }
     THEN {
         EXPECT_EQ(opponent->types[2], TYPE_MYSTERY);
@@ -757,8 +759,9 @@ SINGLE_BATTLE_TEST("My own: Forest's Curse will set third type even if target is
             HP_BAR(player, hp: maxHP / 3);
             HP_BAR(player, hp: maxHP / 4);
             MESSAGE("But it failed!");
+            MESSAGE("Trevenant laid the forest's curse on the foe Wobbuffet!");
         }
-        MESSAGE("Trevenant laid the forest's curse on the foe Wobbuffet!");
+        MESSAGE("Grass type was added to the foe Wobbuffet!");
     }
     THEN {
         EXPECT_EQ(opponent->types[2], TYPE_GRASS);
@@ -768,11 +771,11 @@ SINGLE_BATTLE_TEST("My own: Forest's Curse will set third type even if target is
 SINGLE_BATTLE_TEST("My own: Training Bots do nothing but explode")
 {    
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Attack(300); Ability(ABILITY_SPEED_BOOST); }
-        OPPONENT(SPECIES_EXPBOT) { Speed(25); }
-        OPPONENT(SPECIES_EXPBOT) { Speed(25); }
-        OPPONENT(SPECIES_EXPBOT) { Speed(25); }
-        OPPONENT(SPECIES_EXPBOT) { Speed(25); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Level(50); Attack(300); Ability(ABILITY_SPEED_BOOST); }
+        OPPONENT(SPECIES_HPBOT) { Speed(25); }
+        OPPONENT(SPECIES_HPBOT) { Speed(25); }
+        OPPONENT(SPECIES_HPBOT) { Speed(25); }
+        OPPONENT(SPECIES_HPBOT) { Speed(25); }
     }
     WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_IDLE_AROUND); SEND_OUT(opponent, 1); }
@@ -781,7 +784,7 @@ SINGLE_BATTLE_TEST("My own: Training Bots do nothing but explode")
     }
     SCENE {
         // Turn 1
-        MESSAGE("The foe F-00 is struggling to keep itself together!");
+        MESSAGE("The foe F-01 is struggling to keep itself together!");
         MESSAGE("Wobbuffet used Scratch!");
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_FICKLE);
@@ -790,33 +793,47 @@ SINGLE_BATTLE_TEST("My own: Training Bots do nothing but explode")
         }
         HP_BAR(opponent);
         // Turn 2
-        MESSAGE("2 sent out F-00!");
+        MESSAGE("2 sent out F-01!");
         MESSAGE("Wobbuffet used Spikes!");
         NONE_OF { ABILITY_POPUP(opponent, ABILITY_FICKLE); }
-        MESSAGE("The foe F-00 is struggling to keep itself together!");
+        MESSAGE("The foe F-01 is struggling to keep itself together!");
         // Turn 3
         MESSAGE("Wobbuffet used False Swipe!");
-        NOT MESSAGE("The foe F-00 is struggling to keep itself together!");
+        NOT MESSAGE("The foe F-01 is struggling to keep itself together!");
         ABILITY_POPUP(opponent, ABILITY_FICKLE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_EXPLODE, opponent);
         // Turn 4
-        MESSAGE("2 sent out F-00!"); // 3rd Exp Bot
+        MESSAGE("2 sent out F-01!"); // 3rd Exp Bot
         NONE_OF {
             MESSAGE("Wobbuffet used Scratch!");
-            MESSAGE("The foe F-00 is struggling to keep itself together!");
+            MESSAGE("The foe F-01 is struggling to keep itself together!");
         }
         ABILITY_POPUP(opponent, ABILITY_FICKLE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_EXPLODE, opponent);
         // Turn 5
-        MESSAGE("2 sent out F-00!"); // 4th Exp Bot
+        MESSAGE("2 sent out F-01!"); // 4th Exp Bot
         NONE_OF {
             MESSAGE("Wobbuffet used Scratch!");
-            MESSAGE("The foe F-00 is struggling to keep itself together!");
+            MESSAGE("The foe F-01 is struggling to keep itself together!");
         }
         ABILITY_POPUP(opponent, ABILITY_FICKLE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_EXPLODE, opponent);
 
         MESSAGE("Player defeated {PKMN} Trainer 2!");
+    }
+}
+
+WILD_BATTLE_TEST("My own: Training Bots give EVs when indirectly destroyed")
+{    
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Speed(20); Level(50); Attack(300); Ability(ABILITY_SPEED_BOOST); }
+        OPPONENT(SPECIES_HPBOT) { Speed(25); }
+    }
+    WHEN {
+        TURN { MOVE(player, MOVE_FALSE_SWIPE); MOVE(opponent, MOVE_IDLE_AROUND); }
+    }
+    THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP_EV), gSpeciesBaseInfo[SPECIES_HPBOT].evYield_HP);
     }
 }
 

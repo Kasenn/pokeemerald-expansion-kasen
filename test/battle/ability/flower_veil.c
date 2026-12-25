@@ -127,18 +127,18 @@ DOUBLE_BATTLE_TEST("Flower Veil does not prevent self-inflicted stat drops - mov
 DOUBLE_BATTLE_TEST("Flower Veil does not prevent self-inflicted stat drops - abilities")
 {
     GIVEN {
-        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE) == EFFECT_FORESTS_CURSE);
-        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE) == TYPE_GRASS);
+        ASSUME(GetMoveEffect(MOVE_FORESTS_CURSE_ORIGINAL) == EFFECT_THIRD_TYPE);
+        ASSUME(GetMoveArgType(MOVE_FORESTS_CURSE_ORIGINAL) == TYPE_GRASS);
         ASSUME(GetMoveCategory(MOVE_SCRATCH) == DAMAGE_CATEGORY_PHYSICAL);
         PLAYER(SPECIES_SLUGMA) { Ability(ABILITY_WEAK_ARMOR); }
         PLAYER(SPECIES_COMFEY) { Ability(ABILITY_FLOWER_VEIL); }
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WYNAUT);
     } WHEN {
-        TURN { MOVE(opponentLeft, MOVE_FORESTS_CURSE, target: playerLeft); }
+        TURN { MOVE(opponentLeft, MOVE_FORESTS_CURSE_ORIGINAL, target: playerLeft); }
         TURN { MOVE(opponentRight, MOVE_SCRATCH, target: playerLeft); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESTS_CURSE, opponentLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESTS_CURSE_ORIGINAL, opponentLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentRight);
         HP_BAR(playerLeft);
         ABILITY_POPUP(playerLeft, ABILITY_WEAK_ARMOR);
