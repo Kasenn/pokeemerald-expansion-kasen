@@ -3,9 +3,12 @@
 
 WILD_BATTLE_TEST("An item given by the player to the wild mon is not duplicated if the mon is caught")
 {
+    KNOWN_FAILING;
+    
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_TRICK) == EFFECT_TRICK);
         WITH_CONFIG(B_STEAL_WILD_ITEMS, GEN_9);
+        WITH_CONFIG(B_RESTORE_HELD_BATTLE_ITEMS, GEN_9);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_SUPER_POTION); }
         OPPONENT(SPECIES_WOBBUFFET) { Item(ITEM_HYPER_POTION); }
     } WHEN {

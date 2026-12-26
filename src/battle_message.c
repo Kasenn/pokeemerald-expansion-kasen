@@ -140,10 +140,10 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 {
     // Level-up
     [STRINGID_PKMNGAINEDEXP]                        = COMPOUND_STRING("{B_BUFF1} gained{B_BUFF2}\n{B_BUFF3} Exp. Points!\p"),
-    [STRINGID_PKMNGAINEDEV]                         = COMPOUND_STRING("{B_BUFF1}'s {B_BUFF2} improved greatly!\p"),
-    [STRINGID_TEAMGAINEDEV]                         = COMPOUND_STRING("The rest of your team improved its\n{B_BUFF2} thanks to the {B_LAST_ITEM}!\p"),
-    [PKMNDIDNTGAINEV]                               = COMPOUND_STRING("{B_BUFF1}'s {B_BUFF2}\ndidn't improve any further!\p"),
-    [TEAMDIDNTGAINEV]                               = COMPOUND_STRING("The rest of your team's {B_BUFF2}\nfailed to improve any further!\p"),
+    [STRINGID_PKMNGAINEDEV]                         = COMPOUND_STRING("{B_BUFF1} gained training in {B_BUFF2}!\p"),
+    [STRINGID_TEAMGAINEDEV]                         = COMPOUND_STRING("The rest of your team gained training in {B_BUFF2} thanks to the {B_LAST_ITEM}!\p"),
+    [STRINGID_PKMNDIDNTGAINEV]                      = COMPOUND_STRING("{B_BUFF1}'s {B_BUFF2}\ndidn't improve any further!\p"),
+    [STRINGID_TEAMDIDNTGAINEV]                      = COMPOUND_STRING("The rest of your team's {B_BUFF2}\nfailed to improve any further!\p"),
     [STRINGID_PKMNGREWTOLV]                         = COMPOUND_STRING("{B_BUFF1} grew to\nLv. {B_BUFF2}!{WAIT_SE}\p"),
     [STRINGID_PKMNLEARNEDMOVE]                      = COMPOUND_STRING("{B_BUFF1} learned\n{B_BUFF2}!{WAIT_SE}\p"),
     [STRINGID_TRYTOLEARNMOVE1]                      = COMPOUND_STRING("{B_BUFF1} wants to learn the\nmove {B_BUFF2}.\p"),

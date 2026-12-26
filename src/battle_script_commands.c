@@ -1668,7 +1668,7 @@ static enum BattlerId GetBattlerFromPlayerPartyId(enum PartySlot partyId)
     return MAX_BATTLERS_COUNT;
 }
 
-static u32 GetSpeciesEvYield(u16 defeatedSpecies)
+static u32 UNUSED GetSpeciesEvYield(u16 defeatedSpecies)
 {
     if (gSpeciesBaseInfo[defeatedSpecies].evYield_HP)
         return MON_DATA_HP_EV;
@@ -1702,38 +1702,17 @@ static u32 GetStatToPrintFromEvYield(u16 defeatedSpecies)
     return 0;
 }
 
-static enum Stat GetTutorTeamShareEvs(u32 sentInBits, u32 statEv, u32 *numMons)
-{
-    u32 total = 0;
-    u32 count = 0;
-    u32 k;
-
-    for (k = 0; k < PARTY_SIZE; k++)
-    {
-        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][k];
-
-        if (!IsMonValidForBattle(mon)
-         || ((1u << k) & sentInBits)
-         || GetMonHoldEffect(mon) == HOLD_EFFECT_EXP_SHARE)
-            continue;
-
-        total += GetMonData(mon, statEv);
-        count++;
-    }
-
-    if (numMons != NULL)
-        *numMons = count;
-    return total;
-}
-
 static void Cmd_getexp(void)
 {
     CMD_ARGS(u8 battler);
 
     enum HoldEffect holdEffect;
-    s32 stringId;
     enum PartySlot *expMonId = &gBattleStruct->expGetterMonId;
     u32 currLvl;
+
+    u32 trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
+    bool32 isEvTutor = (IsTrainerBattle() && trainerClass == TRAINER_CLASS_TUTOR_EV);
+    bool32 isExpTutor = (IsTrainerBattle() && trainerClass == TRAINER_CLASS_TUTOR_EXP);
 
     gBattlerFainted = GetBattlerForBattleScript(cmd->battler);
 
@@ -1750,7 +1729,8 @@ static void Cmd_getexp(void)
     case 0: // check if should receive exp at all
         if (IsOnPlayerSide(gBattlerFainted)
             || IsAiVsAiBattle()
-            || !BattleTypeAllowsExp())
+            || !BattleTypeAllowsExp()
+            || FlagGet(FLAG_SYSTEM_NOREWARDBATTLES))
         {
             gBattleScripting.getexpState = 6; // goto last case
         }
@@ -1798,7 +1778,7 @@ static void Cmd_getexp(void)
             if (orderId < PARTY_SIZE)
                 gBattleStruct->expGettersOrder[orderId] = PARTY_SLOT_NONE;
 
-            calculatedExp = gSpeciesInfo[faintedSpecies].expYield * gBattleMons[gBattlerFainted].level;
+            calculatedExp = gSpeciesBaseInfo[faintedSpecies].expYield * gBattleMons[gBattlerFainted].level;
             if (GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
                 calculatedExp /= 5;
             else
@@ -1807,15 +1787,22 @@ static void Cmd_getexp(void)
             if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_6 && IsTrainerBattle())
                 calculatedExp = (calculatedExp * 150) / 100;
 
-            if (GetConfig(B_SPLIT_EXP) < GEN_6)
+            if (isExpTutor)
+            {
+                *exp = calculatedExp;
+                gBattleStruct->expShareExpValue = calculatedExp;
+                if (gBattleStruct->expShareExpValue == 0)
+                    gBattleStruct->expShareExpValue = 1;
+            }
+            else if (GetConfig(B_SPLIT_EXP) < GEN_6)
             {
                 if (viaExpShare) // at least one mon is getting exp via exp share
                 {
-                    *exp = SAFE_DIV(calculatedExp / 2, viaSentIn);
+                    *exp = SAFE_DIV(calculatedExp, viaSentIn);
                     if (*exp == 0)
                         *exp = 1;
 
-                    gBattleStruct->expShareExpValue = calculatedExp / 2 / viaExpShare;
+                    gBattleStruct->expShareExpValue = calculatedExp / 10;
                     if (gBattleStruct->expShareExpValue == 0)
                         gBattleStruct->expShareExpValue = 1;
                 }
@@ -1830,7 +1817,7 @@ static void Cmd_getexp(void)
             else
             {
                 *exp = calculatedExp;
-                gBattleStruct->expShareExpValue = calculatedExp / 2;
+                gBattleStruct->expShareExpValue = calculatedExp;
                 if (gBattleStruct->expShareExpValue == 0)
                     gBattleStruct->expShareExpValue = 1;
             }
@@ -1858,7 +1845,28 @@ static void Cmd_getexp(void)
                 gBattleScripting.getexpState = 5;
                 gBattleStruct->battlerExpReward = 0;
                 if (B_MAX_LEVEL_EV_GAINS >= GEN_5)
+                {
+                    if (isEvTutor)
+                    {
+                        enum Stat stat = GetStatToPrintFromEvYield(faintedSpecies);
+                        StringCopy(gBattleTextBuff2, gStatNamesTable[stat]);
+                        PREPARE_MON_NICK_WITH_PREFIX_BUFFER(gBattleTextBuff1, 0, *expMonId);
+
+                        if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
+                        {
+                            PrepareStringBattle(STRINGID_PKMNGAINEDEV, 0);
+                        }
+                        else if (IsGen6ExpShareEnabled() && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
+                        {
+                            gLastUsedItem = ITEM_EXP_SHARE;
+
+                            PrepareStringBattle(STRINGID_TEAMGAINEDEV, 0);
+                            gBattleStruct->teamGotExpMsgPrinted = TRUE;
+                        }
+                    }
+
                     MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
+                }
             }
             else
             {
@@ -1882,7 +1890,7 @@ static void Cmd_getexp(void)
                         gBattleStruct->battlerExpReward = 0;
 
                     if ((holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
-                        && (B_SPLIT_EXP < GEN_6 || gBattleStruct->battlerExpReward == 0)) // only give exp share bonus in later gens if the mon wasn't sent out
+                        && gBattleStruct->battlerExpReward == 0) // only give exp share bonus in later gens if the mon wasn't sent out
                     {
                         gBattleStruct->battlerExpReward += GetSoftLevelCapExpValue(gParties[B_TRAINER_PLAYER][*expMonId].level, gBattleStruct->expShareExpValue);
                     }
@@ -1891,7 +1899,7 @@ static void Cmd_getexp(void)
 
                     if (B_EXP_CAP_TYPE == EXP_CAP_HARD && gBattleStruct->battlerExpReward != 0)
                     {
-                        enum GrowthRate growthRate = gSpeciesInfo[GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_SPECIES)].growthRate;
+                        enum GrowthRate growthRate = gSpeciesBaseInfo[GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_SPECIES)].growthRate;
                         u32 currentExp = GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_EXP);
                         u32 levelCap = GetCurrentLevelCap();
 
@@ -1901,32 +1909,48 @@ static void Cmd_getexp(void)
                             gBattleStruct->battlerExpReward = gExperienceTables[growthRate][levelCap] - currentExp;
                     }
 
-                    if (IsTradedMon(&gParties[B_TRAINER_PLAYER][*expMonId]))
+                    PREPARE_MON_NICK_WITH_PREFIX_BUFFER(gBattleTextBuff1, 0, *expMonId);
+
+                    if (isEvTutor)
                     {
-                        stringId = STRINGID_ABOOSTED;
+                        enum Stat stat = GetStatToPrintFromEvYield(faintedSpecies);
+                        StringCopy(gBattleTextBuff2, gStatNamesTable[stat]);
+
+                        if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
+                        {
+                            PrepareStringBattle(STRINGID_PKMNGAINEDEV, 0);
+                        }
+                        else if (IsGen6ExpShareEnabled() && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
+                        {
+                            gLastUsedItem = ITEM_EXP_SHARE;
+
+                            PrepareStringBattle(STRINGID_TEAMGAINEDEV, 0);
+                            gBattleStruct->teamGotExpMsgPrinted = TRUE;
+                        }
+
+                        MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
+                        gBattleStruct->battlerExpReward = 0;
                     }
                     else
                     {
-                        stringId = STRINGID_EMPTYSTRING4;
+                        // buffer 'gained' or 'gained a boosted'
+                        PREPARE_STRING_BUFFER(gBattleTextBuff2, STRINGID_EMPTYSTRING);
+                        PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, gBattleStruct->battlerExpReward);
+
+                        if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
+                        {
+                            PrepareStringBattle(STRINGID_PKMNGAINEDEXP, 0);
+                        }
+                        else if (IsGen6ExpShareEnabled() && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
+                        {
+                            gLastUsedItem = ITEM_EXP_SHARE;
+                            PrepareStringBattle(STRINGID_TEAMGAINEDEXP, 0);
+                            gBattleStruct->teamGotExpMsgPrinted = TRUE;
+                        }
+
+                        MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
                     }
 
-                    PREPARE_MON_NICK_WITH_PREFIX_BUFFER(gBattleTextBuff1, 0, *expMonId);
-                    // buffer 'gained' or 'gained a boosted'
-                    PREPARE_STRING_BUFFER(gBattleTextBuff2, stringId);
-                    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, gBattleStruct->battlerExpReward);
-
-                    if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
-                    {
-                        PrepareStringBattle(STRINGID_PKMNGAINEDEXP, 0);
-                    }
-                    else if (IsGen6ExpShareEnabled() && !gBattleStruct->teamGotExpMsgPrinted) // Print 'the rest of your team got exp' message once, when all of the sent-in mons were given experience
-                    {
-                        gLastUsedItem = ITEM_EXP_SHARE;
-                        PrepareStringBattle(STRINGID_TEAMGAINEDEXP, 0);
-                        gBattleStruct->teamGotExpMsgPrinted = TRUE;
-                    }
-
-                    MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
                 }
                 gBattleScripting.getexpState++;
             }

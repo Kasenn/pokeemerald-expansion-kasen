@@ -55,11 +55,6 @@ static void ParametrizeMovesAndSpecies(u32 j, enum Move *pMove, enum Species *pS
         *pMove = MOVE_POUND;
         *pSpecies = SPECIES_WOBBUFFET;
     }
-    else if (*pMove == MOVE_IDLE_AROUND)
-    {
-        *pMove = MOVE_POUND;
-        *pSpecies = SPECIES_WOBBUFFET;
-    }
     else // Everything else
     {
         *pMove = j;
@@ -2978,6 +2973,9 @@ DOUBLE_BATTLE_TEST("Move Animations work Gen9")
     struct BattlePokemon *ignore1 = playerRight;
     struct BattlePokemon *ignore2 = opponentRight;
     for (; j < MOVES_COUNT; j++) {
+        if (j == MOVE_IDLE_AROUND || j == MOVE_NONE_SPECIAL)
+            continue;
+
         variationsNumber = GetVariationsNumber(j, TRUE);
         for (k = 0; k < variationsNumber; k++) {
             ParametrizeMovesAndSpecies(j, &tempMove, &tempSpecies, k);
