@@ -50,6 +50,7 @@
 #include "global.fieldmap.h"
 #include "constants/field_effects.h"
 #include "field_effect.h"
+#include "turtle_rock_platform.h"
 
 static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
 static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
@@ -184,6 +185,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (CheckForTrainersWantingBattle() == TRUE)
         return TRUE;
 
+    if (TRPlatform_HandleInput(input, position.x, position.y, metatileBehavior))
+        return FALSE;
+
     if (TryRunOnFrameMapScript() == TRUE)
     {
         // struct ObjectEvent *objEvent = GetFollowerObject();
@@ -241,7 +245,7 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     }
     if (input->pressedAButton && TrySetupDiveDownScript() == TRUE)
         return TRUE;
-    if (input->pressedStartButton)
+    if (input->pressedStartButton && GetPlayerCurMetatileBehavior(0) != MB_PLATFORM_START)
     {
         FlagSet(FLAG_OPENED_START_MENU);
         PlaySE(SE_WIN_OPEN);

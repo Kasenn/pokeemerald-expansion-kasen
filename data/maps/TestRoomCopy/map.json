@@ -19,11 +19,6 @@
       "direction": "left"
     },
     {
-      "map": "MAP_TEST_ROOM",
-      "offset": -28,
-      "direction": "right"
-    },
-    {
       "map": "MAP_TEST_WALL",
       "offset": 12,
       "direction": "right"

@@ -2467,6 +2467,10 @@ static const struct SpriteFrameImage sPicTable_MayContest_Snow6Px[] =    {overwo
 static const struct SpriteFrameImage sPicTable_MayContest_Snow8Px[] =    {overworld_ascending_frames(gObjectEventPic_MayContestSnow8Px, 4, 4)};
 static const struct SpriteFrameImage sPicTable_MayContest_Snow10Px[] =   {overworld_ascending_frames(gObjectEventPic_MayContestSnow10Px, 4, 4)};
 
+static const struct SpriteFrameImage sPicTable_TRPlatform[] = {
+    overworld_frame(gObjectEventPic_TRPlatform, 4, 4, 0),
+};
+
 #undef ZOBJ_PIC
 static const struct SpriteFrameImage sPicTable_ApricornTree[] = {
     overworld_frame(gObjectEventPic_ApricornTree, 2, 2, 0),

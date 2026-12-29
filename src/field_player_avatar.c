@@ -35,6 +35,7 @@
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/trainer_types.h"
+#include "turtle_rock_platform.h"
 
 #define NUM_FORCED_MOVEMENTS 23
 #define NUM_ACRO_BIKE_COLLISIONS 5
@@ -1157,6 +1158,8 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
 
 static enum Collision CheckForPlayerAvatarCollision(enum Direction direction)
 {
+    if (gTRPlatform_State == TRPLATFORM_MOVING)
+        return COLLISION_NONE;
     s16 x, y;
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 

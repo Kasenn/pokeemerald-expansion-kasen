@@ -893,6 +893,22 @@
 #define METATILE_SootopolisGym_Ice_Cracked  0x20E
 #define METATILE_SootopolisGym_Stairs       0x207
 
+// gTileset_TestRoom
+#define METATILE_TestRoom_BottomLeftCorner            0x3AC
+#define METATILE_TestRoom_BottomRightCorner           0x3AE
+#define METATILE_TestRoom_Intersection_Control        0x3A5
+#define METATILE_TestRoom_Intersection_NoControl      0x3B6
+#define METATILE_TestRoom_LeftDownRight_Intersection  0x3BD
+#define METATILE_TestRoom_LeftRightLine1              0x39D
+#define METATILE_TestRoom_LeftRightLine2              0x3AD
+#define METATILE_TestRoom_LeftUpRight_Intersection    0x3BC
+#define METATILE_TestRoom_UpDownLine1                 0x3A4
+#define METATILE_TestRoom_UpDownLine2                 0x3A6
+#define METATILE_TestRoom_UpLeftDown_Intersection     0x3B5
+#define METATILE_TestRoom_UpRightDown_Intersection    0x3B4
+#define METATILE_TestRoom_UpperLeftCorner             0x39C
+#define METATILE_TestRoom_UpperRightCorner            0x39E
+
 // gTileset_TrainerHill
 #define METATILE_TrainerHill_CounterDoor          0x334
 #define METATILE_TrainerHill_Door_Elevator_Lobby  0x32C

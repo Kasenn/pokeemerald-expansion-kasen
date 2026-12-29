@@ -709,6 +709,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPalette_LatiosShiny,        OBJ_EVENT_PAL_LATIOS_SHINY},
     {gObjectEventPalette_LatiBall,        OBJ_EVENT_PAL_LATI_BALL},
     {gObjectEventPalette_FairyTaleGirl,     OBJ_EVENT_PAL_TAG_FAIRY_TALE_GIRL},
+    {gObjectEventPalette_TRPlatform,        OBJ_EVENT_PAL_TAG_TRPLATFORM},
     ZOBJ(SHORESLATE_WINDOW1),
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 };
@@ -2092,6 +2093,17 @@ static void ApplySpecialObjectEventSettings(struct Sprite *sprite, struct Object
         objectEvent->currentElevation = 4;
         objectEvent->previousElevation = 4;
         sprite->callback = AnimateSpirits;
+        break;
+    case OBJ_EVENT_GFX_TRPLATFORM:
+        sprite->y += 8;
+        objectEvent->fixedPriority = TRUE;
+        sprite->subpriority = 200;
+        objectEvent->currentElevation = 4;
+        objectEvent->previousElevation = 4;
+        InitObjectPriorityByElevation(sprite, 4);
+        break;
+    case OBJ_EVENT_GFX_HIDDEN:
+        objectEvent->invisible = TRUE;
         break;
     default:
         break;
@@ -5330,7 +5342,7 @@ bool8 MovementType_RotateCounterclockwise_Step1(struct ObjectEvent *objectEvent,
 {
     if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
     {
-        SetMovementDelay(sprite, 48);
+        SetMovementDelay(sprite, 48 + (VarGet(VAR_ROTATE_SPEED) * 48));
         sprite->sTypeFuncId = 2;
     }
     return FALSE;
@@ -5370,7 +5382,7 @@ bool8 MovementType_RotateClockwise_Step1(struct ObjectEvent *objectEvent, struct
 {
     if (ObjectEventExecSingleMovementAction(objectEvent, sprite))
     {
-        SetMovementDelay(sprite, 48);
+        SetMovementDelay(sprite, 48 + (VarGet(VAR_ROTATE_SPEED) * 48));
         sprite->sTypeFuncId = 2;
     }
     return FALSE;
@@ -6944,6 +6956,7 @@ static bool8 NoCollisionObject(u16 graphicsId)
         case OBJ_EVENT_GFX_LATI_BALL_UP:
         case OBJ_EVENT_GFX_FLAG:
         case OBJ_EVENT_GFX_SPOTLIGHT:
+        case OBJ_EVENT_GFX_TRPLATFORM:
             return TRUE;
     }
     return FALSE;

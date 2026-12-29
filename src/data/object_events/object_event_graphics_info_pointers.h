@@ -581,6 +581,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CONTEST_MAY
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CONTEST_MAY_8PX_SNOW;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CONTEST_MAY_10PX_SNOW;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TRPlatform;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     // [OBJ_EVENT_GFX_TUCKER] =                     &gObjectEventGraphicsInfo_Tucker,
@@ -1001,6 +1002,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MAY_CONTEST_8PX_SNOW] =          &gObjectEventGraphicsInfo_CONTEST_MAY_8PX_SNOW,
     [OBJ_EVENT_GFX_MAY_CONTEST_10PX_SNOW] =         &gObjectEventGraphicsInfo_CONTEST_MAY_10PX_SNOW,
     [OBJ_EVENT_GFX_APRICORN_TREE] =            &gObjectEventGraphicsInfo_ApricornTree,
+    [OBJ_EVENT_GFX_TRPLATFORM] =                    &gObjectEventGraphicsInfo_TRPlatform,
+    [OBJ_EVENT_GFX_HIDDEN] =                    &gObjectEventGraphicsInfo_NinjaBoy,
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,

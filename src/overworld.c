@@ -88,6 +88,7 @@
 #include "constants/event_object_movement.h"
 #include "journal_popup.h"
 #include "constants/rgb.h"
+#include "turtle_rock_platform.h"
 
 STATIC_ASSERT((B_FLAG_FOLLOWERS_DISABLED == 0 || OW_FOLLOWERS_ENABLED), FollowersFlagAssignedWithoutEnablingThem);
 
@@ -533,6 +534,8 @@ void Overworld_ResetBattleFlagsAndVars(void)
 static void Overworld_ResetStateAfterWhiteOut(void)
 {
     gOnLatiIslands = FALSE;
+    gTRPlatform_Direction = DIR_NONE;
+    gTRPlatform_State = TRPLATFORM_NOT_ACTIVE;
     FlagClear(FLAG_IN_HIDDEN_FOREST);
     VarSet(VAR_HIDDEN_FOREST_STEPS, 0);
     ResetInitialPlayerAvatarState();
