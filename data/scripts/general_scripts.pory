@@ -565,9 +565,8 @@ script Debug_Script_3{
     return
 }
 script Debug_Script_4{
-    removeobject(7)
-    setvar(VAR_0x8003, 64)
-    setvar(VAR_0x8004, 7)
+    additem(ITEM_CANE_OF_SOMARIA)
+    additem(ITEM_FLIGHT_FLUTE)
     return
 }
 script Debug_Script_5{
@@ -1463,4 +1462,28 @@ script MovePlayerToDest{
     }
     applymovement(LOCALID_PLAYER, EndWalkMovement)
     waitmovement(0)
+}
+
+script EventScript_CraneOfSomaria{
+    getplayerxy(VAR_X, VAR_Y)
+    specialvar(VAR_RESULT, GetPlayerFacingDirection)
+    switch(var(VAR_RESULT)){
+        case DIR_NORTH:
+            subvar(VAR_Y, 1)
+        case DIR_EAST:
+            addvar(VAR_X, 1)
+        case DIR_WEST:
+            subvar(VAR_X, 1)
+        case DIR_SOUTH:
+            addvar(VAR_Y, 1)
+    }
+    removeobject(LOCALID_TRPLATFORM)
+    clearflag(FLAG_TEMP_1)
+    setobjectxyperm(LOCALID_TRPLATFORM, VAR_X, VAR_Y)
+    addobject(LOCALID_TRPLATFORM)
+    applymovement(LOCALID_TRPLATFORM, moves(nurse_joy_bow))
+    delay(6)
+    playse(SE_BALL_OPEN)
+    waitmovement(0)
+    release
 }

@@ -969,4 +969,4 @@ const u16 gObjectEventPalette_DrifblimBalloon[] = INCGFX_U16("graphics/object_ev
 const u32 gObjectEventPic_DrifblimGirl[] = INCGFX_U32("graphics/object_events/pics/people/drifblimgirl.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPalette_DrifblimGirl[] = INCGFX_U16("graphics/object_events/pics/people/drifblimgirl.png", ".gbapal");
 const u16 gObjectEventPalette_TRPlatform[] = INCGFX_U16("graphics/object_events/pics/people/trplatform.png", ".gbapal");
-const u32 gObjectEventPic_TRPlatform[] = INCGFX_U32("graphics/object_events/pics/people/trplatform.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_TRPlatform[] = INCGFX_U32("graphics/object_events/pics/people/trplatform.png", ".4bpp", "-mwidth 6 -mheight 6");

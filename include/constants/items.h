@@ -1086,6 +1086,7 @@ enum __attribute__((packed)) Item
     ITEM_GLIMMORANITE = 906,
 
     ITEM_FLIGHT_FLUTE,
+    ITEM_CANE_OF_SOMARIA,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

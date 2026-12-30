@@ -50,6 +50,8 @@ static void DoTRPlatformMovement(u8 dir, s16 x, s16 y)
     PlayerWalkNormal(gTRPlatform_Direction);
     if (platformObjId != OBJECT_EVENTS_COUNT)
     {
+        gObjectEvents[platformObjId].disableAnim = TRUE;
+        gObjectEvents[platformObjId].inanimate = TRUE;
         ObjectEventClearHeldMovementIfFinished(&gObjectEvents[platformObjId]);
         ObjectEventSetHeldMovement(&gObjectEvents[platformObjId], TRPlatformMovements[gTRPlatform_Direction]);
     }

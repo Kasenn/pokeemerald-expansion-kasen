@@ -2209,3 +2209,5 @@ const u16 gItemIconPalette_BondAnklet[] = INCGFX_U16("graphics/items/icons/bond_
 
 const u32 gItemIcon_FlightFlute[] = INCGFX_U32("graphics/items/icons/flight_flute.png", ".4bpp.smol");
 const u16 gItemIconPalette_FlightFlute[] = INCGFX_U16("graphics/items/icons/flight_flute.png", ".gbapal");
+const u32 gItemIcon_CaneOfSomaria[] = INCGFX_U32("graphics/items/icons/cane_of_somaria.png", ".4bpp.smol");
+const u16 gItemIconPalette_CaneOfSomaria[] = INCGFX_U16("graphics/items/icons/cane_of_somaria.png", ".gbapal");

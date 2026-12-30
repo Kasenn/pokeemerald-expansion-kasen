@@ -51,6 +51,7 @@
 #include "constants/item_effects.h"
 #include "constants/items.h"
 #include "constants/songs.h"
+#include "constants/metatile_behaviors.h"
 
 static void SetUpItemUseCallback(u8);
 static void FieldCB_UseItemOnField(void);
@@ -1867,6 +1868,37 @@ void ItemUseOutOfBattle_FlightFlute(u8 taskId)
     if (CanUseFlyOnCurMap() == TRUE)
     {
         sItemUseOnFieldCB = ItemUseOnFieldCB_FlightFlute;
+        SetUpItemUseOnFieldCallback(taskId);
+    }
+    else
+    {
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+    }
+}
+
+static bool8 IsTileInFrontOfPlayerPlatformStart(void)
+{
+    s16 x, y;
+    u32 tileInFront;
+
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    tileInFront = MapGridGetMetatileBehaviorAt(x, y);
+
+    return (tileInFront == MB_PLATFORM_START);
+}
+
+static void ItemUseOnFieldCB_CaneOfSomaria(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(EventScript_CraneOfSomaria);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_CaneOfSomaria(u8 taskId)
+{
+    if (IsTileInFrontOfPlayerPlatformStart() == TRUE)
+    {
+        sItemUseOnFieldCB = ItemUseOnFieldCB_CaneOfSomaria;
         SetUpItemUseOnFieldCallback(taskId);
     }
     else

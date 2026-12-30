@@ -3627,5 +3627,7 @@ extern const u16 gGhostPalette[];
 
 extern const u32 gItemIcon_FlightFlute[];
 extern const u16 gItemIconPalette_FlightFlute[];
+extern const u32 gItemIcon_CaneOfSomaria[];
+extern const u16 gItemIconPalette_CaneOfSomaria[];
 
 #endif //GUARD_GRAPHICS_H

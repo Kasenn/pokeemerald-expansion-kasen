@@ -1933,6 +1933,50 @@ static const union AnimCmd sAnim_MegamanLeaves[] =
     ANIMCMD_JUMP(0),
 };
 
+static const union AnimCmd sAnim_TRPlatform[] =
+{
+    ANIMCMD_FRAME(8, 16),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_TRPlatformSpawn[] =
+{
+    ANIMCMD_FRAME(0, 3),
+    ANIMCMD_FRAME(1, 3),
+    ANIMCMD_FRAME(2, 3),
+    ANIMCMD_FRAME(3, 3),
+    ANIMCMD_FRAME(4, 3),
+    ANIMCMD_FRAME(5, 3),
+    ANIMCMD_FRAME(6, 3),
+    ANIMCMD_FRAME(7, 3),
+    ANIMCMD_FRAME(8, 3),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnimTable_TRPlatform[] = {
+    [ANIM_STD_FACE_SOUTH]       = sAnim_TRPlatform,
+    [ANIM_STD_FACE_NORTH]       = sAnim_TRPlatform,
+    [ANIM_STD_FACE_WEST]        = sAnim_TRPlatform,
+    [ANIM_STD_FACE_EAST]        = sAnim_TRPlatform,
+    [ANIM_STD_GO_SOUTH]         = sAnim_TRPlatform,
+    [ANIM_STD_GO_NORTH]         = sAnim_TRPlatform,
+    [ANIM_STD_GO_WEST]          = sAnim_TRPlatform,
+    [ANIM_STD_GO_EAST]          = sAnim_TRPlatform,
+    [ANIM_STD_GO_FAST_SOUTH]    = sAnim_TRPlatform,
+    [ANIM_STD_GO_FAST_NORTH]    = sAnim_TRPlatform,
+    [ANIM_STD_GO_FAST_WEST]     = sAnim_TRPlatform,
+    [ANIM_STD_GO_FAST_EAST]     = sAnim_TRPlatform,
+    [ANIM_STD_GO_FASTER_SOUTH]  = sAnim_TRPlatform,
+    [ANIM_STD_GO_FASTER_NORTH]  = sAnim_TRPlatform,
+    [ANIM_STD_GO_FASTER_WEST]   = sAnim_TRPlatform,
+    [ANIM_STD_GO_FASTER_EAST]   = sAnim_TRPlatform,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_TRPlatform,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_TRPlatform,
+    [ANIM_STD_GO_FASTEST_WEST]  = sAnim_TRPlatform,
+    [ANIM_STD_GO_FASTEST_EAST]  = sAnim_TRPlatform,
+    [ANIM_NURSE_BOW]            = sAnim_TRPlatformSpawn,
+};
+
 static const union AnimCmd *const sAnimTable_Megaman[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_MegamanLeaves,

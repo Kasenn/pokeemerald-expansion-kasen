@@ -31,6 +31,7 @@ mapscripts TestRoom_MapScripts {
         setvar(VAR_MINUTE_OVERRIDE, 1)
         setflag(FLAG_TEMP_HIDE_FOLLOWER)
         setvar(VAR_ROTATE_SPEED, 1)
+        setflag(FLAG_TEMP_1)
     }
 }
 

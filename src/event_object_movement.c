@@ -2095,7 +2095,7 @@ static void ApplySpecialObjectEventSettings(struct Sprite *sprite, struct Object
         sprite->callback = AnimateSpirits;
         break;
     case OBJ_EVENT_GFX_TRPLATFORM:
-        sprite->y += 8;
+        sprite->y += 16;
         objectEvent->fixedPriority = TRUE;
         sprite->subpriority = 200;
         objectEvent->currentElevation = 4;
@@ -2169,7 +2169,6 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
     SetObjectSubpriorityByElevation(objectEvent->previousElevation, sprite, 1);
     UpdateObjectEventVisibility(objectEvent, sprite);
 
-    ApplySpecialObjectEventSettings(sprite, objectEvent, objectEventTemplate);
     return objectEventId;
 }
 
@@ -2196,11 +2195,15 @@ u8 TrySpawnObjectEventTemplate(const struct ObjectEventTemplate *objectEventTemp
     if (objectEventId == OBJECT_EVENTS_COUNT)
         return OBJECT_EVENTS_COUNT;
 
+    struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
+    struct Sprite *sprite = &gSprites[objectEvent->spriteId];
+
     gSprites[gObjectEvents[objectEventId].spriteId].images = graphicsInfo->images;
     gSprites[gObjectEvents[objectEventId].spriteId].compressedFast = graphicsInfo->compressionMode == OBJECT_EVENT_COMPRESSION_FAST;
     if (subspriteTables)
         SetSubspriteTables(&gSprites[gObjectEvents[objectEventId].spriteId], subspriteTables);
 
+    ApplySpecialObjectEventSettings(sprite, objectEvent, &objectEventTemplateLocal);
     OnOverworldWildEncounterSpawn(&gObjectEvents[objectEventId]);
     return objectEventId;
 }
@@ -12921,7 +12924,7 @@ static bool8 IsObjectSteppable(struct ObjectEvent *objectEvent, s16 x, s16 y)
         && curObject != objectEvent
         && !FollowerNPC_IsCollisionExempt(curObject, objectEvent)
         && curObject->trainerRange_berryTreeId == 0xFF
-        && objectEvent->currentElevation > curObject->currentElevation)
+        && (curObject->graphicsId == OBJ_EVENT_GFX_TRPLATFORM ? objectEvent == &gObjectEvents[gPlayerAvatar.objectEventId] : objectEvent->currentElevation > curObject->currentElevation))
         {
             if ((curObject->currentCoords.x == x && curObject->currentCoords.y == y) || (curObject->previousCoords.x == x && curObject->previousCoords.y == y))
             {

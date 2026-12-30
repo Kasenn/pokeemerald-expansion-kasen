@@ -16578,6 +16578,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_FlightFlute,
         .iconPalette = gItemIconPalette_FlightFlute,
     },
+
+    [ITEM_CANE_OF_SOMARIA] =
+    {
+        .name = ITEM_NAME("Cane of Somaria"),
+        .description = COMPOUND_STRING(
+            "Uses magic to\n"
+            "summon a block.\n"),
+        .price = 0,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_CaneOfSomaria,
+        .flingPower = 30,
+        .iconPic = gItemIcon_CaneOfSomaria,
+        .iconPalette = gItemIconPalette_CaneOfSomaria,
+    },
 };
 
 #undef ITEM_NAME
